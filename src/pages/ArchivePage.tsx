@@ -32,6 +32,15 @@ import type { VaultModule, VocabEntry } from '../types/content'
 
 type HskFilter = 'all' | 0 | 1 | 2 | 3
 
+type StudyVisibility = 'hanzi' | 'hanzi-pinyin' | 'hanzi-es' | 'all'
+
+const STUDY_VISIBILITIES: Array<{ value: StudyVisibility; label: string }> = [
+  { value: 'hanzi', label: '漢' },
+  { value: 'hanzi-pinyin', label: '漢+拼' },
+  { value: 'hanzi-es', label: '漢+ES' },
+  { value: 'all', label: 'TODO' },
+]
+
 const HSK_FILTERS: Array<{ value: HskFilter; label: string }> = [
   { value: 'all', label: 'TODOS' },
   { value: 0, label: 'HSK 0' },
@@ -57,6 +66,8 @@ export function ArchivePage() {
   const [mode, setMode] = useState<'sentences' | 'listen' | 'speak' | 'write'>('sentences')
 
   const [query, setQuery] = useState('')
+  const [studyMode, setStudyMode] = useState(false)
+  const [studyVisibility, setStudyVisibility] = useState<StudyVisibility>('all')
   const [wordFilter, setWordFilter] = useState('all')
   const [sentenceFilter, setSentenceFilter] = useState('all')
   const [wordHsk, setWordHsk] = useState<HskFilter>('all')
@@ -78,6 +89,12 @@ export function ArchivePage() {
   const everyLesson = useMemo(() => allLessonIds(), [])
   const effectiveCompleted = adminMode ? everyLesson : completed
   const trimmedQuery = query.trim()
+
+  // Modo estudio: por defecto TODO y sin persistencia. Las fichas al tocar
+  // revelan siempre todo; el modo solo oculta campos en las tarjetas.
+  const showPinyin = !studyMode || studyVisibility === 'hanzi-pinyin' || studyVisibility === 'all'
+  const showSpanish = !studyMode || studyVisibility === 'hanzi-es' || studyVisibility === 'all'
+  const showEmoji = !studyMode || studyVisibility === 'all'
 
   // Godmode: el supervisor ve el archivo completo (palabras, apuntes y frases)
   const seen = useMemo(
@@ -199,6 +216,15 @@ export function ArchivePage() {
     setWordPage(0)
     setSentencePage(0)
   }
+  const toggleStudyMode = () => {
+    if (studyMode) {
+      setStudyMode(false)
+      setStudyVisibility('all')
+    } else {
+      setStudyMode(true)
+      setStudyVisibility('all')
+    }
+  }
 
   return (
     <div className="flex flex-col gap-3 p-4 pb-8">
@@ -222,30 +248,61 @@ export function ArchivePage() {
       </div>
 
       {((tab === 'palabras' && seen.length > 0) || (tab === 'frases' && studySentences.length > 0)) && (
-        <div className="flex items-center gap-2">
-          <input
-            type="text"
-            value={query}
-            onChange={(event) => pickQuery(event.target.value)}
-            placeholder="🔍 hanzi, pinyin o español…"
-            className="choice min-w-0 flex-1 rounded px-3 py-2 text-sm text-vault-100 outline-none placeholder:text-vault-600"
-            autoComplete="off"
-            spellCheck={false}
-            inputMode="search"
-            enterKeyHint="search"
-            aria-label="buscar en palabras y frases"
-          />
-          {query && (
+        <>
+          <div className="flex items-center gap-2">
+            <input
+              type="text"
+              value={query}
+              onChange={(event) => pickQuery(event.target.value)}
+              placeholder="🔍 hanzi, pinyin o español…"
+              className="choice min-w-0 flex-1 rounded px-3 py-2 text-sm text-vault-100 outline-none placeholder:text-vault-600"
+              autoComplete="off"
+              spellCheck={false}
+              inputMode="search"
+              enterKeyHint="search"
+              aria-label="buscar en palabras y frases"
+            />
+            {query && (
+              <button
+                type="button"
+                className="chip px-2 py-2 text-sm text-vault-600"
+                onClick={() => pickQuery('')}
+                aria-label="limpiar búsqueda"
+              >
+                ✕
+              </button>
+            )}
             <button
               type="button"
-              className="chip px-2 py-1 text-sm text-vault-600"
-              onClick={() => pickQuery('')}
-              aria-label="limpiar búsqueda"
+              aria-label="modo estudio"
+              aria-pressed={studyMode}
+              title="modo estudio"
+              className={`chip px-2 py-2 text-sm ${
+                studyMode ? 'border-vault-400 text-vault-300' : 'text-vault-600'
+              }`}
+              onClick={toggleStudyMode}
             >
-              ✕
+              🎓
             </button>
+          </div>
+
+          {studyMode && (
+            <div className="flex flex-wrap items-center gap-1.5">
+              <span className="text-xs text-vault-600">MODO ESTUDIO:</span>
+              {STUDY_VISIBILITIES.map((option) => (
+                <button
+                  key={option.value}
+                  type="button"
+                  onClick={() => setStudyVisibility(option.value)}
+                  className={filterChip(studyVisibility === option.value)}
+                  aria-pressed={studyVisibility === option.value}
+                >
+                  {option.label}
+                </button>
+              ))}
+            </div>
           )}
-        </div>
+        </>
       )}
 
       {archiveEmpty && (
@@ -305,11 +362,11 @@ export function ArchivePage() {
                   }}
                 >
                   <div className="flex items-center gap-2">
-                    {entry.emoji && <span className="text-xl">{entry.emoji}</span>}
+                    {showEmoji && entry.emoji && <span className="text-xl">{entry.emoji}</span>}
                     <span className="font-hanzi text-2xl text-vault-100">{entry.hanzi}</span>
                   </div>
-                  <Pinyin text={entry.pinyin} className="text-sm" />
-                  <p className="text-sm text-vault-500">{entry.es}</p>
+                  {showPinyin && <Pinyin text={entry.pinyin} className="text-sm" />}
+                  {showSpanish && <p className="text-sm text-vault-500">{entry.es}</p>}
                 </button>
               ))}
             </div>
@@ -434,8 +491,8 @@ export function ArchivePage() {
                           </span>
                           <SentenceSourceBadge source={item.source} />
                         </div>
-                        <Pinyin text={item.sentence.pinyin} className="text-sm" />
-                        <p className="text-sm text-vault-500">{item.sentence.es}</p>
+                        {showPinyin && <Pinyin text={item.sentence.pinyin} className="text-sm" />}
+                        {showSpanish && <p className="text-sm text-vault-500">{item.sentence.es}</p>}
                         <p className="mt-1 text-[10px] text-vault-600">
                           {item.source === 'radio' ? `🎭 ${item.dialogueTitle}` : item.lessonTitle}
                         </p>

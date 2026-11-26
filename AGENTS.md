@@ -358,7 +358,7 @@ service cloud.firestore {
   (gapPinyin undefined → hueco imposible). Las líneas usan el slug `s-{pinyin}` —
   `npm run audio` las genera.
 
-## Archivo de frases (v3.1.0 · búsqueda v3.2.0)
+## Archivo de frases (v3.1.0 · búsqueda v3.2.0 · estudio v3.3.0)
 
 - **Fuente única:** `lib/sentences.ts` construye el banco con frases REALES del curso, sin datos
   manuales: builds de misiones, ejemplos de apuntes y líneas de diálogos de sectores completados.
@@ -377,7 +377,11 @@ service cloud.firestore {
 - **Búsqueda (v3.2.0):** `lib/search.ts` normaliza acentos, tonos, espacios y signos, y busca por
   hanzi, pinyin (con o sin tonos) y español en palabras y frases. La fila de búsqueda aparece en
   PALABRAS y FRASES (no en GRAMÁTICA); al buscar se resetean los filtros de sector.
-- **Pendiente/futuro:** modo examen de frases (ocultar traducción/pinyin, dictado). No implementado.
+- **Modo estudio (v3.3.0):** botón 🎓 junto a la búsqueda en PALABRAS y FRASES. Opciones `漢` ·
+  `漢+拼` · `漢+ES` · `TODO`; por defecto TODO y sin persistencia (se resetea al recargar o
+  navegar). Oculta emoji, pinyin y/o traducción SOLO en las tarjetas; la ficha al tocar revela
+  siempre todo. No hay nota, XP ni dictado todavía.
+- **Pendiente/futuro:** dictado de frases y SRS de frases (examen puntuado). No implementados.
 
 ## HSK 3 (v3.0.0 — en curso)
 
@@ -432,8 +436,8 @@ resultado, 被, 得/地, conectores (虽然/如果/又/一边), clasificadores f
 
 Features candidatas: misión diaria de caravana mejorada, tienda con más temas,
 exportar/importar progreso (JSON), HSK 4, modo escritura de caracteres (trazos),
-estadísticas con gráficas, PWA iOS pulida y **modo examen de frases** (ocultar
-traducción/pinyin, dictado).
+estadísticas con gráficas, PWA iOS pulida, **dictado de frases** y **SRS de frases**
+(examen puntuado).
 
 ## Notas de entorno conocidas
 
