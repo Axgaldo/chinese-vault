@@ -358,7 +358,7 @@ service cloud.firestore {
   (gapPinyin undefined → hueco imposible). Las líneas usan el slug `s-{pinyin}` —
   `npm run audio` las genera.
 
-## Archivo de frases (v3.1.0 · búsqueda v3.2.0 · estudio v3.4.0)
+## Archivo de frases (v3.1.0 · búsqueda v3.2.0 · estudio v3.4.0 · fixes v3.4.1)
 
 - **Fuente única:** `lib/sentences.ts` construye el banco con frases REALES del curso, sin datos
   manuales: builds de misiones, ejemplos de apuntes y líneas de diálogos de sectores completados.
@@ -384,6 +384,13 @@ service cloud.firestore {
   TODO y sin persistencia. Oculta emoji, pinyin y/o traducción SOLO en las tarjetas; la ficha al
   tocar revela siempre todo y reproduce la frase automáticamente (se corta al cerrar). La tarjeta
   de frase ya no muestra la lección: el contexto sale en la ficha. No hay nota, XP ni dictado.
+- **BUGS HISTÓRICOS (v3.4.1):** (1) los sheets van en un portal a `#root`, NO a `body`: el VFX
+  glitch anima transform/filter en el shell y lo convierte en containing block de `position:fixed`
+  (el panel se iba al fondo de la página); `#root` mantiene la delegación de eventos de React y
+  queda fuera del shell. (2) El audio de una frase no debe sonar duplicado: `stopAudio` marca el
+  `<audio>` detenido, `tryPlayFile` y `ttsWithFallback` disparan el fallback una sola vez, y el
+  autoplay de la ficha usa un timer para evitar el doble efecto de StrictMode. En el Archivo
+  `speakSentence(..., true)` elige al azar MP3/TTS y usa el otro solo si falla.
 - **Pendiente/futuro:** dictado de frases y SRS de frases (examen puntuado). No implementados.
 
 ## HSK 3 (v3.0.0 — en curso)

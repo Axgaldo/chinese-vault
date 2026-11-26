@@ -16,6 +16,12 @@ const missingFiles = new Set<string>()
 /** Audio <html> en curso, para cortarlo al navegar */
 let currentEl: HTMLAudioElement | null = null
 
+/** Elementos detenidos a propósito: su fallback NO debe dispararse */
+const stoppedFiles = new WeakSet<HTMLAudioElement>()
+
+/** Generación de voz: invalida callbacks de TTS antiguos (cancelaciones) */
+let speechGeneration = 0
+
 /** Velocidad configurable desde ajustes */
 let audioRate = 0.9
 
@@ -55,6 +61,7 @@ function tts(hanzi: string, rate?: number) {
     loadVoices()
     return
   }
+  speechGeneration++
   speechSynthesis.cancel()
   const u = new SpeechSynthesisUtterance(hanzi)
   if (voice) u.voice = voice
@@ -64,25 +71,73 @@ function tts(hanzi: string, rate?: number) {
   speechSynthesis.speak(u)
 }
 
+/**
+ * TTS con fallback: devuelve false si no hay motor/voz, y llama a onFail si el
+ * motor falla después de arrancar. Los errores por cancelación NO cuentan.
+ */
+function ttsWithFallback(hanzi: string, rate: number | undefined, onFail: () => void): boolean {
+  if (typeof speechSynthesis === 'undefined') return false
+  const voice = pickVoice()
+  if (!voice && !voices.length) {
+    loadVoices()
+    return false
+  }
+
+  const generation = ++speechGeneration
+  speechSynthesis.cancel()
+  const u = new SpeechSynthesisUtterance(hanzi)
+  if (voice) u.voice = voice
+  u.lang = voice?.lang ?? 'zh-CN'
+  u.rate = rate ?? audioRate
+  u.pitch = 1
+
+  let failed = false
+  const fail = () => {
+    if (failed || generation !== speechGeneration) return
+    failed = true
+    onFail()
+  }
+  u.onerror = (event) => {
+    // Cancelar a propósito (cerrar la ficha, cambiar de frase) no es un fallo
+    if (event.error === 'canceled' || event.error === 'interrupted') return
+    fail()
+  }
+
+  try {
+    speechSynthesis.speak(u)
+    return true
+  } catch {
+    fail()
+    return false
+  }
+}
+
 /* ── Reproducción de archivos ─────────────────────────────────────────────── */
 
 function tryPlayFile(url: string, fallback: () => void) {
   const el = new Audio(url)
   el.playbackRate = audioRate
   currentEl = el
-  el.onerror = () => {
+
+  let failed = false
+  const fail = () => {
+    // Un solo fallback, y nunca si el audio se detuvo a propósito
+    if (failed || stoppedFiles.has(el)) return
+    failed = true
     missingFiles.add(url)
     fallback()
   }
-  void el.play().catch(() => {
-    missingFiles.add(url)
-    fallback()
-  })
+
+  el.onerror = fail
+  void el.play().catch(fail)
 }
 
 export function stopAudio() {
+  speechGeneration++
   if (typeof speechSynthesis !== 'undefined') speechSynthesis.cancel()
   if (currentEl) {
+    stoppedFiles.add(currentEl)
+    currentEl.onerror = null
     currentEl.pause()
     currentEl = null
   }
@@ -92,6 +147,7 @@ export function stopAudio() {
 
 /** Reproduce una palabra/frase del curso (MP3 si existe, si no TTS) */
 export function speakEntry(entry: VocabEntry, rate?: number) {
+  stopAudio()
   const url = `${BASE}audio/${entry.id}.mp3`
   if (missingFiles.has(url)) return tts(entry.hanzi, rate)
   tryPlayFile(url, () => tts(entry.hanzi, rate))
@@ -102,11 +158,30 @@ export function sentenceAudioId(s: Sentence): string {
   return `s-${pinyinSlug(s.pinyin) || pinyinSlug(s.hanzi)}`
 }
 
-/** Reproduce una frase ejemplo */
-export function speakSentence(s: Sentence, rate?: number) {
+/**
+ * Reproduce una frase ejemplo.
+ * Con `randomize`, elige al azar entre MP3 y TTS y usa el otro como fallback
+ * (modo estudio del Archivo). Sin `randomize` mantiene el MP3 primero.
+ */
+export function speakSentence(s: Sentence, rate?: number, randomize = false) {
+  stopAudio()
   const url = `${BASE}audio/${sentenceAudioId(s)}.mp3`
-  if (missingFiles.has(url)) return tts(s.hanzi, rate)
-  tryPlayFile(url, () => tts(s.hanzi, rate))
+  const fileAvailable = !missingFiles.has(url)
+  const preferFile = fileAvailable && (!randomize || Math.random() < 0.5)
+
+  if (preferFile) {
+    tryPlayFile(url, () => tts(s.hanzi, rate))
+    return
+  }
+
+  const fallbackFile = () => {
+    if (fileAvailable) tryPlayFile(url, () => tts(s.hanzi, rate))
+  }
+  const ttsStarted = ttsWithFallback(s.hanzi, rate, fallbackFile)
+  if (!ttsStarted) {
+    if (fileAvailable) tryPlayFile(url, () => tts(s.hanzi, rate))
+    else tts(s.hanzi, rate)
+  }
 }
 
 /** Reproduce varias frases EN SECUENCIA (diálogos completos, sin solapar) */

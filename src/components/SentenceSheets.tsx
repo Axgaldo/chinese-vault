@@ -6,6 +6,7 @@
 
 import { useEffect, useMemo } from 'react'
 import type { ReactNode } from 'react'
+import { createPortal } from 'react-dom'
 import type { VocabEntry } from '../types/content'
 import { speakEntry, speakSentence, stopAudio } from '../lib/audio'
 import { keywordsInSentence, sentencesForEntry, type StudySentence } from '../lib/sentences'
@@ -48,9 +49,13 @@ function Sheet({ title, onClose, children }: { title: string; onClose: () => voi
     return () => window.removeEventListener('keydown', onKey)
   }, [onClose])
 
-  return (
+  // Portal a #root (NO a body): así el overlay queda fuera del shell, que con el
+  // VFX glitch anima transform/filter y lo convierte en containing block de
+  // position:fixed (el panel acababa al fondo de la página). A la vez, #root es
+  // el contenedor de eventos de React, así que los botones del portal responden.
+  return createPortal(
     <div
-      className="fixed inset-0 z-50 flex items-end justify-center bg-black/80 p-3 sm:items-center"
+      className="fixed inset-0 z-[100] flex items-end justify-center bg-black/80 p-3 sm:items-center"
       role="presentation"
       onClick={onClose}
     >
@@ -70,7 +75,8 @@ function Sheet({ title, onClose, children }: { title: string; onClose: () => voi
         </div>
         {children}
       </Panel>
-    </div>
+    </div>,
+    document.getElementById('root') ?? document.body,
   )
 }
 
@@ -112,7 +118,7 @@ export function WordSentencesSheet({
                 key={item.order}
                 type="button"
                 className="choice w-full rounded p-2 text-left"
-                onClick={() => speakSentence(item.sentence)}
+                onClick={() => speakSentence(item.sentence, undefined, true)}
               >
                 <div className="flex items-start justify-between gap-2">
                   <span className="font-hanzi text-lg leading-snug text-vault-100">{item.sentence.hanzi}</span>
@@ -140,9 +146,17 @@ export function SentenceDetailSheet({ item, onClose }: { item: StudySentence; on
   const words = useMemo(() => keywordsInSentence(item.sentence), [item.sentence])
 
   // Al abrir la ficha suena la frase automáticamente; al cerrarla se corta.
+  // El timer evita el doble efecto de StrictMode en desarrollo (dos audios).
   useEffect(() => {
-    speakSentence(item.sentence)
-    return () => stopAudio()
+    let cancelled = false
+    const timer = window.setTimeout(() => {
+      if (!cancelled) speakSentence(item.sentence, undefined, true)
+    }, 0)
+    return () => {
+      cancelled = true
+      window.clearTimeout(timer)
+      stopAudio()
+    }
   }, [item.sentence])
 
   return (
@@ -158,7 +172,7 @@ export function SentenceDetailSheet({ item, onClose }: { item: StudySentence; on
       <Pinyin text={item.sentence.pinyin} className="mt-1 text-base" />
       <p className="mt-1 text-sm text-vault-500">{item.sentence.es}</p>
 
-      <Btn className="mt-3 w-full" onClick={() => speakSentence(item.sentence)}>
+      <Btn className="mt-3 w-full" onClick={() => speakSentence(item.sentence, undefined, true)}>
         🔊 ESCUCHAR FRASE
       </Btn>
 
