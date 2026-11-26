@@ -53,15 +53,33 @@ const SOURCE_RANK: Record<SentenceSource, number> = { mission: 0, note: 1, radio
 
 const MODULE_ORDER = new Map(modules.map((module, index) => [module.id, index]))
 
+/** Mapa hanzi → entrada (hoy no hay hanzi repetidos; si algún día los hay, gana el primero) */
+const entriesByHanzi = new Map<string, VocabEntry>()
+for (const entry of entriesById.values()) {
+  if (!entriesByHanzi.has(entry.hanzi)) entriesByHanzi.set(entry.hanzi, entry)
+}
+
+const MAX_ENTRY_HANZI = Math.max(1, ...[...entriesByHanzi.keys()].map((hanzi) => [...hanzi].length))
+
+/** Puntuación que no convierte una ficha en frase: 十 → 十, 你好！ → 你好 */
+const SENTENCE_PUNCTUATION = /[。，？！、；：,.?!;:\s…·“”‘’"'（）()《》【】]/g
+
+/** ¿Es una sola entrada del diccionario disfrazada de frase? (十, 妈, 你好…) */
+function isSingleEntry(sentence: Sentence): boolean {
+  return entriesByHanzi.has(sentence.hanzi.replace(SENTENCE_PUNCTUATION, ''))
+}
+
 /**
  * Frases únicas de lo ya visto, en orden de curso.
  * Solo lecciones completadas y diálogos de sectores completados.
+ * Se excluyen las fichas sueltas (十, 妈, 你好…): el banco es de frases reales.
  */
 export function unlockedStudySentences(completedLessonIds: string[]): StudySentence[] {
   const out: StudySentence[] = []
   const seen = new Set<string>()
 
   const push = (sentence: Sentence, base: Omit<StudySentence, 'sentence' | 'order'>) => {
+    if (isSingleEntry(sentence)) return
     const key = sentenceKey(sentence)
     if (seen.has(key)) return
     seen.add(key)
@@ -143,14 +161,6 @@ export function sentencesForEntry(
     })
     .slice(0, max)
 }
-
-/** Mapa hanzi → entrada (hoy no hay hanzi repetidos; si algún día los hay, gana el primero) */
-const entriesByHanzi = new Map<string, VocabEntry>()
-for (const entry of entriesById.values()) {
-  if (!entriesByHanzi.has(entry.hanzi)) entriesByHanzi.set(entry.hanzi, entry)
-}
-
-const MAX_ENTRY_HANZI = Math.max(1, ...[...entriesByHanzi.keys()].map((hanzi) => [...hanzi].length))
 
 /**
  * Palabras del registro que aparecen en una frase, por coincidencia más larga

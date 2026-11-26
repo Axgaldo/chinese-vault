@@ -358,11 +358,13 @@ service cloud.firestore {
   (gapPinyin undefined → hueco imposible). Las líneas usan el slug `s-{pinyin}` —
   `npm run audio` las genera.
 
-## Archivo de frases (v3.1.0 · búsqueda v3.2.0 · estudio v3.3.0)
+## Archivo de frases (v3.1.0 · búsqueda v3.2.0 · estudio v3.4.0)
 
 - **Fuente única:** `lib/sentences.ts` construye el banco con frases REALES del curso, sin datos
   manuales: builds de misiones, ejemplos de apuntes y líneas de diálogos de sectores completados.
   Deduplica por `hanzi|pinyin` (gana la primera aparición en orden de curso) y agrupa por sector.
+- **Solo frases reales:** se excluyen las fichas sueltas disfrazadas de frase (si el hanzi sin
+  puntuación es exactamente una entrada: 十, 妈, 你好…). Siguen en PALABRAS y en los diálogos.
 - **Archivo con 3 pestañas:** PALABRAS · GRAMÁTICA · FRASES. Palabras y frases filtran por nivel
   HSK y por sector; la paginación es progresiva (60 palabras, 12 apuntes, 4 sectores de frases).
 - **Modo `📖 FRASES` por defecto** en las fichas de palabra: `WordSentencesSheet` muestra hasta
@@ -377,10 +379,11 @@ service cloud.firestore {
 - **Búsqueda (v3.2.0):** `lib/search.ts` normaliza acentos, tonos, espacios y signos, y busca por
   hanzi, pinyin (con o sin tonos) y español en palabras y frases. La fila de búsqueda aparece en
   PALABRAS y FRASES (no en GRAMÁTICA); al buscar se resetean los filtros de sector.
-- **Modo estudio (v3.3.0):** botón 🎓 junto a la búsqueda en PALABRAS y FRASES. Opciones `漢` ·
-  `漢+拼` · `漢+ES` · `TODO`; por defecto TODO y sin persistencia (se resetea al recargar o
-  navegar). Oculta emoji, pinyin y/o traducción SOLO en las tarjetas; la ficha al tocar revela
-  siempre todo. No hay nota, XP ni dictado todavía.
+- **Modo estudio (v3.3.0, botón cíclico v3.4.0):** el botón 🎓 junto a la búsqueda ROTA
+  TODO → `漢+拼` (sin traducción) → `漢+ES` (sin pinyin) → `漢` (solo hanzi) → TODO. Por defecto
+  TODO y sin persistencia. Oculta emoji, pinyin y/o traducción SOLO en las tarjetas; la ficha al
+  tocar revela siempre todo y reproduce la frase automáticamente (se corta al cerrar). La tarjeta
+  de frase ya no muestra la lección: el contexto sale en la ficha. No hay nota, XP ni dictado.
 - **Pendiente/futuro:** dictado de frases y SRS de frases (examen puntuado). No implementados.
 
 ## HSK 3 (v3.0.0 — en curso)

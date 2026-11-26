@@ -34,11 +34,12 @@ type HskFilter = 'all' | 0 | 1 | 2 | 3
 
 type StudyVisibility = 'hanzi' | 'hanzi-pinyin' | 'hanzi-es' | 'all'
 
+// El botón rota en este orden: TODO → sin traducción → sin pinyin → solo hanzi.
 const STUDY_VISIBILITIES: Array<{ value: StudyVisibility; label: string }> = [
-  { value: 'hanzi', label: '漢' },
+  { value: 'all', label: 'TODO' },
   { value: 'hanzi-pinyin', label: '漢+拼' },
   { value: 'hanzi-es', label: '漢+ES' },
-  { value: 'all', label: 'TODO' },
+  { value: 'hanzi', label: '漢' },
 ]
 
 const HSK_FILTERS: Array<{ value: HskFilter; label: string }> = [
@@ -66,7 +67,6 @@ export function ArchivePage() {
   const [mode, setMode] = useState<'sentences' | 'listen' | 'speak' | 'write'>('sentences')
 
   const [query, setQuery] = useState('')
-  const [studyMode, setStudyMode] = useState(false)
   const [studyVisibility, setStudyVisibility] = useState<StudyVisibility>('all')
   const [wordFilter, setWordFilter] = useState('all')
   const [sentenceFilter, setSentenceFilter] = useState('all')
@@ -92,9 +92,11 @@ export function ArchivePage() {
 
   // Modo estudio: por defecto TODO y sin persistencia. Las fichas al tocar
   // revelan siempre todo; el modo solo oculta campos en las tarjetas.
-  const showPinyin = !studyMode || studyVisibility === 'hanzi-pinyin' || studyVisibility === 'all'
-  const showSpanish = !studyMode || studyVisibility === 'hanzi-es' || studyVisibility === 'all'
-  const showEmoji = !studyMode || studyVisibility === 'all'
+  const showPinyin = studyVisibility !== 'hanzi' && studyVisibility !== 'hanzi-es'
+  const showSpanish = studyVisibility !== 'hanzi' && studyVisibility !== 'hanzi-pinyin'
+  const showEmoji = studyVisibility === 'all'
+  const currentStudyLabel =
+    STUDY_VISIBILITIES.find((option) => option.value === studyVisibility)?.label ?? 'TODO'
 
   // Godmode: el supervisor ve el archivo completo (palabras, apuntes y frases)
   const seen = useMemo(
@@ -216,14 +218,10 @@ export function ArchivePage() {
     setWordPage(0)
     setSentencePage(0)
   }
-  const toggleStudyMode = () => {
-    if (studyMode) {
-      setStudyMode(false)
-      setStudyVisibility('all')
-    } else {
-      setStudyMode(true)
-      setStudyVisibility('all')
-    }
+  const cycleStudyVisibility = () => {
+    const index = STUDY_VISIBILITIES.findIndex((option) => option.value === studyVisibility)
+    const next = STUDY_VISIBILITIES[(index + 1) % STUDY_VISIBILITIES.length]
+    setStudyVisibility(next.value)
   }
 
   return (
@@ -274,34 +272,16 @@ export function ArchivePage() {
             )}
             <button
               type="button"
-              aria-label="modo estudio"
-              aria-pressed={studyMode}
-              title="modo estudio"
+              aria-label={`modo estudio: ${currentStudyLabel}`}
+              title="cambiar modo estudio"
               className={`chip px-2 py-2 text-sm ${
-                studyMode ? 'border-vault-400 text-vault-300' : 'text-vault-600'
+                studyVisibility === 'all' ? 'text-vault-600' : 'border-vault-400 text-vault-300'
               }`}
-              onClick={toggleStudyMode}
+              onClick={cycleStudyVisibility}
             >
-              🎓
+              🎓 {currentStudyLabel}
             </button>
           </div>
-
-          {studyMode && (
-            <div className="flex flex-wrap items-center gap-1.5">
-              <span className="text-xs text-vault-600">MODO ESTUDIO:</span>
-              {STUDY_VISIBILITIES.map((option) => (
-                <button
-                  key={option.value}
-                  type="button"
-                  onClick={() => setStudyVisibility(option.value)}
-                  className={filterChip(studyVisibility === option.value)}
-                  aria-pressed={studyVisibility === option.value}
-                >
-                  {option.label}
-                </button>
-              ))}
-            </div>
-          )}
         </>
       )}
 
@@ -493,9 +473,6 @@ export function ArchivePage() {
                         </div>
                         {showPinyin && <Pinyin text={item.sentence.pinyin} className="text-sm" />}
                         {showSpanish && <p className="text-sm text-vault-500">{item.sentence.es}</p>}
-                        <p className="mt-1 text-[10px] text-vault-600">
-                          {item.source === 'radio' ? `🎭 ${item.dialogueTitle}` : item.lessonTitle}
-                        </p>
                       </button>
                     ))}
                   </div>

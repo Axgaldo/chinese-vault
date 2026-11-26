@@ -33,11 +33,20 @@ describe('unlockedStudySentences', () => {
   })
 
   it('solo incluye lecciones completadas (y sus apuntes)', () => {
-    const items = unlockedStudySentences(['hsk0-l1'])
+    const items = unlockedStudySentences(['hsk0-l3'])
 
     expect(items.length).toBeGreaterThan(0)
-    expect(items.every((item) => item.lessonId === 'hsk0-l1')).toBe(true)
+    expect(items.every((item) => item.lessonId === 'hsk0-l3')).toBe(true)
     expect(items.some((item) => item.source === 'radio')).toBe(false)
+  })
+
+  it('excluye fichas sueltas disfrazadas de frase (十, 妈, 你好…)', () => {
+    const items = unlockedStudySentences(ALL)
+
+    expect(items.some((item) => item.sentence.hanzi === '十')).toBe(false)
+    expect(items.some((item) => item.sentence.hanzi === '妈')).toBe(false)
+    expect(items.some((item) => item.sentence.hanzi === '你好')).toBe(false)
+    expect(items.some((item) => item.sentence.hanzi === '你好吗？')).toBe(true)
   })
 })
 

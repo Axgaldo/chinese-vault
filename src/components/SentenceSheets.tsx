@@ -7,7 +7,7 @@
 import { useEffect, useMemo } from 'react'
 import type { ReactNode } from 'react'
 import type { VocabEntry } from '../types/content'
-import { speakEntry, speakSentence } from '../lib/audio'
+import { speakEntry, speakSentence, stopAudio } from '../lib/audio'
 import { keywordsInSentence, sentencesForEntry, type StudySentence } from '../lib/sentences'
 import { Pinyin } from './Pinyin'
 import { Btn, Panel } from './ui'
@@ -138,6 +138,12 @@ export function WordSentencesSheet({
 /** Ficha de una frase: audio + información de todas sus palabras clave */
 export function SentenceDetailSheet({ item, onClose }: { item: StudySentence; onClose: () => void }) {
   const words = useMemo(() => keywordsInSentence(item.sentence), [item.sentence])
+
+  // Al abrir la ficha suena la frase automáticamente; al cerrarla se corta.
+  useEffect(() => {
+    speakSentence(item.sentence)
+    return () => stopAudio()
+  }, [item.sentence])
 
   return (
     <Sheet title="FRASE DE EJEMPLO" onClose={onClose}>
