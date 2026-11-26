@@ -92,8 +92,21 @@ export function WordSentencesSheet({
 }) {
   const items = useMemo(() => sentencesForEntry(entry.id, completed, 5), [entry.id, completed])
 
+  // Al abrir la ficha suena la palabra; el timer evita el doble efecto de StrictMode.
+  useEffect(() => {
+    let cancelled = false
+    const timer = window.setTimeout(() => {
+      if (!cancelled) speakEntry(entry)
+    }, 0)
+    return () => {
+      cancelled = true
+      window.clearTimeout(timer)
+      stopAudio()
+    }
+  }, [entry])
+
   return (
-    <Sheet title="FRASES DE EJEMPLO" onClose={onClose}>
+    <Sheet title="VER EJEMPLOS" onClose={onClose}>
       <div className="flex items-center gap-3">
         {entry.emoji && <span className="text-3xl">{entry.emoji}</span>}
         <div className="min-w-0">

@@ -51,7 +51,7 @@ const HSK_FILTERS: Array<{ value: HskFilter; label: string }> = [
 ]
 
 const WORD_MODES = [
-  ['sentences', '📖 FRASES'],
+  ['sentences', '📖 VER EJEMPLOS'],
   ['listen', '🔊 ESCUCHAR'],
   ['speak', '🎤 PRONUNCIAR'],
   ['write', '✍️ ESCRIBIR'],

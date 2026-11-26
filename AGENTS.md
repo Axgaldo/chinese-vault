@@ -358,7 +358,7 @@ service cloud.firestore {
   (gapPinyin undefined → hueco imposible). Las líneas usan el slug `s-{pinyin}` —
   `npm run audio` las genera.
 
-## Archivo de frases (v3.1.0 · búsqueda v3.2.0 · estudio v3.4.0 · fixes v3.4.1)
+## Archivo de frases (v3.1.0 · búsqueda v3.2.0 · estudio v3.5.0 · fixes v3.4.1)
 
 - **Fuente única:** `lib/sentences.ts` construye el banco con frases REALES del curso, sin datos
   manuales: builds de misiones, ejemplos de apuntes y líneas de diálogos de sectores completados.
@@ -367,9 +367,11 @@ service cloud.firestore {
   puntuación es exactamente una entrada: 十, 妈, 你好…). Siguen en PALABRAS y en los diálogos.
 - **Archivo con 3 pestañas:** PALABRAS · GRAMÁTICA · FRASES. Palabras y frases filtran por nivel
   HSK y por sector; la paginación es progresiva (60 palabras, 12 apuntes, 4 sectores de frases).
-- **Modo `📖 FRASES` por defecto** en las fichas de palabra: `WordSentencesSheet` muestra hasta
-  5 frases (misiones > apuntes > radio; dentro de cada grupo, las más cortas). Sin frases →
-  estado vacío claro, nunca una ficha rota.
+- **Modo `📖 VER EJEMPLOS` por defecto** en las fichas de palabra (el `🔊 ESCUCHAR` de la rejilla
+  sigue existiendo): `WordSentencesSheet` muestra hasta 5 frases (misiones > apuntes > radio;
+  dentro de cada grupo, las más cortas) y **reproduce el audio de la palabra al abrirse** (timer
+  anti-StrictMode; el botón ESCUCHAR PALABRA queda para repetir). Sin frases → estado vacío claro,
+  nunca una ficha rota.
 - **`SentenceDetailSheet`:** audio de la frase + `keywordsInSentence`, que hace coincidencia más
   larga contra `entriesById` (`中国人` → 中国 + 人, no 中 + 国). Hoy no hay hanzi duplicados; si
   algún día los hay, gana el primero del registro. No es segmentación lingüística oficial.
