@@ -101,6 +101,7 @@ src/
 │   ├── pinyin.ts        # sílabas, tonos, colores, normalización (ü/v/u:, sin tonos)
 │   ├── srs.ts           # SM-2 simplificado (again/hard/good/easy)
 │   ├── questions.ts     # distractores en runtime + reviewStepFor (dedup por etiqueta visible)
+│   ├── sentences.ts     # banco de frases (misiones/apuntes/radio) + palabras clave
 │   ├── achievements.ts  # catálogo de logros + newlyUnlocked (se sellan en el store)
 │   ├── sfx.ts           # WebAudio bleeps retro
 │   ├── firebase.ts      # loadFirebase() perezoso (chunk aparte)
@@ -116,6 +117,7 @@ src/
 │   │                    #   + ChallengeView dispatcher
 │   ├── LessonRunner.tsx # cola de pasos, reintentos (pos+4), XP, estrellas, completado
 │   ├── Pinyin.tsx       # pinyin coloreado por tono (POR SÍLABA, syllabify)
+│   ├── SentenceSheets.tsx # fichas modales de frases (palabra y detalle + palabras clave)
 │   ├── BootScreen.tsx   # arranque VAULT-OS (una vez, localStorage 'cv-boot-v1')
 │   ├── NavBar.tsx       # 6 tabs + badge de repasos pendientes (tick 60s)
 │   └── ui.tsx           # Btn, Panel, Chip, Meter, SectionTitle, Prompt, SpeakerBtn
@@ -355,6 +357,25 @@ service cloud.firestore {
   (gapPinyin undefined → hueco imposible). Las líneas usan el slug `s-{pinyin}` —
   `npm run audio` las genera.
 
+## Archivo de frases (v3.1.0)
+
+- **Fuente única:** `lib/sentences.ts` construye el banco con frases REALES del curso, sin datos
+  manuales: builds de misiones, ejemplos de apuntes y líneas de diálogos de sectores completados.
+  Deduplica por `hanzi|pinyin` (gana la primera aparición en orden de curso) y agrupa por sector.
+- **Archivo con 3 pestañas:** PALABRAS · GRAMÁTICA · FRASES. Palabras y frases filtran por nivel
+  HSK y por sector; la paginación es progresiva (60 palabras, 12 apuntes, 4 sectores de frases).
+- **Modo `📖 FRASES` por defecto** en las fichas de palabra: `WordSentencesSheet` muestra hasta
+  5 frases (misiones > apuntes > radio; dentro de cada grupo, las más cortas). Sin frases →
+  estado vacío claro, nunca una ficha rota.
+- **`SentenceDetailSheet`:** audio de la frase + `keywordsInSentence`, que hace coincidencia más
+  larga contra `entriesById` (`中国人` → 中国 + 人, no 中 + 国). Hoy no hay hanzi duplicados; si
+  algún día los hay, gana el primero del registro. No es segmentación lingüística oficial.
+- **Godmode:** `settings.adminMode` desbloquea TODO el archivo (palabras, apuntes y frases), no
+  solo las lecciones del mapa. El aviso "👁 MODO SUPERVISOR" se muestra en el Archivo.
+- **Audio:** reutiliza los MP3 `s-{slug}` ya existentes (o TTS). Cero contenido/audio nuevo.
+- **Pendiente/futuro:** modo examen de frases (ocultar traducción/pinyin, dictado) y búsqueda en
+  el Archivo. No implementados aún.
+
 ## HSK 3 (v3.0.0 — en curso)
 
 La numeración DEFINITIVA de sectores (40 en total, se pegó al hueco de los refuerzos):
@@ -408,7 +429,8 @@ resultado, 被, 得/地, conectores (虽然/如果/又/一边), clasificadores f
 
 Features candidatas: misión diaria de caravana mejorada, tienda con más temas,
 exportar/importar progreso (JSON), HSK 4, modo escritura de caracteres (trazos),
-estadísticas con gráficas, PWA iOS pulida.
+estadísticas con gráficas, PWA iOS pulida, **búsqueda en el Archivo (palabras y frases)**
+y **modo examen de frases** (ocultar traducción/pinyin, dictado).
 
 ## Notas de entorno conocidas
 

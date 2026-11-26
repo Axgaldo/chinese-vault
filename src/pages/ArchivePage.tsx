@@ -1,70 +1,199 @@
 /* ─────────────────────────────────────────────────────────────────────────────
-   ARCHIVO DEL REFUGIO — banco desbloqueable de palabras y gramática vistas
+   ARCHIVO DEL REFUGIO — banco desbloqueable de palabras, gramática y frases.
+
+   · PALABRAS: fichas con audio / oral / escritura / frases de ejemplo.
+   · GRAMÁTICA: apuntes de las lecciones completadas.
+   · FRASES: banco de frases reales agrupadas por sector (S-00, S-01…).
+
+   Con el modo supervisor (godmode) se desbloquea TODO el archivo.
    ───────────────────────────────────────────────────────────────────────────── */
 
-import { useState } from 'react'
+import { useMemo, useState } from 'react'
+import type { ReactNode } from 'react'
 import { useNavigate } from 'react-router-dom'
 import { entriesById, modules, seenEntries, unlockedNotes } from '../content'
 import { speakEntry, speakSentence } from '../lib/audio'
+import {
+  allLessonIds,
+  groupStudySentences,
+  unlockedStudySentences,
+  type StudySentence,
+} from '../lib/sentences'
 import { useProgress } from '../stores/useProgress'
 import { Panel, Prompt, SectionTitle } from '../components/ui'
 import { Pinyin } from '../components/Pinyin'
+import {
+  SentenceDetailSheet,
+  SentenceSourceBadge,
+  WordSentencesSheet,
+} from '../components/SentenceSheets'
+import type { VaultModule, VocabEntry } from '../types/content'
+
+type HskFilter = 'all' | 0 | 1 | 2 | 3
+
+const HSK_FILTERS: Array<{ value: HskFilter; label: string }> = [
+  { value: 'all', label: 'TODOS' },
+  { value: 0, label: 'HSK 0' },
+  { value: 1, label: 'HSK 1' },
+  { value: 2, label: 'HSK 2' },
+  { value: 3, label: 'HSK 3' },
+]
+
+const WORD_MODES = [
+  ['sentences', '📖 FRASES'],
+  ['listen', '🔊 ESCUCHAR'],
+  ['speak', '🎤 PRONUNCIAR'],
+  ['write', '✍️ ESCRIBIR'],
+] as const
+
+const WORDS_PER_PAGE = 60
+const NOTES_PER_PAGE = 12
+const SENTENCE_GROUPS_PER_PAGE = 4
 
 export function ArchivePage() {
   const navigate = useNavigate()
-  const [tab, setTab] = useState<'palabras' | 'gramatica'>('palabras')
-  const [filter, setFilter] = useState('all')
-  const [mode, setMode] = useState<'listen' | 'speak' | 'write'>('listen')
+  const [tab, setTab] = useState<'palabras' | 'gramatica' | 'frases'>('palabras')
+  const [mode, setMode] = useState<'sentences' | 'listen' | 'speak' | 'write'>('sentences')
+
+  const [wordFilter, setWordFilter] = useState('all')
+  const [sentenceFilter, setSentenceFilter] = useState('all')
+  const [wordHsk, setWordHsk] = useState<HskFilter>('all')
+  const [sentenceHsk, setSentenceHsk] = useState<HskFilter>('all')
+
   // paginación progresiva: con todo el curso visto son 800+ fichas y 100+
   // apuntes — volcarlos de golpe congela el navegador móvil
   const [wordPage, setWordPage] = useState(0)
   const [notePage, setNotePage] = useState(0)
+  const [sentencePage, setSentencePage] = useState(0)
+
+  const [selectedWordId, setSelectedWordId] = useState<string | null>(null)
+  const [selectedSentence, setSelectedSentence] = useState<StudySentence | null>(null)
+
   const completedKey = useProgress((s) => Object.keys(s.completed).join(','))
-  const completed = completedKey ? completedKey.split(',') : []
+  const adminMode = useProgress((s) => s.settings.adminMode)
 
-  const seen = seenEntries(completed)
-  const notes = unlockedNotes(completed)
+  const completed = useMemo(() => (completedKey ? completedKey.split(',') : []), [completedKey])
+  const everyLesson = useMemo(() => allLessonIds(), [])
+  const effectiveCompleted = adminMode ? everyLesson : completed
 
-  const words = seen
-    .map((id) => entriesById.get(id))
-    .filter((e): e is NonNullable<typeof e> => Boolean(e))
-    .filter((e) => {
-      if (filter === 'all') return true
-      const mod = modules.find((m) => m.entries.some((en) => en.id === e.id))
-      return mod?.id === filter
-    })
+  // Godmode: el supervisor ve el archivo completo (palabras, apuntes y frases)
+  const seen = useMemo(
+    () =>
+      adminMode
+        ? modules.flatMap((m) => m.entries.map((entry) => entry.id))
+        : seenEntries(completed),
+    [adminMode, completed],
+  )
+  const seenSet = useMemo(() => new Set(seen), [seen])
+  const notes = useMemo(
+    () => unlockedNotes(adminMode ? everyLesson : completed),
+    [adminMode, everyLesson, completed],
+  )
+  const studySentences = useMemo(() => unlockedStudySentences(effectiveCompleted), [effectiveCompleted])
+  const sentenceGroups = useMemo(() => groupStudySentences(studySentences), [studySentences])
 
-  const WORDS_PER_PAGE = 60
-  const NOTES_PER_PAGE = 12
+  const entryModule = useMemo(() => {
+    const map = new Map<string, VaultModule>()
+    for (const module of modules) {
+      for (const entry of module.entries) map.set(entry.id, module)
+    }
+    return map
+  }, [])
+
+  const words = useMemo(
+    () =>
+      seen
+        .map((id) => entriesById.get(id))
+        .filter((entry): entry is VocabEntry => Boolean(entry))
+        .filter((entry) => {
+          const module = entryModule.get(entry.id)
+          if (!module) return false
+          if (wordHsk !== 'all' && module.hsk !== wordHsk) return false
+          return wordFilter === 'all' || module.id === wordFilter
+        }),
+    [seen, entryModule, wordHsk, wordFilter],
+  )
+
+  const wordModules = useMemo(
+    () =>
+      modules.filter(
+        (module) =>
+          (wordHsk === 'all' || module.hsk === wordHsk) &&
+          module.entries.some((entry) => seenSet.has(entry.id)),
+      ),
+    [seenSet, wordHsk],
+  )
+
+  const sentenceGroupsForLevel = useMemo(
+    () => sentenceGroups.filter((group) => sentenceHsk === 'all' || group.hsk === sentenceHsk),
+    [sentenceGroups, sentenceHsk],
+  )
+  const sentenceModules = useMemo(
+    () => modules.filter((module) => sentenceGroupsForLevel.some((group) => group.moduleId === module.id)),
+    [sentenceGroupsForLevel],
+  )
+  const filteredSentenceGroups = useMemo(
+    () =>
+      sentenceGroupsForLevel.filter(
+        (group) => sentenceFilter === 'all' || group.moduleId === sentenceFilter,
+      ),
+    [sentenceGroupsForLevel, sentenceFilter],
+  )
+
   const shownWords = words.slice(0, (wordPage + 1) * WORDS_PER_PAGE)
   const shownNotes = notes.slice(0, (notePage + 1) * NOTES_PER_PAGE)
-  const pickFilter = (f: string) => {
-    setFilter(f)
+  const shownSentenceGroups = filteredSentenceGroups.slice(
+    0,
+    (sentencePage + 1) * SENTENCE_GROUPS_PER_PAGE,
+  )
+  const remainingSentences = filteredSentenceGroups
+    .slice((sentencePage + 1) * SENTENCE_GROUPS_PER_PAGE)
+    .reduce((total, group) => total + group.items.length, 0)
+
+  const selectedWord = selectedWordId ? entriesById.get(selectedWordId) : undefined
+  const archiveEmpty = seen.length === 0 && notes.length === 0 && studySentences.length === 0
+
+  const pickWordFilter = (filter: string) => {
+    setWordFilter(filter)
     setWordPage(0)
+  }
+  const pickWordHsk = (hsk: HskFilter) => {
+    setWordHsk(hsk)
+    setWordFilter('all')
+    setWordPage(0)
+  }
+  const pickSentenceFilter = (filter: string) => {
+    setSentenceFilter(filter)
+    setSentencePage(0)
+  }
+  const pickSentenceHsk = (hsk: HskFilter) => {
+    setSentenceHsk(hsk)
+    setSentenceFilter('all')
+    setSentencePage(0)
   }
 
   return (
     <div className="flex flex-col gap-3 p-4 pb-8">
       <Prompt className="pt-1">▓ ARCHIVO DEL REFUGIO ▓</Prompt>
+      {adminMode && (
+        <p className="text-center text-xs tracking-wider text-vault-teal">
+          👁 MODO SUPERVISOR · ARCHIVO COMPLETO DESBLOQUEADO
+        </p>
+      )}
 
-      <div className="grid grid-cols-2 gap-2">
-        <button
-          type="button"
-          className={`choice rounded py-2 font-display text-xl ${tab === 'palabras' ? 'choice-selected text-vault-300' : 'text-vault-600'}`}
-          onClick={() => setTab('palabras')}
-        >
+      <div className="grid grid-cols-3 gap-2">
+        <TabButton active={tab === 'palabras'} onClick={() => setTab('palabras')}>
           PALABRAS ({seen.length})
-        </button>
-        <button
-          type="button"
-          className={`choice rounded py-2 font-display text-xl ${tab === 'gramatica' ? 'choice-selected text-vault-300' : 'text-vault-600'}`}
-          onClick={() => setTab('gramatica')}
-        >
+        </TabButton>
+        <TabButton active={tab === 'gramatica'} onClick={() => setTab('gramatica')}>
           GRAMÁTICA ({notes.length})
-        </button>
+        </TabButton>
+        <TabButton active={tab === 'frases'} onClick={() => setTab('frases')}>
+          FRASES ({studySentences.length})
+        </TabButton>
       </div>
 
-      {!completed.length && (
+      {archiveEmpty && (
         <Panel className="p-5 text-center">
           <p className="text-sm text-vault-500">
             El archivo está vacío. Completa lecciones del mapa para registrar entradas aquí.
@@ -72,64 +201,72 @@ export function ArchivePage() {
         </Panel>
       )}
 
-      {tab === 'palabras' && completed.length > 0 && (
+      {tab === 'palabras' && seen.length > 0 && (
         <>
-          <div className="flex flex-wrap gap-1.5">
-            <button type="button" onClick={() => pickFilter('all')} className={filterChip(filter === 'all')}>
+          <HskChips value={wordHsk} onChange={pickWordHsk} />
+
+          <div className="flex flex-wrap items-center gap-1.5">
+            <span className="text-xs text-vault-600">SECTOR:</span>
+            <button type="button" onClick={() => pickWordFilter('all')} className={filterChip(wordFilter === 'all')}>
               TODOS
             </button>
-            {modules
-              .filter((m) => m.entries.some((e) => seen.includes(e.id)))
-              .map((m) => (
-                <button key={m.id} type="button" onClick={() => pickFilter(m.id)} className={filterChip(filter === m.id)}>
-                  {m.code}
-                </button>
-              ))}
+            {wordModules.map((module) => (
+              <button
+                key={module.id}
+                type="button"
+                onClick={() => pickWordFilter(module.id)}
+                className={filterChip(wordFilter === module.id)}
+              >
+                {module.code}
+              </button>
+            ))}
           </div>
+
           <div className="flex flex-wrap items-center gap-1.5">
             <span className="text-xs text-vault-600">TOCAR UNA PALABRA PARA:</span>
-            {(
-              [
-                ['listen', '🔊 ESCUCHAR'],
-                ['speak', '🎤 PRONUNCIAR'],
-                ['write', '✍️ ESCRIBIR'],
-              ] as const
-            ).map(([m, label]) => (
+            {WORD_MODES.map(([value, label]) => (
               <button
-                key={m}
+                key={value}
                 type="button"
-                onClick={() => setMode(m)}
-                className={filterChip(mode === m)}
+                onClick={() => setMode(value)}
+                className={filterChip(mode === value)}
               >
                 {label}
               </button>
             ))}
           </div>
-          <div className="grid grid-cols-2 gap-2">
-            {shownWords.map((e) => (
-              <button
-                key={e.id}
-                type="button"
-                className="choice rounded p-3 text-left"
-                onClick={() => {
-                  if (mode === 'listen') speakEntry(e)
-                  else navigate(`/practice/${mode}/${e.id}`)
-                }}
-              >
-                <div className="flex items-center gap-2">
-                  {e.emoji && <span className="text-xl">{e.emoji}</span>}
-                  <span className="font-hanzi text-2xl text-vault-100">{e.hanzi}</span>
-                </div>
-                <Pinyin text={e.pinyin} className="text-sm" />
-                <p className="text-sm text-vault-500">{e.es}</p>
-              </button>
-            ))}
-          </div>
+
+          {shownWords.length ? (
+            <div className="grid grid-cols-2 gap-2">
+              {shownWords.map((entry) => (
+                <button
+                  key={entry.id}
+                  type="button"
+                  className="choice rounded p-3 text-left"
+                  onClick={() => {
+                    if (mode === 'sentences') setSelectedWordId(entry.id)
+                    else if (mode === 'listen') speakEntry(entry)
+                    else navigate(`/practice/${mode}/${entry.id}`)
+                  }}
+                >
+                  <div className="flex items-center gap-2">
+                    {entry.emoji && <span className="text-xl">{entry.emoji}</span>}
+                    <span className="font-hanzi text-2xl text-vault-100">{entry.hanzi}</span>
+                  </div>
+                  <Pinyin text={entry.pinyin} className="text-sm" />
+                  <p className="text-sm text-vault-500">{entry.es}</p>
+                </button>
+              ))}
+            </div>
+          ) : (
+            <p className="text-sm text-vault-500">Sin entradas para este nivel o sector.</p>
+          )}
+
           {shownWords.length < words.length && (
             <button
               type="button"
               className="btn-vault px-4 py-2 text-xl"
-              onClick={() => setWordPage((p) => p + 1)}
+              onClick={() => setWordPage((page) => page + 1)}
             >
               CARGAR MÁS ({words.length - shownWords.length} restantes)
             </button>
@@ -139,36 +276,190 @@ export function ArchivePage() {
 
       {tab === 'gramatica' && (
         <div className="flex flex-col gap-3">
-          {shownNotes.map((n) => (
-            <Panel key={n.id} className="p-4">
-              <SectionTitle className="text-xl">{n.title}</SectionTitle>
+          {shownNotes.map((note) => (
+            <Panel key={note.id} className="p-4">
+              <SectionTitle className="text-xl">{note.title}</SectionTitle>
               <div className="mt-2 space-y-2 text-sm leading-relaxed">
-                {n.body.split('\n').map((p, i) => (
-                  <p key={i}>{p}</p>
+                {note.body.split('\n').map((paragraph, i) => (
+                  <p key={i}>{paragraph}</p>
                 ))}
               </div>
               <div className="mt-3 space-y-2 border-t border-vault-700 pt-3">
-                {n.examples.map((ex, i) => (
-                  <button key={i} type="button" className="block w-full text-left hover:text-vault-100" onClick={() => speakSentence(ex)}>
-                    <span className="font-hanzi text-lg text-vault-200">{ex.hanzi} </span>
-                    <Pinyin text={ex.pinyin} className="text-xs" />{' '}
-                    <span className="text-xs text-vault-500">— {ex.es}</span>
+                {note.examples.map((example, i) => (
+                  <button
+                    key={i}
+                    type="button"
+                    className="block w-full text-left hover:text-vault-100"
+                    onClick={() => speakSentence(example)}
+                  >
+                    <span className="font-hanzi text-lg text-vault-200">{example.hanzi} </span>
+                    <Pinyin text={example.pinyin} className="text-xs" />{' '}
+                    <span className="text-xs text-vault-500">— {example.es}</span>
                   </button>
                 ))}
               </div>
             </Panel>
           ))}
+          {!notes.length && !archiveEmpty && (
+            <Panel className="p-5 text-center">
+              <p className="text-sm text-vault-500">
+                Aún no hay apuntes. Completa lecciones para desbloquear la gramática.
+              </p>
+            </Panel>
+          )}
           {shownNotes.length < notes.length && (
             <button
               type="button"
               className="btn-vault px-4 py-2 text-xl"
-              onClick={() => setNotePage((p) => p + 1)}
+              onClick={() => setNotePage((page) => page + 1)}
             >
               CARGAR MÁS APUNTES ({notes.length - shownNotes.length} restantes)
             </button>
           )}
         </div>
       )}
+
+      {tab === 'frases' && (
+        <div className="flex flex-col gap-3">
+          {studySentences.length ? (
+            <>
+              <p className="text-xs leading-relaxed text-vault-500">
+                Frases reales de misiones, apuntes y diálogos que ya has visto. Toca una para escucharla
+                y ver sus palabras clave.
+              </p>
+
+              <HskChips value={sentenceHsk} onChange={pickSentenceHsk} />
+
+              <div className="flex flex-wrap items-center gap-1.5">
+                <span className="text-xs text-vault-600">SECTOR:</span>
+                <button
+                  type="button"
+                  onClick={() => pickSentenceFilter('all')}
+                  className={filterChip(sentenceFilter === 'all')}
+                >
+                  TODOS
+                </button>
+                {sentenceModules.map((module) => (
+                  <button
+                    key={module.id}
+                    type="button"
+                    onClick={() => pickSentenceFilter(module.id)}
+                    className={filterChip(sentenceFilter === module.id)}
+                  >
+                    {module.code}
+                  </button>
+                ))}
+              </div>
+
+              {shownSentenceGroups.map((group) => (
+                <section key={group.moduleId} className="flex flex-col gap-2">
+                  <div className="flex items-baseline justify-between gap-2 border-b border-vault-700 pb-1">
+                    <h3 className="font-display text-xl tracking-wider text-vault-300">
+                      {group.code} · {group.title}
+                    </h3>
+                    <span className="shrink-0 text-xs text-vault-600">{group.items.length} frases</span>
+                  </div>
+                  <div className="flex flex-col gap-2">
+                    {group.items.map((item) => (
+                      <button
+                        key={item.order}
+                        type="button"
+                        className="choice w-full rounded p-3 text-left"
+                        onClick={() => setSelectedSentence(item)}
+                      >
+                        <div className="flex items-start justify-between gap-2">
+                          <span className="font-hanzi text-xl leading-snug text-vault-100">
+                            {item.sentence.hanzi}
+                          </span>
+                          <SentenceSourceBadge source={item.source} />
+                        </div>
+                        <Pinyin text={item.sentence.pinyin} className="text-sm" />
+                        <p className="text-sm text-vault-500">{item.sentence.es}</p>
+                        <p className="mt-1 text-[10px] text-vault-600">
+                          {item.source === 'radio' ? `🎭 ${item.dialogueTitle}` : item.lessonTitle}
+                        </p>
+                      </button>
+                    ))}
+                  </div>
+                </section>
+              ))}
+
+              {!filteredSentenceGroups.length && (
+                <p className="text-sm text-vault-500">Sin frases para este nivel o sector.</p>
+              )}
+
+              {remainingSentences > 0 && (
+                <button
+                  type="button"
+                  className="btn-vault px-4 py-2 text-xl"
+                  onClick={() => setSentencePage((page) => page + 1)}
+                >
+                  CARGAR MÁS FRASES ({remainingSentences} restantes)
+                </button>
+              )}
+            </>
+          ) : (
+            !archiveEmpty && (
+              <Panel className="p-5 text-center">
+                <p className="text-sm text-vault-500">
+                  Aún no hay frases registradas. Completa misiones para llenar el archivo.
+                </p>
+              </Panel>
+            )
+          )}
+        </div>
+      )}
+
+      {selectedWord && (
+        <WordSentencesSheet
+          entry={selectedWord}
+          completed={effectiveCompleted}
+          onClose={() => setSelectedWordId(null)}
+        />
+      )}
+      {selectedSentence && (
+        <SentenceDetailSheet item={selectedSentence} onClose={() => setSelectedSentence(null)} />
+      )}
+    </div>
+  )
+}
+
+function TabButton({
+  active,
+  onClick,
+  children,
+}: {
+  active: boolean
+  onClick: () => void
+  children: ReactNode
+}) {
+  return (
+    <button
+      type="button"
+      className={`choice min-w-0 rounded px-1 py-2 font-display text-lg leading-tight ${
+        active ? 'choice-selected text-vault-300' : 'text-vault-600'
+      }`}
+      onClick={onClick}
+    >
+      {children}
+    </button>
+  )
+}
+
+function HskChips({ value, onChange }: { value: HskFilter; onChange: (hsk: HskFilter) => void }) {
+  return (
+    <div className="flex flex-wrap items-center gap-1.5">
+      <span className="text-xs text-vault-600">NIVEL:</span>
+      {HSK_FILTERS.map((filter) => (
+        <button
+          key={String(filter.value)}
+          type="button"
+          onClick={() => onChange(filter.value)}
+          className={filterChip(value === filter.value)}
+        >
+          {filter.label}
+        </button>
+      ))}
     </div>
   )
 }
