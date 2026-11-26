@@ -5,7 +5,7 @@
    ───────────────────────────────────────────────────────────────────────────── */
 
 import { useEffect, useState } from 'react'
-import { Navigate, Route, Routes, useLocation } from 'react-router-dom'
+import { Route, Routes, useLocation } from 'react-router-dom'
 import { BootScreen } from './components/BootScreen'
 import { NavBar } from './components/NavBar'
 import { SideBar } from './components/SideBar'
@@ -21,6 +21,7 @@ import { RadioPage } from './pages/RadioPage'
 import { DialoguesPage } from './pages/DialoguesPage'
 import { ReviewPage } from './pages/ReviewPage'
 import { ShopPage } from './pages/ShopPage'
+import { NotFoundPage } from './pages/NotFoundPage'
 
 /** Clave compartida con BootScreen (primera visita) */
 const BOOT_KEY = 'cv-boot-v1'
@@ -90,7 +91,7 @@ export default function App() {
               <Route path="/archive" element={<ArchivePage />} />
               <Route path="/shop" element={<ShopPage />} />
               <Route path="/profile" element={<ProfilePage />} />
-              <Route path="*" element={<Navigate to="/" replace />} />
+              <Route path="*" element={<NotFoundPage />} />
             </Routes>
           </main>
           {!inLesson && <NavBar className="lg:hidden" />}

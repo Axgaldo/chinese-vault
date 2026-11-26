@@ -1,0 +1,101 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="robots" content="noindex" />
+    <title>404 — Chinese Vault</title>
+    <style>
+      :root {
+        color-scheme: dark;
+        --vault-bg: #030804;
+        --vault-panel: #020604;
+        --vault-border: #0f4522;
+        --vault-green: #52ff85;
+        --vault-soft: #86ffab;
+        --vault-dim: #2fae52;
+        --vault-amber: #ffb000;
+      }
+      * { box-sizing: border-box; }
+      body {
+        margin: 0;
+        min-height: 100dvh;
+        display: grid;
+        place-items: center;
+        padding: 24px;
+        background:
+          radial-gradient(ellipse 120% 80% at 50% -10%, #0a2412 0%, transparent 60%),
+          var(--vault-bg);
+        color: var(--vault-soft);
+        font-family: 'Share Tech Mono', ui-monospace, monospace;
+      }
+      main {
+        width: 100%;
+        max-width: 430px;
+        background: var(--vault-panel);
+        border: 1px solid var(--vault-border);
+        padding: 28px 24px;
+        text-align: center;
+        clip-path: polygon(10px 0, calc(100% - 10px) 0, 100% 10px, 100% calc(100% - 10px), calc(100% - 10px) 100%, 10px 100%, 0 calc(100% - 10px), 0 10px);
+      }
+      h1 {
+        margin: 0 0 10px;
+        color: var(--vault-green);
+        font-size: 22px;
+        letter-spacing: 0.08em;
+      }
+      .code {
+        display: block;
+        margin: 0 0 14px;
+        color: var(--vault-amber);
+        font-size: 64px;
+        line-height: 1;
+        letter-spacing: 0.1em;
+        text-shadow: 0 0 12px rgba(255, 176, 0, 0.35);
+      }
+      p { margin: 0 0 12px; line-height: 1.5; font-size: 14px; }
+      .bad-path {
+        display: block;
+        overflow: hidden;
+        text-overflow: ellipsis;
+        white-space: nowrap;
+        margin: 0 0 18px;
+        padding: 8px;
+        border: 1px solid var(--vault-border);
+        color: var(--vault-dim);
+        font-size: 12px;
+      }
+      a {
+        display: block;
+        width: 100%;
+        padding: 12px;
+        border: 1px solid var(--vault-dim);
+        color: var(--vault-green);
+        font: inherit;
+        font-size: 18px;
+        text-align: center;
+        text-decoration: none;
+      }
+      a:hover { border-color: var(--vault-green); color: #e2ffee; }
+      small { display: block; margin-top: 14px; color: var(--vault-dim); font-size: 11px; }
+    </style>
+  </head>
+  <body>
+    <main>
+      <h1>▓ SEÑAL PERDIDA ▓</h1>
+      <span class="code">404</span>
+      <p>La URL no apunta a ninguna pantalla del refugio.</p>
+      <span class="bad-path" id="bad-path"></span>
+      <a id="home" href="./">VOLVER AL REFUGIO ▸</a>
+      <small>Chinese Vault · vuelve al inicio y sigue entrenando.</small>
+    </main>
+    <script>
+      ;(() => {
+        const path = location.pathname
+        const base = path.startsWith('/chinese-vault') ? '/chinese-vault/' : '/'
+        document.getElementById('home').href = base
+        document.getElementById('bad-path').textContent = path + location.search + location.hash
+      })()
+    </script>
+  </body>
+</html>

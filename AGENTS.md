@@ -126,7 +126,7 @@ src/
 │   ├── NavBar.tsx       # 6 tabs + badge de repasos pendientes (tick 60s)
 │   └── ui.tsx           # Btn, Panel, Chip, Meter, SectionTitle, Prompt, SpeakerBtn
 ├── pages/               # Home (mapa por niveles plegable), Lesson, Review (SRS, tope 30),
-│   │                    # Archive (paginado), Radio, Dialogues, Practice, Profile, Shop
+│   │                    # Archive (paginado), Radio, Dialogues, Practice, Profile, Shop, NotFound
 ├── App.tsx              # rutas + carcasa (max-w-460px) + overlays CRT
 └── main.tsx             # initSfx/initSync/syncDay/settings + HashRouter
 scripts/generate-audio.ts  # msedge-tts → public/audio (slugs CON tonos desde v2.9)
@@ -415,6 +415,13 @@ service cloud.firestore {
   PRIMERA actualización desde builds antiguas: el banner no existe en la build vieja.
 - No cambiar a `registerType: 'prompt'` sin revisar esto: la elección de `autoUpdate` + banner es
   deliberada para no dejar un SW en `waiting` bloqueando la primera transición.
+
+## 404 y rutas (v3.6.1)
+
+- `public/404.html`: 404 estático de GitHub Pages para paths que no existen. Calcula el enlace a
+  la base (`/chinese-vault/` en Pages, `/` en local) y no carga assets de la app.
+- `pages/NotFoundPage.tsx`: cubre rutas hash desconocidas (`/#/loquesea`); `App.tsx` la monta en
+  `*` (antes redirigía en silencio al inicio). Mantiene el estilo y el botón VOLVER AL REFUGIO.
 
 ## HSK 3 (v3.0.0 — en curso)
 
