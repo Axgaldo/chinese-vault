@@ -315,7 +315,7 @@ export function ArchivePage() {
           </div>
 
           <div className="flex flex-wrap items-center gap-1.5">
-            <span className="text-xs text-vault-600">TOCAR UNA PALABRA PARA:</span>
+            <span className="text-xs text-vault-600">PULSA PARA:</span>
             {WORD_MODES.map(([value, label]) => (
               <button
                 key={value}
