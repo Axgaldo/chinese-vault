@@ -9,6 +9,7 @@ import { HashRouter } from 'react-router-dom'
 import App from './App'
 import { setAudioRate } from './lib/audio'
 import { maybeShowStreakReminder, snoozeStreakReminder, SNOOZE_HOURS } from './lib/notify'
+import { initPWA } from './lib/pwa'
 import { initSync } from './lib/sync'
 import { initSfx, setSfxEnabled } from './lib/sfx'
 import { useProgress } from './stores/useProgress'
@@ -34,6 +35,9 @@ window.addEventListener('pointerdown', () => initSfx(), { once: true, capture: t
 
 // Firebase (si hay .env) — auth anónima + sincronización Firestore
 initSync()
+
+// PWA: aviso de nueva versión + comprobaciones al volver a la app
+initPWA()
 
 // Recordatorio de racha ☢: el SW avisa cuando se pospone; se comprueba
 // al arrancar, al volver a la app y cada 5 minutos.

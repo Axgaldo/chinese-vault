@@ -1,0 +1,97 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="robots" content="noindex" />
+    <title>Chinese Vault — limpiar caché</title>
+    <style>
+      :root {
+        color-scheme: dark;
+        --vault-bg: #030804;
+        --vault-panel: #020604;
+        --vault-border: #0f4522;
+        --vault-green: #52ff85;
+        --vault-soft: #86ffab;
+        --vault-dim: #2fae52;
+      }
+      * { box-sizing: border-box; }
+      body {
+        margin: 0;
+        min-height: 100dvh;
+        display: grid;
+        place-items: center;
+        padding: 24px;
+        background:
+          radial-gradient(ellipse 120% 80% at 50% -10%, #0a2412 0%, transparent 60%),
+          var(--vault-bg);
+        color: var(--vault-soft);
+        font-family: 'Share Tech Mono', ui-monospace, monospace;
+      }
+      main {
+        width: 100%;
+        max-width: 430px;
+        background: var(--vault-panel);
+        border: 1px solid var(--vault-border);
+        padding: 24px;
+        clip-path: polygon(10px 0, calc(100% - 10px) 0, 100% 10px, 100% calc(100% - 10px), calc(100% - 10px) 100%, 10px 100%, 0 calc(100% - 10px), 0 10px);
+      }
+      h1 {
+        margin: 0 0 12px;
+        color: var(--vault-green);
+        font-size: 22px;
+        letter-spacing: 0.08em;
+        text-align: center;
+      }
+      p { margin: 0 0 18px; line-height: 1.5; font-size: 14px; }
+      #status { color: var(--vault-green); }
+      button, a {
+        display: block;
+        width: 100%;
+        padding: 12px;
+        border: 1px solid var(--vault-dim);
+        background: transparent;
+        color: var(--vault-green);
+        font: inherit;
+        font-size: 18px;
+        text-align: center;
+        text-decoration: none;
+        cursor: pointer;
+      }
+      button { margin-top: 10px; }
+      button:hover, a:hover { border-color: var(--vault-green); color: #e2ffee; }
+      small { display: block; margin-top: 14px; color: var(--vault-dim); font-size: 11px; line-height: 1.4; }
+    </style>
+  </head>
+  <body>
+    <main>
+      <h1>▓ LIMPIEZA DEL REFUGIO ▓</h1>
+      <p id="status">Borrando service worker y caché de la app…</p>
+      <p>Tu progreso no se toca. Solo se limpia la copia antigua de la aplicación para que puedas cargar la última versión.</p>
+      <a id="back" href="./">VOLVER AL REFUGIO ▸</a>
+      <small>Si esto no funciona, cierra todas las pestañas de Chinese Vault, vuelve a abrir esta página y prueba de nuevo.</small>
+    </main>
+    <script>
+      ;(async () => {
+        const status = document.getElementById('status')
+        const back = document.getElementById('back')
+        try {
+          if ('serviceWorker' in navigator) {
+            const registrations = await navigator.serviceWorker.getRegistrations()
+            await Promise.all(registrations.map((registration) => registration.unregister()))
+          }
+          if ('caches' in window) {
+            const keys = await caches.keys()
+            await Promise.all(keys.map((key) => caches.delete(key)))
+          }
+          status.textContent = 'Caché borrada. Abriendo la última versión…'
+          window.setTimeout(() => window.location.replace('./'), 350)
+        } catch (error) {
+          status.textContent = 'No se pudo limpiar todo automáticamente.'
+          back.textContent = 'REINTENTAR ▸'
+          back.href = './reset.html'
+        }
+      })()
+    </script>
+  </body>
+</html>

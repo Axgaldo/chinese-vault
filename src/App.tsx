@@ -9,6 +9,7 @@ import { Navigate, Route, Routes, useLocation } from 'react-router-dom'
 import { BootScreen } from './components/BootScreen'
 import { NavBar } from './components/NavBar'
 import { SideBar } from './components/SideBar'
+import { UpdateBanner } from './components/UpdateBanner'
 import { useToasts } from './stores/useToasts'
 import { useProgress } from './stores/useProgress'
 import { ArchivePage } from './pages/ArchivePage'
@@ -97,6 +98,7 @@ export default function App() {
       </div>
 
       <ToastStack />
+      <UpdateBanner />
       {!booted && <BootScreen onHide={() => setBooted(true)} />}
     </>
   )

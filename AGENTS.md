@@ -103,6 +103,7 @@ src/
 │   ├── questions.ts     # distractores en runtime + reviewStepFor (dedup por etiqueta visible)
 │   ├── sentences.ts     # banco de frases (misiones/apuntes/radio) + palabras clave
 │   ├── search.ts        # búsqueda normalizada (hanzi/pinyin/es) del Archivo
+│   ├── pwa.ts           # aviso/actualización de la PWA + forzar limpieza de SW/caché
 │   ├── achievements.ts  # catálogo de logros + newlyUnlocked (se sellan en el store)
 │   ├── sfx.ts           # WebAudio bleeps retro
 │   ├── firebase.ts      # loadFirebase() perezoso (chunk aparte)
@@ -110,6 +111,7 @@ src/
 ├── stores/
 │   ├── useProgress.ts   # zustand persist: xp, chapas, racha, completadas, srs, logros, ajustes
 │   ├── useAuth.ts       # modo local/anon/account (no persistido)
+│   ├── useUpdate.ts     # estado del aviso de nueva versión (no persistido)
 │   └── useToasts.tsx    # avisos flotantes (logros/chapas) con autodesaparición
 ├── components/
 │   ├── challenges.tsx   # LOS RETOS (intro, note, choose-es, choose-hanzi, listen,
@@ -119,6 +121,7 @@ src/
 │   ├── LessonRunner.tsx # cola de pasos, reintentos (pos+4), XP, estrellas, completado
 │   ├── Pinyin.tsx       # pinyin coloreado por tono (POR SÍLABA, syllabify)
 │   ├── SentenceSheets.tsx # fichas modales de frases (palabra y detalle + palabras clave)
+│   ├── UpdateBanner.tsx # aviso de nueva versión con botón RECARGAR
 │   ├── BootScreen.tsx   # arranque VAULT-OS (una vez, localStorage 'cv-boot-v1')
 │   ├── NavBar.tsx       # 6 tabs + badge de repasos pendientes (tick 60s)
 │   └── ui.tsx           # Btn, Panel, Chip, Meter, SectionTitle, Prompt, SpeakerBtn
@@ -394,6 +397,24 @@ service cloud.firestore {
   autoplay de la ficha usa un timer para evitar el doble efecto de StrictMode. En el Archivo
   `speakSentence(..., true)` elige al azar MP3/TTS y usa el otro solo si falla.
 - **Pendiente/futuro:** dictado de frases y SRS de frases (examen puntuado). No implementados.
+
+## Actualizaciones de la PWA (v3.6.0)
+
+- El SW sigue en `autoUpdate` (`skipWaiting` + `clients.claim`). `lib/pwa.ts` escucha
+  `controllerchange` y, si ya había un SW controlando (`hadController`), muestra
+  `components/UpdateBanner.tsx`: "NUEVA VERSIÓN LISTA · RECARGAR" (recarga sin F5, también en PWA).
+- Registro manual (`injectRegister: false`): `lib/pwa.ts` registra `sw.js?v=APP_VERSION` con
+  `updateViaCache: 'none'`. El script inyectado por el plugin no permitía controlar la caché del
+  `sw.js` y Chrome podía seguir sirviendo uno viejo durante horas.
+- Comprobaciones: al volver a la app (`visibilitychange`/`pageshow`) y cada 30 min,
+  `registration.update()`. En Perfil → Actualizaciones: "BUSCAR ACTUALIZACIÓN" (toasts de
+  resultado) y "FORZAR ACTUALIZACIÓN" (unregister de SW + borrar `caches` + reload; NO toca
+  localStorage/progreso; los audios se re-descargan).
+- `public/reset.html`: escape para una PWA atascada que ni desinstalando se actualiza. Se abre a
+  mano (`.../reset.html`), desregistra el SW, borra cachés y redirige a la app. Es la vía para la
+  PRIMERA actualización desde builds antiguas: el banner no existe en la build vieja.
+- No cambiar a `registerType: 'prompt'` sin revisar esto: la elección de `autoUpdate` + banner es
+  deliberada para no dejar un SW en `waiting` bloqueando la primera transición.
 
 ## HSK 3 (v3.0.0 — en curso)
 

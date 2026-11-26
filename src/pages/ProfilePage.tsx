@@ -16,8 +16,10 @@ import {
   requestNotificationPermission,
   SNOOZE_HOURS,
 } from '../lib/notify'
+import { checkForUpdate, forceUpdate } from '../lib/pwa'
 import { APP_VERSION, GITHUB_URL, GITHUB_USER } from '../lib/version'
 import { useProgress } from '../stores/useProgress'
+import { useUpdate } from '../stores/useUpdate'
 import { useAuth } from '../stores/useAuth'
 import { rankFor, SCRIPT_MODES, type ScriptMode, VFX_OPTIONS } from '../types/progress'
 import { BODY_FONTS } from '../types/progress'
@@ -40,6 +42,8 @@ export function ProfilePage() {
 
   const [authMsg, setAuthMsg] = useState<string | null>(null)
   const [confirmReset, setConfirmReset] = useState(false)
+  const [confirmForce, setConfirmForce] = useState(false)
+  const updateChecking = useUpdate((s) => s.checking)
 
   const { current: rank, next: nextRank, progress: rankProgress } = rankFor(xp)
   const seenCount = seenEntries(completed).length
@@ -559,6 +563,48 @@ export function ProfilePage() {
         <p className="border-t border-vault-700 pt-3 text-xs text-vault-600">
           temas, letras y VFX sin comprar se consiguen en la Tienda del Refugio
         </p>
+      </Panel>
+
+      <SectionTitle>🔄 ACTUALIZACIONES</SectionTitle>
+      <Panel className="space-y-3 p-4">
+        <div className="flex items-center justify-between gap-2">
+          <span className="text-sm">Versión instalada</span>
+          <span className="font-display text-lg text-vault-300">{APP_VERSION}</span>
+        </div>
+        <p className="text-xs leading-relaxed text-vault-600">
+          En la PWA no hace falta F5: si hay una versión nueva, aparecerá un aviso para recargar.
+          También puedes buscarla aquí.
+        </p>
+        <Btn className="w-full" onClick={() => void checkForUpdate(true)} disabled={updateChecking}>
+          {updateChecking ? 'BUSCANDO…' : 'BUSCAR ACTUALIZACIÓN'}
+        </Btn>
+        <p className="text-[11px] leading-relaxed text-vault-600">
+          Si la app se queda atascada en una versión vieja, abre{' '}
+          <a className="text-vault-400 underline" href="./reset.html" target="_blank" rel="noreferrer">
+            reset.html
+          </a>{' '}
+          o fuerza la actualización. Tu progreso no se borra.
+        </p>
+        {confirmForce ? (
+          <div className="space-y-2 border-t border-vault-700 pt-3">
+            <p className="text-sm text-vault-red">
+              Se borrará la caché y se recargará la app. El progreso no se toca, pero los audios se
+              volverán a descargar. ¿Seguro?
+            </p>
+            <div className="flex gap-2">
+              <Btn variant="amber" className="flex-1" onClick={() => void forceUpdate()}>
+                FORZAR AHORA
+              </Btn>
+              <Btn className="flex-1" onClick={() => setConfirmForce(false)}>
+                CANCELAR
+              </Btn>
+            </div>
+          </div>
+        ) : (
+          <Btn variant="amber" className="w-full" onClick={() => setConfirmForce(true)}>
+            FORZAR ACTUALIZACIÓN
+          </Btn>
+        )}
       </Panel>
 
       <SectionTitle>ZONA PELIGROSA</SectionTitle>

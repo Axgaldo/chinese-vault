@@ -21,6 +21,9 @@ export default defineConfig({
       srcDir: 'src',
       filename: 'sw.ts',
       registerType: 'autoUpdate',
+      // Registro manual en lib/pwa.ts: URL versionada + updateViaCache: 'none'
+      // (el script inyectado no permite controlar la caché del sw.js).
+      injectRegister: false,
       includeAssets: ['favicon.svg', 'apple-touch-icon.png', 'icon-192.png', 'icon-512.png', 'icon-512-maskable.png'],
       manifest: {
         name: 'Chinese Vault — aprende chino desde 0',
