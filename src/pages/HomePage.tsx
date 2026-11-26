@@ -3,10 +3,11 @@
    ───────────────────────────────────────────────────────────────────────────── */
 
 import { useMemo, useState } from 'react'
-import { useNavigate } from 'react-router-dom'
+import { Link, useNavigate } from 'react-router-dom'
 import { isLessonUnlocked, lessonById, moduleOfLesson, modules, nextLessonId } from '../content'
 import { sfx } from '../lib/sfx'
 import { APP_VERSION, GITHUB_URL, GITHUB_USER } from '../lib/version'
+import { useAuth } from '../stores/useAuth'
 import { useProgress } from '../stores/useProgress'
 import { rankFor, type LessonRecord } from '../types/progress'
 import { CapsIcon, Chip, GithubMark, Meter, Panel, SectionTitle, VaultDoorMark } from '../components/ui'
@@ -28,6 +29,7 @@ export function HomePage() {
   const caps = useProgress((s) => s.caps)
   const streak = useProgress((s) => s.streakDays)
   const adminMode = useProgress((s) => s.settings.adminMode)
+  const authMode = useAuth((s) => s.mode)
   const due = useProgress((s) => Object.values(s.srs).filter((c) => c.due <= Date.now()).length)
   const { current: rank, next: nextRank, progress: rankProgress } = rankFor(xp)
 
@@ -42,8 +44,20 @@ export function HomePage() {
           <h1 className="font-display text-3xl leading-none tracking-wider text-vault-400 glow sm:text-4xl sm:tracking-widest">
             CHINESE VAULT
           </h1>
-          <p className="mt-1 truncate text-[10px] leading-tight text-vault-600 sm:text-xs">
-            SISTEMA DE ENTRENAMIENTO LINGÜÍSTICO · {APP_VERSION}
+          <p className="mt-1 text-[10px] leading-tight text-vault-600 sm:text-xs">
+            aprende chino desde 0 · {APP_VERSION}
+            {authMode !== 'account' && (
+              <>
+                {' · '}
+                <Link
+                  to="/profile"
+                  state={{ scrollTo: 'cuenta' }}
+                  className="text-vault-400 underline decoration-dotted underline-offset-2 hover:text-vault-100"
+                >
+                  inicia sesión
+                </Link>
+              </>
+            )}
           </p>
         </div>
         <div className="flex shrink-0 flex-col items-end gap-1">
@@ -108,7 +122,7 @@ export function HomePage() {
       <LevelMap records={records} completed={completed} adminMode={adminMode} nextLessonId={nextId} onPlay={(lessonId) => navigate(`/lesson/${lessonId}`)} />
 
       <footer className="flex flex-col items-center gap-1 text-center">
-        <p className="text-xs text-vault-500">中文 · aprende chino desde cero, en español</p>
+        <p className="text-xs text-vault-500">中文 · SISTEMA DE ENTRENAMIENTO LINGÜÍSTICO</p>
         <a
           href={GITHUB_URL}
           target="_blank"

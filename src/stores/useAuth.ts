@@ -4,7 +4,7 @@
 
 import { create } from 'zustand'
 
-export type AuthMode = 'local' | 'anon' | 'account'
+export type AuthMode = 'local' | 'anon' | 'account' | 'expired'
 
 interface AuthStore {
   mode: AuthMode

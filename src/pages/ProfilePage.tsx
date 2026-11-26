@@ -2,15 +2,15 @@
    PERFIL DEL MORADOR — rango, estadísticas, cuenta de nube y ajustes
    ───────────────────────────────────────────────────────────────────────────── */
 
-import { useState } from 'react'
-import { useNavigate } from 'react-router-dom'
+import { useEffect, useRef, useState } from 'react'
+import { useLocation, useNavigate } from 'react-router-dom'
 import type { OAuthCredential } from 'firebase/auth'
 import { allLessons, modules, seenEntries } from '../content'
 import { ACHIEVEMENTS } from '../lib/achievements'
 import { speakHanzi } from '../lib/audio'
 import { sfx } from '../lib/sfx'
 import { firebaseEnabled, loadFirebase } from '../lib/firebase'
-import { preferCloudOnNextAuth } from '../lib/sync'
+import { HAD_ACCOUNT_KEY, preferCloudOnNextAuth } from '../lib/sync'
 import {
   notificationPermission,
   requestNotificationPermission,
@@ -43,7 +43,19 @@ export function ProfilePage() {
   const [authMsg, setAuthMsg] = useState<string | null>(null)
   const [confirmReset, setConfirmReset] = useState(false)
   const [confirmForce, setConfirmForce] = useState(false)
+  const [signingIn, setSigningIn] = useState(false)
+  const signingInRef = useRef(false)
   const updateChecking = useUpdate((s) => s.checking)
+  const location = useLocation()
+
+  useEffect(() => {
+    const target = (location.state as { scrollTo?: string } | null)?.scrollTo
+    if (!target) return
+    const frame = requestAnimationFrame(() => {
+      document.getElementById(target)?.scrollIntoView({ behavior: 'smooth', block: 'start' })
+    })
+    return () => cancelAnimationFrame(frame)
+  }, [location.state])
 
   const { current: rank, next: nextRank, progress: rankProgress } = rankFor(xp)
   const seenCount = seenEntries(completed).length
@@ -137,7 +149,7 @@ export function ProfilePage() {
    * • al ENTRAR a una cuenta existente, la NUBE PRIORIZA (flag en sessionStorage:
    *   sobrevive al viaje de ida y vuelta del redirect).
    */
-  const googleSignIn = async () => {
+  const runGoogleSignIn = async () => {
     const fb = await loadFirebase()
     if (!fb) return
     const {
@@ -172,9 +184,19 @@ export function ProfilePage() {
             } else {
               await signInWithPopup(fb.auth, provider)
             }
-          } else if (code === 'auth/popup-blocked') {
-            setAuthMsg('Ventana bloqueada: redirigiendo a Google… (la app se recargará)')
+          } else if (
+            code === 'auth/popup-blocked' ||
+            code === 'auth/operation-not-supported-in-this-environment'
+          ) {
+            setAuthMsg('Ventana no disponible: redirigiendo a Google… (la app se recargará)')
             await linkWithRedirect(user, provider)
+            return
+          } else if (
+            code === 'auth/popup-closed-by-user' ||
+            code === 'auth/cancelled-popup-request'
+          ) {
+            setAuthMsg('Has cerrado la ventana de Google. Inténtalo de nuevo.')
+            return
           } else {
             throw err
           }
@@ -184,12 +206,20 @@ export function ProfilePage() {
         try {
           await signInWithPopup(fb.auth, provider)
         } catch (err) {
-          if ((err as { code?: string }).code === 'auth/popup-blocked') {
-            setAuthMsg('Ventana bloqueada: redirigiendo a Google… (la app se recargará)')
+          const code = (err as { code?: string }).code ?? ''
+          if (
+            code === 'auth/popup-blocked' ||
+            code === 'auth/operation-not-supported-in-this-environment'
+          ) {
+            setAuthMsg('Ventana no disponible: redirigiendo a Google… (la app se recargará)')
             await signInWithRedirect(fb.auth, provider)
-          } else {
-            throw err
+            return
           }
+          if (code === 'auth/popup-closed-by-user' || code === 'auth/cancelled-popup-request') {
+            setAuthMsg('Has cerrado la ventana de Google. Inténtalo de nuevo.')
+            return
+          }
+          throw err
         }
       }
       // aplicar el estado de sesión inmediatamente
@@ -204,9 +234,23 @@ export function ProfilePage() {
     }
   }
 
+  /** Guarda contra dobles clics mientras Google/popup/redirect está en marcha. */
+  const googleSignIn = async () => {
+    if (signingInRef.current) return
+    signingInRef.current = true
+    setSigningIn(true)
+    try {
+      await runGoogleSignIn()
+    } finally {
+      signingInRef.current = false
+      setSigningIn(false)
+    }
+  }
+
   const logout = async () => {
     const fb = await loadFirebase()
     if (!fb) return
+    localStorage.removeItem(HAD_ACCOUNT_KEY)
     const { signOut } = await import('firebase/auth')
     await signOut(fb.auth)
     setAuthMsg('Sesión cerrada. Has vuelto como morador anónimo (mismo dispositivo).')
@@ -328,60 +372,6 @@ export function ProfilePage() {
             ))}
           </div>
         )}
-      </Panel>
-
-      <SectionTitle>CUENTA Y NUBE</SectionTitle>
-      <Panel className="p-4">
-        {!firebaseEnabled && (
-          <p className="text-sm text-vault-500">
-            MODO LOCAL — tu progreso vive en este dispositivo (localStorage). Para sincronizarlo entre
-            dispositivos, crea un proyecto gratuito de Firebase (plan Spark) y pega tus claves en{' '}
-            <code>.env</code>. Consulta el README del repo.
-          </p>
-        )}
-
-        {firebaseEnabled && !ready && (
-          <p className="text-sm text-vault-600">conectando con la nube…</p>
-        )}
-
-        {firebaseEnabled && ready && mode === 'account' && (
-          <div className="space-y-2">
-            <p className="text-sm">
-              CUENTA DE GOOGLE: <span className="text-vault-300">{email}</span>
-            </p>
-            <Btn variant="amber" className="w-full" onClick={() => void logout()}>
-              CERRAR SESIÓN
-            </Btn>
-          </div>
-        )}
-
-        {firebaseEnabled && ready && mode === 'anon' && (
-          <div className="space-y-2">
-            <p className="text-sm text-vault-500">
-              MORADOR ANÓNIMO ({uid?.slice(0, 8)}) — el progreso se guarda en la nube con ese id.
-              Entra con Google para llevarlo a cualquier dispositivo (sin perder nada):
-            </p>
-            {anonDaysLeft !== null && (
-              <p className="text-sm text-vault-amber">
-                ⚠ tu morador anónimo{' '}
-                {anonDaysLeft > 0 ? (
-                  <>
-                    caduca en <span className="font-display text-lg">{anonDaysLeft}</span> día
-                    {anonDaysLeft === 1 ? '' : 's'}
-                  </>
-                ) : (
-                  'caduca HOY'
-                )}{' '}
-                — Firebase lo borrará: entra con Google para hacerlo permanente
-              </p>
-            )}
-            <Btn className="w-full" onClick={() => void googleSignIn()}>
-              <span className="mr-2">🔴</span> ENTRAR CON GOOGLE ▸
-            </Btn>
-          </div>
-        )}
-
-        {authMsg && <p className="mt-2 text-sm text-vault-400">{authMsg}</p>}
       </Panel>
 
       <SectionTitle>AJUSTES DEL TERMINAL</SectionTitle>
@@ -606,6 +596,72 @@ export function ProfilePage() {
           </Btn>
         )}
       </Panel>
+
+      <div id="cuenta" className="flex flex-col gap-4 scroll-mt-4">
+        <SectionTitle>CUENTA Y NUBE</SectionTitle>
+        <Panel className="p-4">
+          {!firebaseEnabled && (
+            <p className="text-sm text-vault-500">
+              MODO LOCAL — tu progreso vive en este dispositivo (localStorage). Para sincronizarlo entre
+              dispositivos, crea un proyecto gratuito de Firebase (plan Spark) y pega tus claves en{' '}
+              <code>.env</code>. Consulta el README del repo.
+            </p>
+          )}
+
+          {firebaseEnabled && !ready && (
+            <p className="text-sm text-vault-600">conectando con la nube…</p>
+          )}
+
+          {firebaseEnabled && ready && mode === 'account' && (
+            <div className="space-y-2">
+              <p className="text-sm">
+                CUENTA DE GOOGLE: <span className="text-vault-300">{email}</span>
+              </p>
+              <Btn variant="amber" className="w-full" onClick={() => void logout()}>
+                CERRAR SESIÓN
+              </Btn>
+            </div>
+          )}
+
+          {firebaseEnabled && ready && (mode === 'anon' || mode === 'expired') && (
+            <div className="space-y-2">
+              {mode === 'expired' ? (
+                <p className="text-sm text-vault-amber">
+                  La sesión de Google de este dispositivo ha caducado. Vuelve a entrar para recuperar
+                  la nube; tu progreso local sigue aquí.
+                </p>
+              ) : (
+                <>
+                  <p className="text-sm text-vault-500">
+                    MORADOR ANÓNIMO ({uid?.slice(0, 8)}) — el progreso se guarda en la nube con ese id.
+                    Entra con Google para llevarlo a cualquier dispositivo (sin perder nada):
+                  </p>
+                  {anonDaysLeft !== null && (
+                    <p className="text-sm text-vault-amber">
+                      ⚠ tu morador anónimo{' '}
+                      {anonDaysLeft > 0 ? (
+                        <>
+                          caduca en <span className="font-display text-lg">{anonDaysLeft}</span> día
+                          {anonDaysLeft === 1 ? '' : 's'}
+                        </>
+                      ) : (
+                        'caduca HOY'
+                      )}{' '}
+                      — Firebase lo borrará: entra con Google para hacerlo permanente
+                    </p>
+                  )}
+                </>
+              )}
+              <Btn className="w-full" onClick={() => void googleSignIn()} disabled={signingIn}>
+                <span className="mr-2">🔴</span>{' '}
+                {signingIn ? 'CONECTANDO…' : 'ENTRAR CON GOOGLE ▸'}
+              </Btn>
+            </div>
+          )}
+
+          {authMsg && <p className="mt-2 text-sm text-vault-400">{authMsg}</p>}
+        </Panel>
+      </div>
 
       <SectionTitle>ZONA PELIGROSA</SectionTitle>
       <Panel className="p-4">

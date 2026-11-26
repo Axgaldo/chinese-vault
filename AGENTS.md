@@ -192,6 +192,15 @@ Sin `.env` la app es 100% local. Con `.env` (ver `.env.example`):
   cual estaba en la BBDD, aunque el dispositivo tuviera otro progreso local). Vincular por
   primera vez (linkWithPopup) conserva el local. Nunca se sube un progreso vacío, y si el
   local amanece vacío con nube con datos, se RECUPERA desde la nube (anti-reset).
+- **Persistencia Android/PWA**: `indexedDBLocalPersistence` (fallback a `browserLocalPersistence`) y
+  `auth.authStateReady()` antes de decidir la sesión. `cv-had-account` marca que el dispositivo ya
+  tuvo cuenta Google: si la restauración falla, **no** se crea un anónimo encima; `mode: 'expired'`
+  y el Perfil pide reconectar. Evita el "cierre de sesión" silencioso en Android. Migración: si la
+  build anterior guardó una cuenta en `firebase:authUser:*` de localStorage, se marca antes de
+  pasar a IndexedDB.
+- **Login a prueba de doble pulsación**: guard `signingInRef` + `signingIn` en el botón
+  ENTRAR CON GOOGLE; `operation-not-supported-in-this-environment` también redirige (PWA Android),
+  no solo `popup-blocked`. Cerrar/cancelar el popup deja un mensaje, sin redirect.
 - Documento: `users/{uid} = { progress: <ProgressState>, updatedAt }`.
 - **Reglas de seguridad** a poner en la consola (la modalidad "prueba" caduca en 30 días):
 
@@ -207,6 +216,16 @@ service cloud.firestore {
 ```
 
 - El SDK se importa perezosamente: en modo local **no se descarga** el chunk de Firebase.
+
+## Inicio y cuenta (v3.7.0)
+
+- Home: subtítulo `aprende chino desde 0 · vX`; si `useAuth.mode !== 'account'`, enlace
+  "inicia sesión" a `/profile` con `state.scrollTo = 'cuenta'`. El pie dice
+  `中文 · SISTEMA DE ENTRENAMIENTO LINGÜÍSTICO`.
+- Perfil: CUENTA Y NUBE al final (después de ACTUALIZACIONES), con `id="cuenta"`; `ProfilePage`
+  hace scroll al id si llega con `state.scrollTo`.
+- `AuthMode` incluye `'expired'` (cuenta que no se pudo restaurar); el botón de Google se
+  deshabilita mientras `signingIn`.
 
 ## Mecánicas (no tocar a la ligera, están balanceadas)
 

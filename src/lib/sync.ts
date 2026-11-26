@@ -25,6 +25,28 @@ let cloudPreferred = false
 /** Clave sessionStorage para que el flag sobreviva al login por REDIRECT (recarga total) */
 const CLOUD_FLAG = 'cv-cloud-preferred'
 
+/** Marca local: este dispositivo ya tuvo una cuenta Google vinculada. Evita que un
+ *  fallo de restauración de sesión lo degrade silenciosamente a anónimo. */
+export const HAD_ACCOUNT_KEY = 'cv-had-account'
+
+/** Migración: si la build anterior guardó una cuenta Google en localStorage,
+ *  marcar cv-had-account antes de cambiar a persistencia IndexedDB. */
+function storedAccountInLocalStorage(): boolean {
+  try {
+    for (let i = 0; i < localStorage.length; i++) {
+      const key = localStorage.key(i)
+      if (!key?.startsWith('firebase:authUser:')) continue
+      const raw = localStorage.getItem(key)
+      if (!raw) continue
+      const user = JSON.parse(raw) as { email?: string | null; isAnonymous?: boolean }
+      if (user?.email && user.isAnonymous !== true) return true
+    }
+  } catch {
+    // localStorage corrupto o bloqueado: seguimos sin marca
+  }
+  return false
+}
+
 async function pushProgress(db: import('firebase/firestore').Firestore) {
   if (!uid) return
   const data = progressData(useProgress.getState())
@@ -55,6 +77,10 @@ export function initSync() {
     return
   }
 
+  if (localStorage.getItem(HAD_ACCOUNT_KEY) !== '1' && storedAccountInLocalStorage()) {
+    localStorage.setItem(HAD_ACCOUNT_KEY, '1')
+  }
+
   void (async () => {
     const fb = await loadFirebase()
     if (!fb) return
@@ -62,31 +88,54 @@ export function initSync() {
     const {
       browserLocalPersistence,
       getRedirectResult,
+      indexedDBLocalPersistence,
       onAuthStateChanged,
       setPersistence,
       signInAnonymously,
       signInWithCredential,
+      signOut,
     } = await import('firebase/auth')
     const { doc, getDoc } = await import('firebase/firestore')
 
-    // Persistencia EXPLÍCITA local: la sesión sobrevive a cerrar la pestaña/navegador
-    // (multi-sesión: misma cuenta en PC + móvil + PWA, cada dispositivo restaurado).
-    await setPersistence(auth, browserLocalPersistence)
+    // Persistencia duradera. IndexedDB es más resistente en Android/PWA que
+    // localStorage; si el navegador no la soporta, caemos a localStorage.
+    try {
+      await setPersistence(auth, indexedDBLocalPersistence)
+    } catch {
+      await setPersistence(auth, browserLocalPersistence)
+    }
+    // Esperar a que Firebase restaure la sesión ANTES de decidir si somos anónimos.
+    await auth.authStateReady()
 
     // Retorno del login por REDIRECT: si el Google elegido ya tenía cuenta, el link
     // llega como error aquí (tras la recarga) — reutilizamos su credencial para
     // ENTRAR a la cuenta, sin volver a pedir nada al morador.
-    getRedirectResult(auth).catch(
+    const redirect = await getRedirectResult(auth).catch(
       (err: { code?: string; customData?: { credential?: unknown } }) => {
         if (err?.code === 'auth/credential-already-in-use' && err.customData?.credential) {
           preferCloudOnNextAuth()
-          void signInWithCredential(auth, err.customData.credential as never)
+          return signInWithCredential(auth, err.customData.credential as never).catch(() => null)
         }
+        return null
       },
     )
+    if (redirect?.user?.email) {
+      localStorage.setItem(HAD_ACCOUNT_KEY, '1')
+    }
 
     onAuthStateChanged(auth, (user) => {
       if (user) {
+        // Si Firebase restauró un anónimo pero este dispositivo ya tuvo cuenta,
+        // no la pisoteamos: cerramos el anónimo y pedimos reconectar.
+        if (user.isAnonymous && localStorage.getItem(HAD_ACCOUNT_KEY) === '1') {
+          void signOut(auth)
+          useAuth.getState().set('expired', null, null)
+          useAuth.getState().markReady()
+          return
+        }
+
+        if (user.email) localStorage.setItem(HAD_ACCOUNT_KEY, '1')
+
         // Política: el inicio de sesión EXPLÍCITO con Google prioriza la nube
         // (recuperas tu cuenta tal cual estaba en la base de datos).
         // El flag sobrevive a la recarga del login por REDIRECT (sessionStorage).
@@ -126,10 +175,16 @@ export function initSync() {
           }
         })()
       } else {
-        // primera visita / sesión cerrada: entra como morador anónimo
-        signInAnonymously(auth).catch((err) => {
-          console.warn('[vault] auth anónima falló', err)
-        })
+        if (localStorage.getItem(HAD_ACCOUNT_KEY) === '1') {
+          // Tenía cuenta pero la sesión no se pudo restaurar: NO crear un anónimo
+          // que la sobrescriba. El progreso local sigue; el Perfil pide reconectar.
+          useAuth.getState().set('expired', null, null)
+        } else {
+          // primera visita / sesión cerrada: entra como morador anónimo
+          signInAnonymously(auth).catch((err) => {
+            console.warn('[vault] auth anónima falló', err)
+          })
+        }
       }
       useAuth.getState().markReady()
     })
