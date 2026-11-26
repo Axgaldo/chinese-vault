@@ -102,6 +102,7 @@ src/
 │   ├── srs.ts           # SM-2 simplificado (again/hard/good/easy)
 │   ├── questions.ts     # distractores en runtime + reviewStepFor (dedup por etiqueta visible)
 │   ├── sentences.ts     # banco de frases (misiones/apuntes/radio) + palabras clave
+│   ├── search.ts        # búsqueda normalizada (hanzi/pinyin/es) del Archivo
 │   ├── achievements.ts  # catálogo de logros + newlyUnlocked (se sellan en el store)
 │   ├── sfx.ts           # WebAudio bleeps retro
 │   ├── firebase.ts      # loadFirebase() perezoso (chunk aparte)
@@ -357,7 +358,7 @@ service cloud.firestore {
   (gapPinyin undefined → hueco imposible). Las líneas usan el slug `s-{pinyin}` —
   `npm run audio` las genera.
 
-## Archivo de frases (v3.1.0)
+## Archivo de frases (v3.1.0 · búsqueda v3.2.0)
 
 - **Fuente única:** `lib/sentences.ts` construye el banco con frases REALES del curso, sin datos
   manuales: builds de misiones, ejemplos de apuntes y líneas de diálogos de sectores completados.
@@ -373,8 +374,10 @@ service cloud.firestore {
 - **Godmode:** `settings.adminMode` desbloquea TODO el archivo (palabras, apuntes y frases), no
   solo las lecciones del mapa. El aviso "👁 MODO SUPERVISOR" se muestra en el Archivo.
 - **Audio:** reutiliza los MP3 `s-{slug}` ya existentes (o TTS). Cero contenido/audio nuevo.
-- **Pendiente/futuro:** modo examen de frases (ocultar traducción/pinyin, dictado) y búsqueda en
-  el Archivo. No implementados aún.
+- **Búsqueda (v3.2.0):** `lib/search.ts` normaliza acentos, tonos, espacios y signos, y busca por
+  hanzi, pinyin (con o sin tonos) y español en palabras y frases. La fila de búsqueda aparece en
+  PALABRAS y FRASES (no en GRAMÁTICA); al buscar se resetean los filtros de sector.
+- **Pendiente/futuro:** modo examen de frases (ocultar traducción/pinyin, dictado). No implementado.
 
 ## HSK 3 (v3.0.0 — en curso)
 
@@ -429,8 +432,8 @@ resultado, 被, 得/地, conectores (虽然/如果/又/一边), clasificadores f
 
 Features candidatas: misión diaria de caravana mejorada, tienda con más temas,
 exportar/importar progreso (JSON), HSK 4, modo escritura de caracteres (trazos),
-estadísticas con gráficas, PWA iOS pulida, **búsqueda en el Archivo (palabras y frases)**
-y **modo examen de frases** (ocultar traducción/pinyin, dictado).
+estadísticas con gráficas, PWA iOS pulida y **modo examen de frases** (ocultar
+traducción/pinyin, dictado).
 
 ## Notas de entorno conocidas
 

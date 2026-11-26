@@ -13,6 +13,7 @@ import type { ReactNode } from 'react'
 import { useNavigate } from 'react-router-dom'
 import { entriesById, modules, seenEntries, unlockedNotes } from '../content'
 import { speakEntry, speakSentence } from '../lib/audio'
+import { matchesEntry, matchesStudySentence } from '../lib/search'
 import {
   allLessonIds,
   groupStudySentences,
@@ -55,6 +56,7 @@ export function ArchivePage() {
   const [tab, setTab] = useState<'palabras' | 'gramatica' | 'frases'>('palabras')
   const [mode, setMode] = useState<'sentences' | 'listen' | 'speak' | 'write'>('sentences')
 
+  const [query, setQuery] = useState('')
   const [wordFilter, setWordFilter] = useState('all')
   const [sentenceFilter, setSentenceFilter] = useState('all')
   const [wordHsk, setWordHsk] = useState<HskFilter>('all')
@@ -75,6 +77,7 @@ export function ArchivePage() {
   const completed = useMemo(() => (completedKey ? completedKey.split(',') : []), [completedKey])
   const everyLesson = useMemo(() => allLessonIds(), [])
   const effectiveCompleted = adminMode ? everyLesson : completed
+  const trimmedQuery = query.trim()
 
   // Godmode: el supervisor ve el archivo completo (palabras, apuntes y frases)
   const seen = useMemo(
@@ -84,7 +87,6 @@ export function ArchivePage() {
         : seenEntries(completed),
     [adminMode, completed],
   )
-  const seenSet = useMemo(() => new Set(seen), [seen])
   const notes = useMemo(
     () => unlockedNotes(adminMode ? everyLesson : completed),
     [adminMode, everyLesson, completed],
@@ -100,7 +102,7 @@ export function ArchivePage() {
     return map
   }, [])
 
-  const words = useMemo(
+  const wordsForLevel = useMemo(
     () =>
       seen
         .map((id) => entriesById.get(id))
@@ -109,35 +111,54 @@ export function ArchivePage() {
           const module = entryModule.get(entry.id)
           if (!module) return false
           if (wordHsk !== 'all' && module.hsk !== wordHsk) return false
-          return wordFilter === 'all' || module.id === wordFilter
+          return matchesEntry(entry, trimmedQuery)
         }),
-    [seen, entryModule, wordHsk, wordFilter],
+    [seen, entryModule, wordHsk, trimmedQuery],
   )
 
+  const words = useMemo(
+    () =>
+      wordsForLevel.filter(
+        (entry) => wordFilter === 'all' || entryModule.get(entry.id)?.id === wordFilter,
+      ),
+    [wordsForLevel, entryModule, wordFilter],
+  )
+
+  const wordIdSet = useMemo(() => new Set(wordsForLevel.map((entry) => entry.id)), [wordsForLevel])
   const wordModules = useMemo(
     () =>
       modules.filter(
         (module) =>
           (wordHsk === 'all' || module.hsk === wordHsk) &&
-          module.entries.some((entry) => seenSet.has(entry.id)),
+          module.entries.some((entry) => wordIdSet.has(entry.id)),
       ),
-    [seenSet, wordHsk],
+    [wordIdSet, wordHsk],
   )
 
   const sentenceGroupsForLevel = useMemo(
     () => sentenceGroups.filter((group) => sentenceHsk === 'all' || group.hsk === sentenceHsk),
     [sentenceGroups, sentenceHsk],
   )
+  const sentenceGroupsMatching = useMemo(
+    () =>
+      sentenceGroupsForLevel
+        .map((group) => ({
+          ...group,
+          items: group.items.filter((item) => matchesStudySentence(item, trimmedQuery)),
+        }))
+        .filter((group) => group.items.length > 0),
+    [sentenceGroupsForLevel, trimmedQuery],
+  )
   const sentenceModules = useMemo(
-    () => modules.filter((module) => sentenceGroupsForLevel.some((group) => group.moduleId === module.id)),
-    [sentenceGroupsForLevel],
+    () => modules.filter((module) => sentenceGroupsMatching.some((group) => group.moduleId === module.id)),
+    [sentenceGroupsMatching],
   )
   const filteredSentenceGroups = useMemo(
     () =>
-      sentenceGroupsForLevel.filter(
+      sentenceGroupsMatching.filter(
         (group) => sentenceFilter === 'all' || group.moduleId === sentenceFilter,
       ),
-    [sentenceGroupsForLevel, sentenceFilter],
+    [sentenceGroupsMatching, sentenceFilter],
   )
 
   const shownWords = words.slice(0, (wordPage + 1) * WORDS_PER_PAGE)
@@ -171,6 +192,13 @@ export function ArchivePage() {
     setSentenceFilter('all')
     setSentencePage(0)
   }
+  const pickQuery = (value: string) => {
+    setQuery(value)
+    setWordFilter('all')
+    setSentenceFilter('all')
+    setWordPage(0)
+    setSentencePage(0)
+  }
 
   return (
     <div className="flex flex-col gap-3 p-4 pb-8">
@@ -192,6 +220,33 @@ export function ArchivePage() {
           FRASES ({studySentences.length})
         </TabButton>
       </div>
+
+      {((tab === 'palabras' && seen.length > 0) || (tab === 'frases' && studySentences.length > 0)) && (
+        <div className="flex items-center gap-2">
+          <input
+            type="text"
+            value={query}
+            onChange={(event) => pickQuery(event.target.value)}
+            placeholder="🔍 hanzi, pinyin o español…"
+            className="choice min-w-0 flex-1 rounded px-3 py-2 text-sm text-vault-100 outline-none placeholder:text-vault-600"
+            autoComplete="off"
+            spellCheck={false}
+            inputMode="search"
+            enterKeyHint="search"
+            aria-label="buscar en palabras y frases"
+          />
+          {query && (
+            <button
+              type="button"
+              className="chip px-2 py-1 text-sm text-vault-600"
+              onClick={() => pickQuery('')}
+              aria-label="limpiar búsqueda"
+            >
+              ✕
+            </button>
+          )}
+        </div>
+      )}
 
       {archiveEmpty && (
         <Panel className="p-5 text-center">
@@ -259,7 +314,11 @@ export function ArchivePage() {
               ))}
             </div>
           ) : (
-            <p className="text-sm text-vault-500">Sin entradas para este nivel o sector.</p>
+            <p className="text-sm text-vault-500">
+              {trimmedQuery
+                ? `Sin palabras que coincidan con «${trimmedQuery}».`
+                : 'Sin entradas para este nivel o sector.'}
+            </p>
           )}
 
           {shownWords.length < words.length && (
@@ -357,7 +416,9 @@ export function ArchivePage() {
                     <h3 className="font-display text-xl tracking-wider text-vault-300">
                       {group.code} · {group.title}
                     </h3>
-                    <span className="shrink-0 text-xs text-vault-600">{group.items.length} frases</span>
+                    <span className="shrink-0 text-xs text-vault-600">
+                      {group.items.length} {group.items.length === 1 ? 'frase' : 'frases'}
+                    </span>
                   </div>
                   <div className="flex flex-col gap-2">
                     {group.items.map((item) => (
@@ -385,7 +446,11 @@ export function ArchivePage() {
               ))}
 
               {!filteredSentenceGroups.length && (
-                <p className="text-sm text-vault-500">Sin frases para este nivel o sector.</p>
+                <p className="text-sm text-vault-500">
+                  {trimmedQuery
+                    ? `Sin frases que coincidan con «${trimmedQuery}».`
+                    : 'Sin frases para este nivel o sector.'}
+                </p>
               )}
 
               {remainingSentences > 0 && (
@@ -394,7 +459,8 @@ export function ArchivePage() {
                   className="btn-vault px-4 py-2 text-xl"
                   onClick={() => setSentencePage((page) => page + 1)}
                 >
-                  CARGAR MÁS FRASES ({remainingSentences} restantes)
+                  CARGAR MÁS FRASES ({remainingSentences}{' '}
+                  {remainingSentences === 1 ? 'restante' : 'restantes'})
                 </button>
               )}
             </>
