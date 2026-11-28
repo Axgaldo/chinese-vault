@@ -72,7 +72,7 @@ export function ArchivePage() {
   const [sentenceFilter, setSentenceFilter] = useState('all')
   const [wordHsk, setWordHsk] = useState<HskFilter>('all')
   const [sentenceHsk, setSentenceHsk] = useState<HskFilter>('all')
-  const [newestFirst, setNewestFirst] = useState(false)
+  const [newestFirst, setNewestFirst] = useState(true)
 
   // paginación progresiva: con todo el curso visto son 800+ fichas y 100+
   // apuntes — volcarlos de golpe congela el navegador móvil

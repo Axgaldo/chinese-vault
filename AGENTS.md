@@ -380,7 +380,7 @@ service cloud.firestore {
   (gapPinyin undefined → hueco imposible). Las líneas usan el slug `s-{pinyin}` —
   `npm run audio` las genera.
 
-## Archivo de frases (v3.1.0 · búsqueda v3.2.0 · estudio/orden v3.8.0 · fixes v3.4.1)
+## Archivo de frases (v3.1.0 · búsqueda v3.2.0 · estudio/orden v3.8.1 · fixes v3.4.1)
 
 - **Fuente única:** `lib/sentences.ts` construye el banco con frases REALES del curso, sin datos
   manuales: builds de misiones, ejemplos de apuntes y líneas de diálogos de sectores completados.
@@ -418,9 +418,9 @@ service cloud.firestore {
 - **Atrás cierra las fichas (v3.8.0):** `Sheet` empuja una entrada de historial con `__cvSheet`;
   `popstate` cierra la ficha. X, fondo y Escape llaman a `history.back()` para limpiar la entrada.
   En Android/PWA el gesto ATRÁS cierra la ficha y mantiene el Archivo, no vuelve a Inicio.
-- **Orden del Archivo (v3.8.0):** toggle global `ANTIGUO → NUEVO` (por defecto) /
-  `NUEVO → ANTIGUO`; afecta a palabras, apuntes y frases (grupos e items) y reinicia la paginación.
-  El modo `NUEVO → ANTIGUO` está pensado para repasar lo último visto.
+- **Orden del Archivo (v3.8.1):** toggle global `NUEVO → ANTIGUO` (**por defecto**, lo último
+  aprendido primero) / `ANTIGUO → NUEVO`; afecta a palabras, apuntes y frases (grupos e items) y
+  reinicia la paginación.
 - **Pendiente/futuro:** dictado de frases y SRS de frases (examen puntuado). No implementados.
 
 ## Actualizaciones de la PWA (v3.6.0)
