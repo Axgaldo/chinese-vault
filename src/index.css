@@ -517,6 +517,19 @@ html[data-font='round'] body {
 .flash-correct { animation: flash-correct 0.7s ease-out; }
 .flash-wrong { animation: flash-wrong 0.7s ease-out; }
 
+/* Barra indeterminada (overlay de actualización) */
+@keyframes cv-indeterminate {
+  0% { transform: translateX(-120%); }
+  100% { transform: translateX(320%); }
+}
+.cv-indeterminate {
+  animation: cv-indeterminate 1.2s ease-in-out infinite;
+  will-change: transform;
+}
+@media (prefers-reduced-motion: reduce) {
+  .cv-indeterminate { animation: none; transform: translateX(100%); }
+}
+
 /* Barra de progreso segmentada (retro) */
 .meter {
   background: var(--color-vault-850);

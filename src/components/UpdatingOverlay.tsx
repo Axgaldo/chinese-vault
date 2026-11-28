@@ -1,33 +1,16 @@
 /* ─────────────────────────────────────────────────────────────────────────────
-   OVERLAY DE ACTUALIZACIÓN FORZADA — bloquea la UI y avisa de que está
-   descargando la versión nueva + audios. Persiste tras la recarga mediante
-   localStorage ('cv-updating') hasta que el SW nuevo está listo.
+   OVERLAY DE ACTUALIZACIÓN — aparece al recargar con la versión nueva y se
+   cierra SOLO a los 2 s. La app ya está cargada; el service worker termina de
+   precachear en segundo plano (no bloqueamos esperando serviceWorker.ready).
    ───────────────────────────────────────────────────────────────────────────── */
 
-import { useEffect, useState } from 'react'
-import { UPDATING_KEY } from '../lib/pwa'
 import { useUpdate } from '../stores/useUpdate'
-import { Btn, Panel } from './ui'
+import { Panel } from './ui'
 
 export function UpdatingOverlay() {
   const updating = useUpdate((s) => s.updating)
-  const [canSkip, setCanSkip] = useState(false)
-
-  useEffect(() => {
-    if (!updating) {
-      setCanSkip(false)
-      return
-    }
-    const timer = window.setTimeout(() => setCanSkip(true), 15_000)
-    return () => window.clearTimeout(timer)
-  }, [updating])
 
   if (!updating) return null
-
-  const skip = () => {
-    localStorage.removeItem(UPDATING_KEY)
-    useUpdate.getState().setUpdating(false)
-  }
 
   return (
     <div
@@ -40,17 +23,14 @@ export function UpdatingOverlay() {
           ACTUALIZANDO EL REFUGIO
         </p>
         <p className="mt-3 text-sm leading-relaxed text-vault-200">
-          Descargando la nueva versión y los audios. Puede tardar varios minutos.
+          Cargando la versión nueva. La descarga para uso sin conexión seguirá en segundo plano.
         </p>
         <div className="mt-4 h-2 overflow-hidden bg-vault-800">
-          <div className="h-full w-1/2 animate-pulse bg-vault-400" />
+          <div className="cv-indeterminate h-full w-1/3 bg-vault-400" />
         </div>
-        <p className="mt-3 text-xs text-vault-600">No cierres la app. Cuando termine, volverá a estar lista.</p>
-        {canSkip && (
-          <Btn className="mt-4 w-full" onClick={skip}>
-            SEGUIR IGUALMENTE
-          </Btn>
-        )}
+        <p className="mt-3 text-xs text-vault-600">
+          Este aviso se cierra solo. Puedes seguir en cuanto desaparezca.
+        </p>
       </Panel>
     </div>
   )

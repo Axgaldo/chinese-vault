@@ -6,7 +6,8 @@
    La app compara ese archivo con __APP_BUILD_ID__ al abrir, al volver y cada
    30 min. Si difiere, muestra un popup descartable.
    · El botón ACTUALIZAR del Perfil hace la misma comprobación: si no hay
-     versión nueva, NO recarga; si la hay, fuerza SW/caché + recarga con overlay.
+     versión nueva, NO recarga; si la hay, recarga con la versión nueva y deja
+     que el service worker se actualice en segundo plano.
    ───────────────────────────────────────────────────────────────────────────── */
 
 import { useToasts } from '../stores/useToasts'
@@ -17,8 +18,10 @@ const CHECK_GAP_MS = 60_000
 const AUTO_CHECK_MS = 30 * 60_000
 /** Una comprobación nunca debe dejar el botón bloqueado en COMPROBANDO… */
 const VERSION_TIMEOUT_MS = 8_000
+/** El overlay de actualización se cierra solo: la app ya está cargada */
+const UPDATE_OVERLAY_MS = 2_000
 
-/** Marca persistente para mostrar el overlay también tras la recarga del forzado */
+/** Marca persistente para mostrar el overlay también tras la recarga */
 export const UPDATING_KEY = 'cv-updating'
 
 const APP_BUILD_ID = typeof __APP_BUILD_ID__ === 'string' ? __APP_BUILD_ID__ : 'dev'
@@ -73,11 +76,20 @@ export function initPWA() {
   if (started) return
   started = true
 
-  // El `?cv=<timestamp>` del forzado ya cumplió su función: fuera de la barra.
+  // El `?cv=<timestamp>` de la actualización ya cumplió su función: fuera de la barra.
   const currentUrl = new URL(window.location.href)
   if (currentUrl.searchParams.has('cv')) {
     currentUrl.searchParams.delete('cv')
     window.history.replaceState(null, '', `${currentUrl.pathname}${currentUrl.search}${currentUrl.hash}`)
+  }
+
+  // Si venimos de ACTUALIZAR, la app YA es la nueva: el service worker sigue
+  // precacheando en segundo plano. Cerramos el overlay a los 2 s y NUNCA
+  // esperamos a serviceWorker.ready (en móvil tarda minutos o falla, y dejaba
+  // la pantalla bloqueada para siempre).
+  if (localStorage.getItem(UPDATING_KEY) === '1') {
+    useUpdate.getState().setUpdating(true)
+    window.setTimeout(finishUpdating, UPDATE_OVERLAY_MS)
   }
 
   if (!swSupported()) return
@@ -90,12 +102,6 @@ export function initPWA() {
     .catch(() => {
       // En dev no hay SW; en producción, si falla, la app sigue funcionando.
     })
-
-  // Si venimos de "ACTUALIZAR", el overlay sigue hasta que el SW nuevo esté activo.
-  if (localStorage.getItem(UPDATING_KEY) === '1') {
-    useUpdate.getState().setUpdating(true)
-    void navigator.serviceWorker.ready.then(finishUpdating).catch(finishUpdating)
-  }
 
   const maybeCheck = () => {
     if (document.visibilityState !== 'visible') return
@@ -120,7 +126,7 @@ export async function updateApp() {
   try {
     const result = await checkRemoteVersion(true)
     if (result === 'update') {
-      void forceUpdate()
+      applyUpdate()
     } else if (result === 'current') {
       toast('✅', 'Ya tienes la última versión')
     } else {
@@ -131,26 +137,22 @@ export async function updateApp() {
   }
 }
 
-/** Escape para una PWA atascada: borra SW y cachés, pero NO el progreso. */
-export async function forceUpdate() {
+/**
+ * ACTUALIZAR: recarga con la versión nueva y deja que el service worker se
+ * ponga al día en SEGUNDO PLANO. No desregistra el SW ni borra cachés: Workbox
+ * reutiliza los assets que no cambiaron (los audios no se vuelven a bajar) y
+ * limpia los viejos al activarse. El overlay se cierra solo a los 2 s.
+ * Para una PWA atascada de verdad está public/reset.html (limpieza dura).
+ */
+export function applyUpdate() {
   const store = useUpdate.getState()
+  if (store.updating) return
   store.setNeedRefresh(false)
   store.setUpdating(true)
   localStorage.setItem(UPDATING_KEY, '1')
-  try {
-    if (swSupported()) {
-      const registrations = await navigator.serviceWorker.getRegistrations()
-      await Promise.all(registrations.map((registration) => registration.unregister()))
-    }
-    if ('caches' in window) {
-      const keys = await caches.keys()
-      await Promise.all(keys.map((key) => caches.delete(key)))
-    }
-  } finally {
-    // Caché HTTP de GitHub Pages (max-age=600) podría devolver el HTML viejo:
-    // una query única garantiza pedir el documento al servidor.
-    const url = new URL(window.location.href)
-    url.searchParams.set('cv', String(Date.now()))
-    window.location.replace(url.toString())
-  }
+  // Caché HTTP de GitHub Pages (max-age=600) podría devolver el HTML viejo:
+  // una query única garantiza pedir el documento al servidor.
+  const url = new URL(window.location.href)
+  url.searchParams.set('cv', String(Date.now()))
+  window.location.replace(url.toString())
 }

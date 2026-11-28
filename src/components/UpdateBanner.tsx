@@ -3,7 +3,7 @@
    /version.json tiene un buildId distinto al cargado.
    ───────────────────────────────────────────────────────────────────────────── */
 
-import { forceUpdate } from '../lib/pwa'
+import { applyUpdate } from '../lib/pwa'
 import { useUpdate } from '../stores/useUpdate'
 import { Btn, Panel } from './ui'
 
@@ -26,11 +26,11 @@ export function UpdateBanner() {
           🔄 NUEVA VERSIÓN DISPONIBLE
         </p>
         <p className="mt-3 text-sm leading-relaxed text-vault-500">
-          Hay una actualización lista. Al actualizar se descargará la nueva versión y los audios;
-          puede tardar unos minutos.
+          Se recargará la app con la versión nueva. La descarga para uso sin conexión seguirá en
+          segundo plano: puedes seguir usando el refugio mientras tanto.
         </p>
         <div className="mt-4 flex flex-col gap-2">
-          <Btn className="w-full" onClick={() => void forceUpdate()}>
+          <Btn className="w-full" onClick={applyUpdate}>
             ACTUALIZAR
           </Btn>
           <Btn className="w-full" onClick={dismiss}>
