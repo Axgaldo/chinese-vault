@@ -72,6 +72,7 @@ export function ArchivePage() {
   const [sentenceFilter, setSentenceFilter] = useState('all')
   const [wordHsk, setWordHsk] = useState<HskFilter>('all')
   const [sentenceHsk, setSentenceHsk] = useState<HskFilter>('all')
+  const [newestFirst, setNewestFirst] = useState(false)
 
   // paginación progresiva: con todo el curso visto son 800+ fichas y 100+
   // apuntes — volcarlos de golpe congela el navegador móvil
@@ -180,13 +181,31 @@ export function ArchivePage() {
     [sentenceGroupsMatching, sentenceFilter],
   )
 
-  const shownWords = words.slice(0, (wordPage + 1) * WORDS_PER_PAGE)
-  const shownNotes = notes.slice(0, (notePage + 1) * NOTES_PER_PAGE)
-  const shownSentenceGroups = filteredSentenceGroups.slice(
+  const orderedWords = useMemo(
+    () => (newestFirst ? [...words].reverse() : words),
+    [words, newestFirst],
+  )
+  const orderedNotes = useMemo(
+    () => (newestFirst ? [...notes].reverse() : notes),
+    [notes, newestFirst],
+  )
+  const orderedSentenceGroups = useMemo(
+    () =>
+      newestFirst
+        ? [...filteredSentenceGroups]
+            .reverse()
+            .map((group) => ({ ...group, items: [...group.items].reverse() }))
+        : filteredSentenceGroups,
+    [filteredSentenceGroups, newestFirst],
+  )
+
+  const shownWords = orderedWords.slice(0, (wordPage + 1) * WORDS_PER_PAGE)
+  const shownNotes = orderedNotes.slice(0, (notePage + 1) * NOTES_PER_PAGE)
+  const shownSentenceGroups = orderedSentenceGroups.slice(
     0,
     (sentencePage + 1) * SENTENCE_GROUPS_PER_PAGE,
   )
-  const remainingSentences = filteredSentenceGroups
+  const remainingSentences = orderedSentenceGroups
     .slice((sentencePage + 1) * SENTENCE_GROUPS_PER_PAGE)
     .reduce((total, group) => total + group.items.length, 0)
 
@@ -216,6 +235,12 @@ export function ArchivePage() {
     setWordFilter('all')
     setSentenceFilter('all')
     setWordPage(0)
+    setSentencePage(0)
+  }
+  const pickOrder = (next: boolean) => {
+    setNewestFirst(next)
+    setWordPage(0)
+    setNotePage(0)
     setSentencePage(0)
   }
   const cycleStudyVisibility = () => {
@@ -284,6 +309,8 @@ export function ArchivePage() {
           </div>
         </>
       )}
+
+      {!archiveEmpty && <OrderChips newestFirst={newestFirst} onChange={pickOrder} />}
 
       {archiveEmpty && (
         <Panel className="p-5 text-center">
@@ -543,6 +570,26 @@ function TabButton({
     >
       {children}
     </button>
+  )
+}
+
+function OrderChips({
+  newestFirst,
+  onChange,
+}: {
+  newestFirst: boolean
+  onChange: (next: boolean) => void
+}) {
+  return (
+    <div className="flex flex-wrap items-center gap-1.5">
+      <span className="text-xs text-vault-600">ORDEN:</span>
+      <button type="button" onClick={() => onChange(false)} className={filterChip(!newestFirst)}>
+        ANTIGUO → NUEVO
+      </button>
+      <button type="button" onClick={() => onChange(true)} className={filterChip(newestFirst)}>
+        NUEVO → ANTIGUO
+      </button>
+    </div>
   )
 }
 

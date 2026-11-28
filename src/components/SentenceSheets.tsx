@@ -4,7 +4,7 @@
    · SentenceDetailSheet: una frase + audio + sus palabras clave
    ───────────────────────────────────────────────────────────────────────────── */
 
-import { useEffect, useMemo } from 'react'
+import { useEffect, useMemo, useRef } from 'react'
 import type { ReactNode } from 'react'
 import { createPortal } from 'react-dom'
 import type { VocabEntry } from '../types/content'
@@ -41,13 +41,39 @@ function contextLabel(item: StudySentence): string {
 
 /** Panel modal compartido (cierra con Escape, con el fondo o con ✕) */
 function Sheet({ title, onClose, children }: { title: string; onClose: () => void; children: ReactNode }) {
+  const onCloseRef = useRef(onClose)
+  onCloseRef.current = onClose
+
+  // Cerrar con la X, el fondo, Escape o el botón ATRÁS del móvil. Al abrir
+  // empujamos una entrada de historial con marca; atrás la consume y cierra la
+  // ficha sin cambiar de ruta (sin volver a Inicio).
+  const close = () => {
+    const state = history.state as { __cvSheet?: boolean } | null
+    if (state?.__cvSheet) history.back()
+    else onCloseRef.current()
+  }
+  const closeRef = useRef(close)
+  closeRef.current = close
+
+  const pushedRef = useRef(false)
+  useEffect(() => {
+    if (!pushedRef.current) {
+      pushedRef.current = true
+      const previous = (history.state ?? {}) as Record<string, unknown>
+      history.pushState({ ...previous, __cvSheet: true }, '')
+    }
+    const onPop = () => onCloseRef.current()
+    window.addEventListener('popstate', onPop)
+    return () => window.removeEventListener('popstate', onPop)
+  }, [])
+
   useEffect(() => {
     const onKey = (event: KeyboardEvent) => {
-      if (event.key === 'Escape') onClose()
+      if (event.key === 'Escape') closeRef.current()
     }
     window.addEventListener('keydown', onKey)
     return () => window.removeEventListener('keydown', onKey)
-  }, [onClose])
+  }, [])
 
   // Portal a #root (NO a body): así el overlay queda fuera del shell, que con el
   // VFX glitch anima transform/filter y lo convierte en containing block de
@@ -57,7 +83,7 @@ function Sheet({ title, onClose, children }: { title: string; onClose: () => voi
     <div
       className="fixed inset-0 z-[100] flex items-end justify-center bg-black/80 p-3 sm:items-center"
       role="presentation"
-      onClick={onClose}
+      onClick={close}
     >
       <Panel
         solid
@@ -69,7 +95,7 @@ function Sheet({ title, onClose, children }: { title: string; onClose: () => voi
       >
         <div className="mb-3 flex items-center justify-between gap-3">
           <h2 className="font-display text-xl tracking-wider text-vault-300">{title}</h2>
-          <Btn className="px-2 py-1 text-xl" onClick={onClose} aria-label="cerrar">
+          <Btn className="px-2 py-1 text-xl" onClick={close} aria-label="cerrar">
             ✕
           </Btn>
         </div>
