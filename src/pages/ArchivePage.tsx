@@ -30,7 +30,7 @@ import {
 } from '../components/SentenceSheets'
 import type { VaultModule, VocabEntry } from '../types/content'
 
-type HskFilter = 'all' | 0 | 1 | 2 | 3
+type HskFilter = 0 | 1 | 2 | 3
 
 type StudyVisibility = 'hanzi' | 'hanzi-pinyin' | 'hanzi-es' | 'all'
 
@@ -43,7 +43,6 @@ const STUDY_VISIBILITIES: Array<{ value: StudyVisibility; label: string }> = [
 ]
 
 const HSK_FILTERS: Array<{ value: HskFilter; label: string }> = [
-  { value: 'all', label: 'TODOS' },
   { value: 0, label: 'HSK 0' },
   { value: 1, label: 'HSK 1' },
   { value: 2, label: 'HSK 2' },
@@ -68,10 +67,10 @@ export function ArchivePage() {
 
   const [query, setQuery] = useState('')
   const [studyVisibility, setStudyVisibility] = useState<StudyVisibility>('all')
-  const [wordFilter, setWordFilter] = useState('all')
-  const [sentenceFilter, setSentenceFilter] = useState('all')
-  const [wordHsk, setWordHsk] = useState<HskFilter>('all')
-  const [sentenceHsk, setSentenceHsk] = useState<HskFilter>('all')
+  const [wordFilter, setWordFilter] = useState<string[]>([])
+  const [sentenceFilter, setSentenceFilter] = useState<string[]>([])
+  const [wordHsk, setWordHsk] = useState<HskFilter[]>([])
+  const [sentenceHsk, setSentenceHsk] = useState<HskFilter[]>([])
   const [newestFirst, setNewestFirst] = useState(true)
 
   // paginación progresiva: con todo el curso visto son 800+ fichas y 100+
@@ -130,7 +129,7 @@ export function ArchivePage() {
         .filter((entry) => {
           const module = entryModule.get(entry.id)
           if (!module) return false
-          if (wordHsk !== 'all' && module.hsk !== wordHsk) return false
+          if (wordHsk.length > 0 && !wordHsk.includes(module.hsk)) return false
           return matchesEntry(entry, trimmedQuery)
         }),
     [seen, entryModule, wordHsk, trimmedQuery],
@@ -138,9 +137,10 @@ export function ArchivePage() {
 
   const words = useMemo(
     () =>
-      wordsForLevel.filter(
-        (entry) => wordFilter === 'all' || entryModule.get(entry.id)?.id === wordFilter,
-      ),
+      wordsForLevel.filter((entry) => {
+        const module = entryModule.get(entry.id)
+        return wordFilter.length === 0 || (module ? wordFilter.includes(module.id) : false)
+      }),
     [wordsForLevel, entryModule, wordFilter],
   )
 
@@ -149,14 +149,17 @@ export function ArchivePage() {
     () =>
       modules.filter(
         (module) =>
-          (wordHsk === 'all' || module.hsk === wordHsk) &&
+          (wordHsk.length === 0 || wordHsk.includes(module.hsk)) &&
           module.entries.some((entry) => wordIdSet.has(entry.id)),
       ),
     [wordIdSet, wordHsk],
   )
 
   const sentenceGroupsForLevel = useMemo(
-    () => sentenceGroups.filter((group) => sentenceHsk === 'all' || group.hsk === sentenceHsk),
+    () =>
+      sentenceGroups.filter(
+        (group) => sentenceHsk.length === 0 || sentenceHsk.includes(group.hsk),
+      ),
     [sentenceGroups, sentenceHsk],
   )
   const sentenceGroupsMatching = useMemo(
@@ -176,7 +179,7 @@ export function ArchivePage() {
   const filteredSentenceGroups = useMemo(
     () =>
       sentenceGroupsMatching.filter(
-        (group) => sentenceFilter === 'all' || group.moduleId === sentenceFilter,
+        (group) => sentenceFilter.length === 0 || sentenceFilter.includes(group.moduleId),
       ),
     [sentenceGroupsMatching, sentenceFilter],
   )
@@ -213,27 +216,51 @@ export function ArchivePage() {
   const archiveEmpty = seen.length === 0 && notes.length === 0 && studySentences.length === 0
 
   const pickWordFilter = (filter: string) => {
-    setWordFilter(filter)
+    setWordFilter((previous) => toggleValue(previous, filter))
+    setWordPage(0)
+  }
+  const clearWordFilter = () => {
+    setWordFilter([])
     setWordPage(0)
   }
   const pickWordHsk = (hsk: HskFilter) => {
-    setWordHsk(hsk)
-    setWordFilter('all')
+    const next = toggleValue(wordHsk, hsk)
+    setWordHsk(next)
+    if (next.length) {
+      const valid = new Set(modules.filter((module) => next.includes(module.hsk)).map((module) => module.id))
+      setWordFilter((previous) => previous.filter((id) => valid.has(id)))
+    }
+    setWordPage(0)
+  }
+  const clearWordHsk = () => {
+    setWordHsk([])
     setWordPage(0)
   }
   const pickSentenceFilter = (filter: string) => {
-    setSentenceFilter(filter)
+    setSentenceFilter((previous) => toggleValue(previous, filter))
+    setSentencePage(0)
+  }
+  const clearSentenceFilter = () => {
+    setSentenceFilter([])
     setSentencePage(0)
   }
   const pickSentenceHsk = (hsk: HskFilter) => {
-    setSentenceHsk(hsk)
-    setSentenceFilter('all')
+    const next = toggleValue(sentenceHsk, hsk)
+    setSentenceHsk(next)
+    if (next.length) {
+      const valid = new Set(modules.filter((module) => next.includes(module.hsk)).map((module) => module.id))
+      setSentenceFilter((previous) => previous.filter((id) => valid.has(id)))
+    }
+    setSentencePage(0)
+  }
+  const clearSentenceHsk = () => {
+    setSentenceHsk([])
     setSentencePage(0)
   }
   const pickQuery = (value: string) => {
     setQuery(value)
-    setWordFilter('all')
-    setSentenceFilter('all')
+    setWordFilter([])
+    setSentenceFilter([])
     setWordPage(0)
     setSentencePage(0)
   }
@@ -322,11 +349,15 @@ export function ArchivePage() {
 
       {tab === 'palabras' && seen.length > 0 && (
         <>
-          <HskChips value={wordHsk} onChange={pickWordHsk} />
+          <HskChips values={wordHsk} onChange={pickWordHsk} onClear={clearWordHsk} />
 
           <div className="flex flex-wrap items-center gap-1.5">
             <span className="text-xs text-vault-600">SECTOR:</span>
-            <button type="button" onClick={() => pickWordFilter('all')} className={filterChip(wordFilter === 'all')}>
+            <button
+              type="button"
+              onClick={clearWordFilter}
+              className={filterChip(wordFilter.length === 0)}
+            >
               TODOS
             </button>
             {wordModules.map((module) => (
@@ -334,7 +365,7 @@ export function ArchivePage() {
                 key={module.id}
                 type="button"
                 onClick={() => pickWordFilter(module.id)}
-                className={filterChip(wordFilter === module.id)}
+                className={filterChip(wordFilter.includes(module.id))}
               >
                 {module.code}
               </button>
@@ -451,14 +482,14 @@ export function ArchivePage() {
                 y ver sus palabras clave.
               </p>
 
-              <HskChips value={sentenceHsk} onChange={pickSentenceHsk} />
+              <HskChips values={sentenceHsk} onChange={pickSentenceHsk} onClear={clearSentenceHsk} />
 
               <div className="flex flex-wrap items-center gap-1.5">
                 <span className="text-xs text-vault-600">SECTOR:</span>
                 <button
                   type="button"
-                  onClick={() => pickSentenceFilter('all')}
-                  className={filterChip(sentenceFilter === 'all')}
+                  onClick={clearSentenceFilter}
+                  className={filterChip(sentenceFilter.length === 0)}
                 >
                   TODOS
                 </button>
@@ -467,7 +498,7 @@ export function ArchivePage() {
                     key={module.id}
                     type="button"
                     onClick={() => pickSentenceFilter(module.id)}
-                    className={filterChip(sentenceFilter === module.id)}
+                    className={filterChip(sentenceFilter.includes(module.id))}
                   >
                     {module.code}
                   </button>
@@ -593,22 +624,37 @@ function OrderChips({
   )
 }
 
-function HskChips({ value, onChange }: { value: HskFilter; onChange: (hsk: HskFilter) => void }) {
+function HskChips({
+  values,
+  onChange,
+  onClear,
+}: {
+  values: HskFilter[]
+  onChange: (hsk: HskFilter) => void
+  onClear: () => void
+}) {
   return (
     <div className="flex flex-wrap items-center gap-1.5">
       <span className="text-xs text-vault-600">NIVEL:</span>
+      <button type="button" onClick={onClear} className={filterChip(values.length === 0)}>
+        TODOS
+      </button>
       {HSK_FILTERS.map((filter) => (
         <button
           key={String(filter.value)}
           type="button"
           onClick={() => onChange(filter.value)}
-          className={filterChip(value === filter.value)}
+          className={filterChip(values.includes(filter.value))}
         >
           {filter.label}
         </button>
       ))}
     </div>
   )
+}
+
+function toggleValue<T>(values: T[], value: T): T[] {
+  return values.includes(value) ? values.filter((item) => item !== value) : [...values, value]
 }
 
 const filterChip = (active: boolean) =>

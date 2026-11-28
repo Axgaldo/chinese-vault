@@ -3,6 +3,7 @@
    ───────────────────────────────────────────────────────────────────────────── */
 
 import { allLessons, entriesById, seenEntries } from '../content'
+import { syllabify } from './pinyin'
 import type { Step, Tone } from '../types/content'
 
 /** Barajado Fisher-Yates (copia) */
@@ -60,30 +61,32 @@ export function isGraded(step: Step): boolean {
 }
 
 /**
- * Genera el reto de repaso para una tarjeta SRS.
- * Rota el tipo según las repeticiones para no mecanizar la respuesta.
+ * Reto de repaso para una tarjeta SRS. La baraja NO incluye `speak` ni `write`:
+ * pronunciación y caligrafía viven en el Archivo. `variant` es el índice dentro
+ * de la sesión, para que los tipos se mezclen sin depender de las repeticiones.
  */
-export function reviewStepFor(entryId: string, reps: number): Step {
-  const entry = entriesById.get(entryId)
-  // Palabras largas: dictado de oído puro (type-pinyin si es muy corta)
-  if (entry && entry.hanzi.length >= 3 && reps % 5 === 3) {
-    return { type: 'dictate', entry: entryId }
+const REVIEW_TYPES = ['choose-es', 'listen', 'choose-hanzi', 'type-pinyin', 'dictate', 'tone'] as const
+
+export function reviewStepFor(entryId: string, variant = 0): Step {
+  const type = REVIEW_TYPES[((variant % REVIEW_TYPES.length) + REVIEW_TYPES.length) % REVIEW_TYPES.length]
+  if (type === 'tone') {
+    const entry = entriesById.get(entryId)
+    const syllable = entry ? syllabify(entry.pinyin).find((item) => item.tone !== 5) : undefined
+    if (syllable) {
+      return {
+        type: 'tone',
+        entry: entryId,
+        syllable: syllable.text.normalize('NFC'),
+        tone: syllable.tone,
+      }
+    }
+    return { type: 'listen', entry: entryId }
   }
-  if (entry && entry.hanzi.length < 3 && reps % 5 === 3) {
-    return { type: 'type-pinyin', entry: entryId }
-  }
-  // cada 5ª repetición: desafío oral (el bucle oído-boca)
-  if (reps % 5 === 4) {
-    return { type: 'speak', entry: entryId }
-  }
-  switch (reps % 3) {
-    case 0:
-      return { type: 'choose-es', entry: entryId }
-    case 1:
-      return { type: 'listen', entry: entryId }
-    default:
-      return { type: 'choose-hanzi', entry: entryId }
-  }
+  if (type === 'dictate') return { type: 'dictate', entry: entryId }
+  if (type === 'type-pinyin') return { type: 'type-pinyin', entry: entryId }
+  if (type === 'choose-hanzi') return { type: 'choose-hanzi', entry: entryId }
+  if (type === 'listen') return { type: 'listen', entry: entryId }
+  return { type: 'choose-es', entry: entryId }
 }
 
 /** Tonos para el entrenador rápido (HSK0) */

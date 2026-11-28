@@ -45,20 +45,22 @@ describe('isGraded', () => {
 })
 
 describe('reviewStepFor', () => {
-  it('rota choose-es → listen → choose-hanzi', () => {
+  it('rota una baraja de seis tipos, empezando por elegir traducción', () => {
     expect(reviewStepFor('w-ni-hao', 0).type).toBe('choose-es')
     expect(reviewStepFor('w-ni-hao', 1).type).toBe('listen')
     expect(reviewStepFor('w-ni-hao', 2).type).toBe('choose-hanzi')
-  })
-
-  it('reps 3: palabra corta → type-pinyin, larga (对不起) → dictate', () => {
     expect(reviewStepFor('w-ni-hao', 3).type).toBe('type-pinyin')
-    expect(reviewStepFor('w-dui-bu-qi', 3).type).toBe('dictate')
+    expect(reviewStepFor('w-ni-hao', 4).type).toBe('dictate')
+    expect(reviewStepFor('w-ni-hao', 5).type).toBe('tone')
+    expect(reviewStepFor('w-ni-hao', 6).type).toBe('choose-es')
   })
 
-  it('reps 4: desafío oral (el bucle oído-boca cada 5 repeticiones)', () => {
-    expect(reviewStepFor('w-ni-hao', 4).type).toBe('speak')
-    expect(reviewStepFor('w-dui-bu-qi', 4).type).toBe('speak')
+  it('nunca usa pronunciación ni caligrafía en el Repaso', () => {
+    for (let variant = 0; variant < 24; variant++) {
+      const type = reviewStepFor('w-ni-hao', variant).type
+      expect(type).not.toBe('speak')
+      expect(type).not.toBe('write')
+    }
   })
 })
 

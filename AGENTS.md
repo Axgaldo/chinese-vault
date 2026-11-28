@@ -103,6 +103,7 @@ src/
 │   ├── questions.ts     # distractores en runtime + reviewStepFor (dedup por etiqueta visible)
 │   ├── sentences.ts     # banco de frases (misiones/apuntes/radio) + palabras clave
 │   ├── search.ts        # búsqueda normalizada (hanzi/pinyin/es) del Archivo
+│   ├── review.ts        # alcances del Repaso + cola mixta (palabras/build/match)
 │   ├── pwa.ts           # aviso/actualización de la PWA + forzar limpieza de SW/caché
 │   ├── achievements.ts  # catálogo de logros + newlyUnlocked (se sellan en el store)
 │   ├── sfx.ts           # WebAudio bleeps retro
@@ -121,6 +122,7 @@ src/
 │   ├── LessonRunner.tsx # cola de pasos, reintentos (pos+4), XP, estrellas, completado
 │   ├── Pinyin.tsx       # pinyin coloreado por tono (POR SÍLABA, syllabify)
 │   ├── SentenceSheets.tsx # fichas modales de frases (palabra y detalle + palabras clave)
+│   ├── ReviewSession.tsx # sesión de repaso (XP, SRS, build/match, resumen)
 │   ├── UpdateBanner.tsx # aviso de nueva versión con botón RECARGAR
 │   ├── BootScreen.tsx   # arranque VAULT-OS (una vez, localStorage 'cv-boot-v1')
 │   ├── NavBar.tsx       # 6 tabs + badge de repasos pendientes (tick 60s)
@@ -388,7 +390,8 @@ service cloud.firestore {
 - **Solo frases reales:** se excluyen las fichas sueltas disfrazadas de frase (si el hanzi sin
   puntuación es exactamente una entrada: 十, 妈, 你好…). Siguen en PALABRAS y en los diálogos.
 - **Archivo con 3 pestañas:** PALABRAS · GRAMÁTICA · FRASES. Palabras y frases filtran por nivel
-  HSK y por sector; la paginación es progresiva (60 palabras, 12 apuntes, 4 sectores de frases).
+  HSK y por sector con **multi-selección** (`TODOS` limpia; marcar una opción lo activa y se pueden
+  acumular); la paginación es progresiva (60 palabras, 12 apuntes, 4 sectores de frases).
 - **Modo `📖 VER EJEMPLOS` por defecto** en las fichas de palabra (el `🔊 ESCUCHAR` de la rejilla
   sigue existiendo): `WordSentencesSheet` muestra hasta 5 frases (misiones > apuntes > radio;
   dentro de cada grupo, las más cortas) y **reproduce el audio de la palabra al abrirse** (timer
@@ -422,6 +425,23 @@ service cloud.firestore {
   aprendido primero) / `ANTIGUO → NUEVO`; afecta a palabras, apuntes y frases (grupos e items) y
   reinicia la paginación.
 - **Pendiente/futuro:** dictado de frases y SRS de frases (examen puntuado). No implementados.
+
+## Repaso (v3.9.0)
+
+- **Pantalla de inicio:** REPASO RÁPIDO (SRS vencido), ÚLTIMAS LECCIONES (5 por `playedAt`) y
+  POR NIVEL / SECTOR. Los selectores de HSK, sector y lección son **multi-selección**; `TODOS`
+  limpia. Si un sector está marcado y no se eligen lecciones, se repasan todas sus completadas.
+- **Cola (`lib/review.ts`):** `buildReviewQueue` coge hasta 20 palabras (`últimas` usa 15),
+  prioriza due → más lapses/ease bajo → orden de curso. Repaso rápido = solo due; manual/last =
+  todo el alcance. Inserta un `build` o `match` cada 5 palabras (si hay frases/4 palabras).
+- **Retos:** `reviewStepFor` rota choose-es → listen → choose-hanzi → type-pinyin → dictate →
+  tone. **Nunca speak ni write** (esos viven en Archivo/auditorías). `tone` cae a `listen` si la
+  palabra no tiene sílaba tonal.
+- **SRS/XP:** solo los retos de palabra actualizan SRS (fallo → again; primer acierto → good;
+  acierto tras fallo → hard). Build/match dan variedad y +5 XP al primer acierto, sin tocar SRS.
+  Los reintentos no dan XP. La sesión termina con `finishReviewSession` y resumen.
+- **UI:** `ReviewPage` es el setup; `ReviewSession` ejecuta la cola. El botón atrás de la ficha
+  del Archivo sigue cerrando solo la ficha (historial `__cvSheet`).
 
 ## Actualizaciones de la PWA (v3.6.0)
 
