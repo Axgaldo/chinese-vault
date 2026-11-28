@@ -8,6 +8,7 @@ import { useEffect, useState } from 'react'
 import { Route, Routes, useLocation } from 'react-router-dom'
 import { BootScreen } from './components/BootScreen'
 import { NavBar } from './components/NavBar'
+import { OfflinePrepBanner } from './components/OfflinePrepBanner'
 import { SideBar } from './components/SideBar'
 import { UpdateBanner } from './components/UpdateBanner'
 import { UpdatingOverlay } from './components/UpdatingOverlay'
@@ -102,6 +103,7 @@ export default function App() {
       <ToastStack />
       <UpdateBanner />
       <UpdatingOverlay />
+      <OfflinePrepBanner />
       {!booted && <BootScreen onHide={() => setBooted(true)} />}
     </>
   )

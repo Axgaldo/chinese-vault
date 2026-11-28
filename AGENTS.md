@@ -124,7 +124,8 @@ src/
 │   ├── SentenceSheets.tsx # fichas modales de frases (palabra y detalle + palabras clave)
 │   ├── ReviewSession.tsx # sesión de repaso (XP, SRS, build/match, resumen)
 │   ├── UpdateBanner.tsx # popup descartable de nueva versión (ACTUALIZAR/AHORA NO)
-│   ├── UpdatingOverlay.tsx # aviso breve al recargar tras ACTUALIZAR (2 s)
+│   ├── UpdatingOverlay.tsx # modal de actualización (máx. 6 s)
+│   ├── OfflinePrepBanner.tsx # aviso no bloqueante: preparando modo sin conexión
 │   ├── BootScreen.tsx   # arranque VAULT-OS (una vez, localStorage 'cv-boot-v1')
 │   ├── NavBar.tsx       # 6 tabs + badge de repasos pendientes (tick 60s)
 │   └── ui.tsx           # Btn, Panel, Chip, Meter, SectionTitle, Prompt, SpeakerBtn
@@ -453,7 +454,7 @@ service cloud.firestore {
 - **UI:** `ReviewPage` es el setup; `ReviewSession` ejecuta la cola. El botón atrás de la ficha
   del Archivo sigue cerrando solo la ficha (historial `__cvSheet`).
 
-## Actualizaciones de la PWA (v3.10.3)
+## Actualizaciones de la PWA (v3.10.4)
 
 - **Detección fiable:** `vite.config.ts` emite `/version.json` con un `buildId` único por build
   (`__APP_BUILD_ID__` queda incrustado en la app). `lib/pwa.ts` lo compara al abrir, al volver
@@ -467,10 +468,12 @@ service cloud.firestore {
   `?cv=<timestamp>` (para no recibir el HTML viejo de la caché HTTP; GitHub Pages: max-age=600).
   NO desregistra el SW ni borra cachés: Workbox reutiliza los assets sin cambios (los audios no se
   vuelven a descargar) y limpia los viejos al activarse. La query se limpia al arrancar.
-- **Overlay de 2 s:** `UpdatingOverlay` (z-130) aparece al recargar y se cierra SOLO a los 2 s.
-  NUNCA se espera a `serviceWorker.ready`: en móvil el precache tarda minutos o falla, y antes
-  dejaba la pantalla bloqueada para siempre. `checkRemoteVersion` aborta a los 8 s (el botón nunca
-  se queda en COMPROBANDO…).
+- **Espera real sin bloquear:** tras recargar, `initPWA` compara
+  `navigator.serviceWorker.controller.scriptURL` (y `registration.active`) con
+  `sw.js?v=APP_VERSION`: escucha `controllerchange` y sondea cada 1,5 s. El modal
+  `UpdatingOverlay` dura como máximo 6 s; si el precache sigue, pasa a `OfflinePrepBanner`
+  (abajo, `pointer-events-none`): "PREPARANDO MODO SIN CONEXIÓN…" y luego "MODO SIN CONEXIÓN
+  LISTO" 2 s. Tope de 120 s. La app NUNCA queda bloqueada esperando.
 - El SW sigue en `autoUpdate` (`skipWaiting` + `clients.claim`) con registro manual
   `sw.js?v=APP_VERSION` y `updateViaCache:'none'` (`injectRegister: false`).
 - `public/reset.html`: escape para una PWA atascada que ni desinstalando se actualiza. Se abre a

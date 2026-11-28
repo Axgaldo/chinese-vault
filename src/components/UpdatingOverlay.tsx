@@ -1,7 +1,7 @@
 /* ─────────────────────────────────────────────────────────────────────────────
-   OVERLAY DE ACTUALIZACIÓN — aparece al recargar con la versión nueva y se
-   cierra SOLO a los 2 s. La app ya está cargada; el service worker termina de
-   precachear en segundo plano (no bloqueamos esperando serviceWorker.ready).
+   OVERLAY DE ACTUALIZACIÓN — modal máximo de 6 s mientras se comprueba si el
+   service worker nuevo ya controla la página. Si el precache sigue, se pasa a
+   OfflinePrepBanner (no bloqueante). Nunca se espera indefinidamente.
    ───────────────────────────────────────────────────────────────────────────── */
 
 import { useUpdate } from '../stores/useUpdate'
@@ -23,7 +23,8 @@ export function UpdatingOverlay() {
           ACTUALIZANDO EL REFUGIO
         </p>
         <p className="mt-3 text-sm leading-relaxed text-vault-200">
-          Cargando la versión nueva. La descarga para uso sin conexión seguirá en segundo plano.
+          Cargando la versión nueva. Si la preparación para uso sin conexión tarda, terminará en
+          segundo plano.
         </p>
         <div className="mt-4 h-2 overflow-hidden bg-vault-800">
           <div className="cv-indeterminate h-full w-1/3 bg-vault-400" />

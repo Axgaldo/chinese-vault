@@ -18,8 +18,12 @@ const CHECK_GAP_MS = 60_000
 const AUTO_CHECK_MS = 30 * 60_000
 /** Una comprobación nunca debe dejar el botón bloqueado en COMPROBANDO… */
 const VERSION_TIMEOUT_MS = 8_000
-/** El overlay de actualización se cierra solo: la app ya está cargada */
-const UPDATE_OVERLAY_MS = 2_000
+/** Modal máximo antes de pasar a un aviso no bloqueante */
+const UPDATE_OVERLAY_MS = 6_000
+/** Tiempo máximo esperando al SW nuevo (después se oculta el aviso) */
+const OFFLINE_PREP_MAX_MS = 120_000
+/** Sondeo del SW nuevo (controllerchange no siempre dispara al reclamar) */
+const OFFLINE_POLL_MS = 1_500
 
 /** Marca persistente para mostrar el overlay también tras la recarga */
 export const UPDATING_KEY = 'cv-updating'
@@ -83,20 +87,74 @@ export function initPWA() {
     window.history.replaceState(null, '', `${currentUrl.pathname}${currentUrl.search}${currentUrl.hash}`)
   }
 
-  // Si venimos de ACTUALIZAR, la app YA es la nueva: el service worker sigue
-  // precacheando en segundo plano. Cerramos el overlay a los 2 s y NUNCA
-  // esperamos a serviceWorker.ready (en móvil tarda minutos o falla, y dejaba
-  // la pantalla bloqueada para siempre).
+  // Si venimos de ACTUALIZAR, la app YA es la nueva: lo que queda es que el SW
+  // nuevo termine de precachear (~17 MB) para el modo sin conexión. El modal
+  // espera un máximo de 6 s; si aún no ha terminado, pasa a un aviso pequeño
+  // que NO bloquea y se cierra solo cuando el SW nuevo toma el control.
+  const scope = import.meta.env.BASE_URL
+  const expectedSw = new URL(`${scope}sw.js?v=${APP_VERSION}`, window.location.origin).href
+
   if (localStorage.getItem(UPDATING_KEY) === '1') {
-    useUpdate.getState().setUpdating(true)
-    window.setTimeout(finishUpdating, UPDATE_OVERLAY_MS)
+    const store = useUpdate.getState()
+    store.setUpdating(true)
+
+    let settled = false
+    let overlayTimer = 0
+    let capTimer = 0
+    let pollTimer = 0
+
+    function finish(ready: boolean) {
+      if (settled) return
+      settled = true
+      window.clearTimeout(overlayTimer)
+      window.clearTimeout(capTimer)
+      window.clearInterval(pollTimer)
+      if (swSupported()) {
+        navigator.serviceWorker.removeEventListener('controllerchange', check)
+      }
+      finishUpdating()
+      store.setOfflineStatus(ready ? 'ready' : 'idle')
+    }
+
+    /** ¿El SW que controla la página ya es el de ESTA versión? */
+    function check() {
+      if (settled) return
+      if (navigator.serviceWorker.controller?.scriptURL === expectedSw) {
+        finish(true)
+        return
+      }
+      void navigator.serviceWorker
+        .getRegistration()
+        .then((registration) => {
+          if (registration?.active?.scriptURL === expectedSw) finish(true)
+        })
+        .catch(() => {})
+    }
+
+    function goBackground() {
+      if (settled) return
+      store.setUpdating(false)
+      localStorage.removeItem(UPDATING_KEY)
+      store.setOfflineStatus('preparing')
+    }
+
+    if (!swSupported()) {
+      window.setTimeout(() => finish(false), UPDATE_OVERLAY_MS)
+    } else {
+      check()
+      if (!settled) {
+        navigator.serviceWorker.addEventListener('controllerchange', check)
+        pollTimer = window.setInterval(check, OFFLINE_POLL_MS)
+        overlayTimer = window.setTimeout(goBackground, UPDATE_OVERLAY_MS)
+        capTimer = window.setTimeout(() => finish(false), OFFLINE_PREP_MAX_MS)
+      }
+    }
   }
 
   if (!swSupported()) return
 
   // Registro manual: la query de versión fuerza un script nuevo en cada build y
   // updateViaCache:'none' evita que GitHub Pages/Chrome sirvan un sw.js viejo.
-  const scope = import.meta.env.BASE_URL
   void navigator.serviceWorker
     .register(`${scope}sw.js?v=${APP_VERSION}`, { scope, updateViaCache: 'none' })
     .catch(() => {
@@ -148,6 +206,7 @@ export function applyUpdate() {
   const store = useUpdate.getState()
   if (store.updating) return
   store.setNeedRefresh(false)
+  store.setOfflineStatus('idle')
   store.setUpdating(true)
   localStorage.setItem(UPDATING_KEY, '1')
   // Caché HTTP de GitHub Pages (max-age=600) podría devolver el HTML viejo:
