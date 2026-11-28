@@ -15,6 +15,8 @@ import { APP_VERSION } from './version'
 
 const CHECK_GAP_MS = 60_000
 const AUTO_CHECK_MS = 30 * 60_000
+/** Una comprobación nunca debe dejar el botón bloqueado en COMPROBANDO… */
+const VERSION_TIMEOUT_MS = 8_000
 
 /** Marca persistente para mostrar el overlay también tras la recarga del forzado */
 export const UPDATING_KEY = 'cv-updating'
@@ -42,8 +44,13 @@ export type RemoteCheck = 'update' | 'current' | 'error'
 
 /** Compara /version.json con el build cargado. No toca el service worker. */
 export async function checkRemoteVersion(ignoreDismissed = false): Promise<RemoteCheck> {
+  const controller = new AbortController()
+  const timer = window.setTimeout(() => controller.abort(), VERSION_TIMEOUT_MS)
   try {
-    const response = await fetch(`${VERSION_URL}?t=${Date.now()}`, { cache: 'no-store' })
+    const response = await fetch(`${VERSION_URL}?t=${Date.now()}`, {
+      cache: 'no-store',
+      signal: controller.signal,
+    })
     if (!response.ok) return 'error'
     const data = (await response.json()) as { buildId?: string }
     if (!data.buildId) return 'error'
@@ -56,13 +63,24 @@ export async function checkRemoteVersion(ignoreDismissed = false): Promise<Remot
     return 'update'
   } catch {
     return 'error'
+  } finally {
+    window.clearTimeout(timer)
   }
 }
 
 /** Arranca el registro del SW, el overlay persistente y la comprobación automática. */
 export function initPWA() {
-  if (started || !swSupported()) return
+  if (started) return
   started = true
+
+  // El `?cv=<timestamp>` del forzado ya cumplió su función: fuera de la barra.
+  const currentUrl = new URL(window.location.href)
+  if (currentUrl.searchParams.has('cv')) {
+    currentUrl.searchParams.delete('cv')
+    window.history.replaceState(null, '', `${currentUrl.pathname}${currentUrl.search}${currentUrl.hash}`)
+  }
+
+  if (!swSupported()) return
 
   // Registro manual: la query de versión fuerza un script nuevo en cada build y
   // updateViaCache:'none' evita que GitHub Pages/Chrome sirvan un sw.js viejo.
@@ -115,7 +133,9 @@ export async function updateApp() {
 
 /** Escape para una PWA atascada: borra SW y cachés, pero NO el progreso. */
 export async function forceUpdate() {
-  useUpdate.getState().setUpdating(true)
+  const store = useUpdate.getState()
+  store.setNeedRefresh(false)
+  store.setUpdating(true)
   localStorage.setItem(UPDATING_KEY, '1')
   try {
     if (swSupported()) {
@@ -127,6 +147,10 @@ export async function forceUpdate() {
       await Promise.all(keys.map((key) => caches.delete(key)))
     }
   } finally {
-    window.location.reload()
+    // Caché HTTP de GitHub Pages (max-age=600) podría devolver el HTML viejo:
+    // una query única garantiza pedir el documento al servidor.
+    const url = new URL(window.location.href)
+    url.searchParams.set('cv', String(Date.now()))
+    window.location.replace(url.toString())
   }
 }

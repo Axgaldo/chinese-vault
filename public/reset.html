@@ -84,8 +84,12 @@
             const keys = await caches.keys()
             await Promise.all(keys.map((key) => caches.delete(key)))
           }
+          // Residuos del actualizador: sin esto, el overlay de "ACTUALIZANDO"
+          // reaparece al volver a la app.
+          localStorage.removeItem('cv-updating')
+          sessionStorage.removeItem('cv-update-dismissed')
           status.textContent = 'Caché borrada. Abriendo la última versión…'
-          window.setTimeout(() => window.location.replace('./'), 350)
+          window.setTimeout(() => window.location.replace('./?cv=' + Date.now()), 350)
         } catch (error) {
           status.textContent = 'No se pudo limpiar todo automáticamente.'
           back.textContent = 'REINTENTAR ▸'

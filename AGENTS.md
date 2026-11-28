@@ -456,7 +456,9 @@ service cloud.firestore {
   versión nueva **no recarga nada** (toast "ya tienes la última"); si la hay, llama a `forceUpdate`.
 - **Forzado con señal:** `forceUpdate` marca `cv-updating` en localStorage y abre
   `UpdatingOverlay` (z-130) con barra pulsante y "no cierres la app"; persiste tras la recarga
-  hasta `serviceWorker.ready` (o `SEGUIR IGUALMENTE` a los 15 s).
+  hasta `serviceWorker.ready` (o `SEGUIR IGUALMENTE` a los 15 s). Recarga con `?cv=<timestamp>`
+  para no recibir el HTML viejo de la caché HTTP (GitHub Pages: max-age=600); la query se limpia
+  al arrancar. `checkRemoteVersion` aborta a los 8 s: el botón nunca se queda en COMPROBANDO…
 - El SW sigue en `autoUpdate` (`skipWaiting` + `clients.claim`) con registro manual
   `sw.js?v=APP_VERSION` y `updateViaCache:'none'` (`injectRegister: false`).
 - `public/reset.html`: escape para una PWA atascada que ni desinstalando se actualiza. Se abre a
