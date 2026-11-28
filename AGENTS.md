@@ -360,6 +360,11 @@ service cloud.firestore {
   en TODO build. El reto `build` aparea ficha↔carácter↔sílaba por el MISMO índice
   (el banco son índices barajados de target, nunca texto suelto: bug histórico de fichas
   con hanzi de una posición y pinyin de otra).
+- **Fichas ambiguas en `build` (v3.10.2):** en modo `both` la pista bajo el hanzi lleva el
+  pinyin CON tonos (antes `stripTones` la dejaba "shi shi" y además rompía la ü: nǚ→nu). Si en
+  modo `pinyin` dos fichas comparten pinyin+tono (是/市 = shì, 做/作 = zuò), esas fichas muestran
+  también el hanzi: sin él el reto era una adivinanza. Datos: 4 builds con colisión exacta y 12
+  con colisión sin tonos en todo el curso.
 - **Recordatorio de racha ☢ (v2.6.0)**: `lib/notify.ts` + SW propio (`src/sw.ts`, PWA en
   modo `injectManifest` en vite.config.ts): ~8 h antes de medianoche, con racha activa y
   sin haber estudiado hoy, notificación del sistema (PWA instalada) con botones
@@ -435,6 +440,10 @@ service cloud.firestore {
 - **Cola (`lib/review.ts`):** `buildReviewQueue` coge hasta 20 palabras (`últimas` usa 15),
   prioriza due → más lapses/ease bajo → orden de curso. Repaso rápido = solo due; manual/last =
   todo el alcance. Inserta un `build` o `match` cada 5 palabras (si hay frases/4 palabras).
+- **Reparto por lección (v3.10.2):** en repasos con varias lecciones, las palabras se eligen por
+  RONDAS (una por lección, de la más reciente a la más antigua) y cada palabra pertenece a la
+  primera lección del alcance que la usa. Antes las tarjetas vencidas de la lección más antigua
+  llenaban las 15 plazas: "repasar las últimas 5" en S-04 acababa siendo 12 números de S-03.
 - **Retos:** `reviewStepFor` rota choose-es → listen → choose-hanzi → type-pinyin → dictate →
   tone. **Nunca speak ni write** (esos viven en Archivo/auditorías). `tone` cae a `listen` si la
   palabra no tiene sílaba tonal.

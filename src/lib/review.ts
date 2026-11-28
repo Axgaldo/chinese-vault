@@ -89,6 +89,61 @@ function rankForReview(ids: string[], srs: Record<string, SrsCard>): string[] {
   })
 }
 
+/**
+ * Reparte la cola entre TODAS las lecciones del alcance: una ronda por lección
+ * (de la más reciente a la más antigua) eligiendo cada vez su palabra más
+ * urgente. Sin este reparto, las tarjetas vencidas de la lección más antigua
+ * llenaban la sesión entera: "repasar las últimas 5" acababa siendo un repaso
+ * de los números aprendidos tres sectores atrás.
+ *
+ * Cada palabra pertenece a la PRIMERA lección del alcance que la usa. Así una
+ * auditoría no acapara el vocabulario de su sector (esas palabras ya cuentan en
+ * sus lecciones de origen); si se repasa la auditoría sola, conserva todas.
+ */
+function balancedEntryIds(
+  lessonIds: string[],
+  srs: Record<string, SrsCard>,
+  size: number,
+): string[] {
+  const byCourse = [...lessonIds].sort(
+    (a, b) => (LESSON_ORDER.get(a) ?? 0) - (LESSON_ORDER.get(b) ?? 0),
+  )
+  const owner = new Map<string, string>()
+  for (const lessonId of byCourse) {
+    for (const id of entriesForLessons([lessonId])) {
+      if (!owner.has(id)) owner.set(id, lessonId)
+    }
+  }
+
+  const buckets = new Map<string, string[]>()
+  for (const [id, lessonId] of owner) {
+    const list = buckets.get(lessonId) ?? []
+    list.push(id)
+    buckets.set(lessonId, list)
+  }
+
+  const queues = [...lessonIds]
+    .sort((a, b) => (LESSON_ORDER.get(b) ?? 0) - (LESSON_ORDER.get(a) ?? 0))
+    .map((lessonId) => rankForReview(buckets.get(lessonId) ?? [], srs))
+    .filter((queue) => queue.length > 0)
+
+  const chosen = new Set<string>()
+  const out: string[] = []
+  let addedInRound = true
+  while (out.length < size && addedInRound) {
+    addedInRound = false
+    for (const queue of queues) {
+      const next = queue.find((id) => !chosen.has(id))
+      if (!next) continue
+      chosen.add(next)
+      out.push(next)
+      addedInRound = true
+      if (out.length >= size) break
+    }
+  }
+  return out
+}
+
 /** Frases build del alcance que contienen alguna de las palabras elegidas */
 function buildCandidates(lessonIds: string[], picked: string[]): Sentence[] {
   const words = picked
@@ -129,7 +184,7 @@ export function buildReviewQueue(scope: ReviewScope, options: ReviewOptions): Re
       ? dueCardIds(options.srs)
           .filter((id) => entriesById.has(id))
           .slice(0, size)
-      : rankForReview(entriesForLessons(lessonIds), options.srs).slice(0, size)
+      : balancedEntryIds(lessonIds, options.srs, size)
 
   if (!entries.length) return []
 

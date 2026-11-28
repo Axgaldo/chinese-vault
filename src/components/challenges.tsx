@@ -738,6 +738,19 @@ function BuildView({ step, awardXp, onResult }: CProps<'build'>) {
   }, [sentence, target])
   /** Orden barajado de ÍNDICES: cada ficha i = target[i] con sylls[i] (coherentes) */
   const bank = useMemo(() => shuffle(target.map((_, i) => i)), [target])
+  /**
+   * Sílabas que aparecen más de una vez en la frase. En modo pinyin dos fichas
+   * con el MISMO pinyin+tono (是/市 → shì, 做/作 → zuò) serían indistinguibles:
+   * esas fichas enseñan también el hanzi para poder resolverlas.
+   */
+  const duplicated = useMemo(() => {
+    const counts = new Map<string, number>()
+    for (const syl of sylls ?? []) {
+      const text = syl.text.normalize('NFC')
+      counts.set(text, (counts.get(text) ?? 0) + 1)
+    }
+    return new Set([...counts].filter(([, n]) => n > 1).map(([text]) => text))
+  }, [sylls])
   const [placed, setPlaced] = useState<number[]>([])
   const [state, setState] = useState<'building' | 'ok' | 'ko'>('building')
 
@@ -750,17 +763,22 @@ function BuildView({ step, awardXp, onResult }: CProps<'build'>) {
     const syl = sylls ? sylls[i]?.text.normalize('NFC') : null
     if (mode === 'pinyin') {
       // sin sílaba fiable (desalineado) se muestra el hanzi: NUNCA un pinyin ajeno
-      return syl ? (
-        <Pinyin text={syl} className="text-xl text-vault-200" />
-      ) : (
-        <span className="font-hanzi text-2xl text-vault-200">{ch}</span>
-      )
+      if (!syl) return <span className="font-hanzi text-2xl text-vault-200">{ch}</span>
+      if (duplicated.has(syl)) {
+        return (
+          <span className="flex flex-col items-center leading-none">
+            <Pinyin text={syl} className="text-xl text-vault-200" />
+            <span className="mt-0.5 font-hanzi text-xs text-vault-600">{ch}</span>
+          </span>
+        )
+      }
+      return <Pinyin text={syl} className="text-xl text-vault-200" />
     }
     return (
       <span className="flex flex-col items-center leading-none">
         <span className="font-hanzi text-2xl text-vault-200">{ch}</span>
-        {mode === 'both' && (
-          <span className="text-[10px] text-vault-500">{syl ? stripTones(syl) : ''}</span>
+        {mode === 'both' && syl && (
+          <Pinyin text={syl} className="mt-0.5 text-[10px] opacity-80" />
         )}
       </span>
     )

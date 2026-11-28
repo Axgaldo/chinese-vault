@@ -77,6 +77,25 @@ describe('buildReviewQueue', () => {
     expect(items.map((item) => item.entry)).toEqual(lessonEntryIds('m1-l1'))
   })
 
+  it('reparte la cola entre todas las lecciones del alcance', () => {
+    const srs: Record<string, SrsCard> = {}
+    // m1 vencida (la más antigua) y m2 aún no vence: antes m1 llenaba la sesión
+    for (const id of lessonEntryIds('m1-l1')) srs[id] = dueCard()
+    for (const id of lessonEntryIds('m2-l1')) {
+      srs[id] = { ...dueCard(), due: Date.now() + 86_400_000 }
+    }
+
+    const items = buildReviewQueue(
+      { kind: 'lessons', lessonIds: ['m1-l1', 'm2-l1'] },
+      { srs, completed: ['m1-l1', 'm2-l1'], size: 4, includeExtras: false },
+    )
+    const ids = items.map((item) => item.entry!)
+
+    expect(new Set(ids).size).toBe(ids.length)
+    expect(ids.some((id) => lessonEntryIds('m1-l1').includes(id))).toBe(true)
+    expect(ids.some((id) => lessonEntryIds('m2-l1').includes(id))).toBe(true)
+  })
+
   it('sin tarjetas vencidas el repaso rápido queda vacío', () => {
     const items = buildReviewQueue(
       { kind: 'quick' },
