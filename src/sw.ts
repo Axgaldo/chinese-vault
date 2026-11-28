@@ -58,15 +58,20 @@ registerRoute(
 /*
  * AUDIO DEL CURSO — cache-on-demand.
  *
- * Antes iba en el precache: 1.384 MP3 (~17 MB) en cada instalación. Como CI
- * regenera los MP3 en cada deploy y msedge-tts produce bytes distintos para el
- * mismo texto, las revisiones de Workbox cambiaban siempre y cada actualización
- * volvía a descargar los 17 MB. Ahora cada audio se guarda la PRIMERA vez que
- * suena; las siguientes son instantáneas y funcionan sin conexión.
+ * Antes iba en el precache: 1.368 MP3 (~15,8 MB) en cada instalación (con el
+ * shell, ~17,7 MB). Como CI regenera los MP3 en cada deploy y msedge-tts
+ * produce bytes distintos para el mismo texto, las revisiones de Workbox
+ * cambiaban siempre y cada actualización volvía a descargar todo. Ahora cada
+ * audio se guarda la PRIMERA vez que suena; las siguientes son instantáneas y
+ * funcionan sin conexión.
  *
  * · CacheFirst: el MP3 de una palabra no cambia (si se corrige, se recupera al
  *   caducar la entrada — 180 días — o limpiando caché/reset.html).
- * · maxEntries 1500 cubre el corpus actual (~1.384) con margen para HSK 4.
+ * · maxEntries 2000: no es un límite de contenido, es una caché LRU (~24 MB
+ *   con el audio medio actual de ~12 KB). Cubre el corpus actual (1.368) con
+ *   margen; si algún día hay HSK 4-6, lo viejo se re-descarga al reproducirse.
+ * · purgeOnQuotaError: si el navegador se queda sin cuota, Workbox limpia la
+ *   caché de audio en vez de fallar (el MP3 se sirve igual desde la red).
  * · Los <audio> piden Range: se pide el archivo COMPLETO (sin Range) para que
  *   se pueda cachear un 200; una respuesta 206 no se guarda.
  * · Si algún día los MP3 se sirven desde otro dominio/CDN, ampliar el predicado
@@ -76,8 +81,9 @@ const audioStrategy = new CacheFirst({
   cacheName: 'cv-audio',
   plugins: [
     new ExpirationPlugin({
-      maxEntries: 1500,
+      maxEntries: 2000,
       maxAgeSeconds: 60 * 60 * 24 * 180,
+      purgeOnQuotaError: true,
     }),
   ],
 })

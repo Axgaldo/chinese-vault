@@ -176,12 +176,15 @@ Todo el curso son datos TS. Mirar `src/content/hsk1/m1.ts` como ejemplo canónic
    Edge, gratuito). 24kHz/48kbps MP3. `public/audio/*` está en .gitignore salvo su README.
 3. Ajuste de velocidad del usuario: playbackRate (MP3) y utterance.rate (TTS), guardado en settings.
 4. **Caché de audio (v3.11.0):** los MP3 NO se precachean. `src/sw.ts` los guarda al reproducirse
-   (`registerRoute` → `CacheFirst`, cache `cv-audio`, 1.500 entradas / 180 días). Sin conexión
-   funcionan los audios ya escuchados; el resto cae al TTS del navegador. Motivo: eran 1.384 MP3
-   (~17,7 MB) y CI los regenera en cada deploy, así que cada actualización se los bajaba enteros.
-   Si algún día los MP3 se sirven desde un CDN, ampliar el predicado de la ruta; si se vuelven
-   deterministas y se quiere offline total, devolver `audio/*.mp3` a `globPatterns` y quitar la ruta
-   runtime (nunca las dos cosas a la vez).
+   (`registerRoute` → `CacheFirst`, cache `cv-audio`, 2.000 entradas / 180 días / purgeOnQuotaError).
+   Sin conexión funcionan los audios ya escuchados; el resto cae al TTS del navegador. Motivo: eran
+   1.368 MP3 (~15,8 MB) y CI los regenera en cada deploy, así que cada actualización se los bajaba
+   enteros. `maxEntries` es una caché LRU, no un límite de contenido: si algún día hay HSK 4-6, los
+   audios viejos se re-descargan al reproducirse. La primera reproducción de un audio no cacheado
+   pide ~12 KB (latencia de red); después es instantánea y no bloquea la UI. Si los MP3 se sirven
+   desde un CDN, ampliar el predicado de la ruta; si se vuelven deterministas y se quiere offline
+   total, devolver `audio/*.mp3` a `globPatterns` y quitar la ruta runtime (nunca las dos cosas a la
+   vez).
 
 ## Firebase (opcional, plan Spark gratis)
 
@@ -472,10 +475,11 @@ service cloud.firestore {
 - **Un solo botón en Perfil:** `ACTUALIZAR` (`updateApp`) comprueba `version.json`; si no hay
   versión nueva **no recarga nada** (toast "ya tienes la última"); si la hay, llama a `applyUpdate`.
 - **Actualización ligera (v3.11.0):** el precache es SOLO el app shell (JS/CSS/HTML/fuentes,
-  ~1-2 MB). El audio va aparte, cache-on-demand (ver Sistema de audio). Antes el precache incluía
-  1.384 MP3 (~17,7 MB) y, como msedge-tts NO es determinista (dos generaciones del mismo texto dan
-  bytes y MD5 distintos), las revisiones de Workbox cambiaban en cada deploy y cada actualización
-  re-descargaba todo. Comprobado: `你好` → mismo tamaño, MD5 distinto.
+  ~1,5 MB). El audio va aparte, cache-on-demand (ver Sistema de audio). Antes el precache incluía
+  1.368 MP3 (~15,8 MB; ~17,7 MB con el shell) y, como msedge-tts NO es determinista (dos
+  generaciones del mismo texto dan bytes y MD5 distintos), las revisiones de Workbox cambiaban en
+  cada deploy y cada actualización re-descargaba todo. Comprobado: `你好` → mismo tamaño, MD5
+  distinto.
 - **Actualización en segundo plano:** `applyUpdate` marca `cv-updating` y recarga con
   `?cv=<timestamp>` (para no recibir el HTML viejo de la caché HTTP; GitHub Pages: max-age=600).
   NO desregistra el SW ni borra cachés: Workbox reutiliza los assets sin cambios y limpia los
