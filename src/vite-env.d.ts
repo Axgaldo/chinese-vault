@@ -1,5 +1,8 @@
 /// <reference types="vite/client" />
 
+/** Id único del build actual (inyectado por vite.config.ts) */
+declare const __APP_BUILD_ID__: string
+
 interface ImportMetaEnv {
   readonly VITE_FB_API_KEY?: string
   readonly VITE_FB_AUTH_DOMAIN?: string

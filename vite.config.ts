@@ -1,4 +1,5 @@
-import { defineConfig } from 'vite'
+import { readFileSync } from 'node:fs'
+import { defineConfig, type Plugin } from 'vite'
 import react from '@vitejs/plugin-react'
 import tailwindcss from '@tailwindcss/vite'
 import { VitePWA } from 'vite-plugin-pwa'
@@ -9,10 +10,35 @@ import { VitePWA } from 'vite-plugin-pwa'
  */
 const base = process.env.VITE_BASE_PATH ?? '/'
 
+const pkg = JSON.parse(readFileSync(new URL('./package.json', import.meta.url), 'utf8')) as {
+  version: string
+}
+/** Id único de ESTE build: permite detectar un deploy nuevo sin depender del SW */
+const buildId = `${pkg.version}-${Date.now()}`
+
+/** Emite /version.json con el mismo buildId que lleva incrustado la app */
+function versionFile(): Plugin {
+  return {
+    name: 'cv-version-file',
+    apply: 'build',
+    generateBundle() {
+      this.emitFile({
+        type: 'asset',
+        fileName: 'version.json',
+        source: JSON.stringify({ buildId, version: pkg.version, builtAt: Date.now() }),
+      })
+    },
+  }
+}
+
 // https://vite.dev/config/
 export default defineConfig({
   base,
+  define: {
+    __APP_BUILD_ID__: JSON.stringify(buildId),
+  },
   plugins: [
+    versionFile(),
     react(),
     tailwindcss(),
     VitePWA({

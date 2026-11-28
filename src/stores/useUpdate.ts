@@ -4,30 +4,39 @@
 
 import { create } from 'zustand'
 
+/** Build remoto que el usuario descartó en esta sesión (sessionStorage) */
+export const UPDATE_DISMISS_KEY = 'cv-update-dismissed'
+
 interface UpdateStore {
-  /** Hay una versión nueva activa y conviene recargar */
+  /** Hay una versión nueva disponible */
   needRefresh: boolean
+  /** Id del build remoto detectado (para no volver a insistir si se descarta) */
+  remoteBuildId: string | null
   /** El usuario está comprobando manualmente */
   checking: boolean
-  /** El service worker nuevo se está descargando/precacheando */
-  downloading: boolean
-  /** Se ha lanzado un forzado y estamos esperando a que el SW nuevo esté listo */
+  /** Se ha lanzado una actualización y esperamos al SW nuevo */
   updating: boolean
   setNeedRefresh(value: boolean): void
+  setRemoteBuildId(value: string | null): void
   setChecking(value: boolean): void
-  setDownloading(value: boolean): void
   setUpdating(value: boolean): void
   dismiss(): void
 }
 
 export const useUpdate = create<UpdateStore>((set) => ({
   needRefresh: false,
+  remoteBuildId: null,
   checking: false,
-  downloading: false,
   updating: false,
   setNeedRefresh: (value) => set({ needRefresh: value }),
+  setRemoteBuildId: (value) => set({ remoteBuildId: value }),
   setChecking: (value) => set({ checking: value }),
-  setDownloading: (value) => set({ downloading: value }),
   setUpdating: (value) => set({ updating: value }),
-  dismiss: () => set({ needRefresh: false }),
+  dismiss: () =>
+    set((state) => {
+      if (state.remoteBuildId) {
+        sessionStorage.setItem(UPDATE_DISMISS_KEY, state.remoteBuildId)
+      }
+      return { needRefresh: false }
+    }),
 }))

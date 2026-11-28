@@ -16,7 +16,7 @@ import {
   requestNotificationPermission,
   SNOOZE_HOURS,
 } from '../lib/notify'
-import { checkForUpdate, forceUpdate } from '../lib/pwa'
+import { updateApp } from '../lib/pwa'
 import { APP_VERSION, GITHUB_URL, GITHUB_USER } from '../lib/version'
 import { useProgress } from '../stores/useProgress'
 import { useUpdate } from '../stores/useUpdate'
@@ -42,11 +42,9 @@ export function ProfilePage() {
 
   const [authMsg, setAuthMsg] = useState<string | null>(null)
   const [confirmReset, setConfirmReset] = useState(false)
-  const [confirmForce, setConfirmForce] = useState(false)
   const [signingIn, setSigningIn] = useState(false)
   const signingInRef = useRef(false)
   const updateChecking = useUpdate((s) => s.checking)
-  const updateDownloading = useUpdate((s) => s.downloading)
   const location = useLocation()
 
   useEffect(() => {
@@ -563,47 +561,18 @@ export function ProfilePage() {
           <span className="font-display text-lg text-vault-300">{APP_VERSION}</span>
         </div>
         <p className="text-xs leading-relaxed text-vault-600">
-          Si la app se ha quedado atrás, puedes buscar una actualización aquí.
+          Comprueba si hay una versión nueva. Si no la hay, no se recarga nada.
         </p>
-        <Btn
-          className="w-full"
-          onClick={() => void checkForUpdate(true)}
-          disabled={updateChecking || updateDownloading}
-        >
-          {updateDownloading ? 'DESCARGANDO…' : updateChecking ? 'BUSCANDO…' : 'BUSCAR ACTUALIZACIÓN'}
+        <Btn className="w-full" onClick={() => void updateApp()} disabled={updateChecking}>
+          {updateChecking ? 'COMPROBANDO…' : 'ACTUALIZAR'}
         </Btn>
-        {updateDownloading && (
-          <p className="animate-pulse text-xs text-vault-amber">
-            Descargando la nueva versión… no cierres la app.
-          </p>
-        )}
         <p className="text-[11px] leading-relaxed text-vault-600">
           Si la app se queda atascada en una versión vieja, abre{' '}
           <a className="text-vault-400 underline" href="./reset.html" target="_blank" rel="noreferrer">
             reset.html
-          </a>{' '}
-          o fuerza la actualización. Tu progreso no se borra.
+          </a>
+          . Tu progreso no se borra.
         </p>
-        {confirmForce ? (
-          <div className="space-y-2 border-t border-vault-700 pt-3">
-            <p className="text-sm text-vault-red">
-              Se borrará la caché y se recargará la app. El progreso no se toca, pero los audios se
-              volverán a descargar. ¿Seguro?
-            </p>
-            <div className="flex gap-2">
-              <Btn variant="amber" className="flex-1" onClick={() => void forceUpdate()}>
-                FORZAR AHORA
-              </Btn>
-              <Btn className="flex-1" onClick={() => setConfirmForce(false)}>
-                CANCELAR
-              </Btn>
-            </div>
-          </div>
-        ) : (
-          <Btn variant="amber" className="w-full" onClick={() => setConfirmForce(true)}>
-            FORZAR ACTUALIZACIÓN
-          </Btn>
-        )}
       </Panel>
 
       <div id="cuenta" className="flex flex-col gap-4 scroll-mt-4">

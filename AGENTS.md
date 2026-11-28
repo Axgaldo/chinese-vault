@@ -123,7 +123,8 @@ src/
 │   ├── Pinyin.tsx       # pinyin coloreado por tono (POR SÍLABA, syllabify)
 │   ├── SentenceSheets.tsx # fichas modales de frases (palabra y detalle + palabras clave)
 │   ├── ReviewSession.tsx # sesión de repaso (XP, SRS, build/match, resumen)
-│   ├── UpdateBanner.tsx # aviso de nueva versión con botón RECARGAR
+│   ├── UpdateBanner.tsx # popup descartable de nueva versión (ACTUALIZAR/AHORA NO)
+│   ├── UpdatingOverlay.tsx # overlay bloqueante durante el forzado (cv-updating)
 │   ├── BootScreen.tsx   # arranque VAULT-OS (una vez, localStorage 'cv-boot-v1')
 │   ├── NavBar.tsx       # 6 tabs + badge de repasos pendientes (tick 60s)
 │   └── ui.tsx           # Btn, Panel, Chip, Meter, SectionTitle, Prompt, SpeakerBtn
@@ -411,11 +412,6 @@ service cloud.firestore {
   TODO y sin persistencia. Oculta emoji, pinyin y/o traducción SOLO en las tarjetas; la ficha al
   tocar revela siempre todo y reproduce la frase automáticamente (se corta al cerrar). La tarjeta
   de frase ya no muestra la lección: el contexto sale en la ficha. No hay nota, XP ni dictado.
-- **Forzado con señal (v3.9.1):** `forceUpdate` marca `cv-updating` en localStorage y abre
-  `UpdatingOverlay` (z-130) con barra pulsante y "no cierres la app"; persiste tras la recarga
-  hasta `serviceWorker.ready` (o `SEGUIR IGUALMENTE` a los 15 s). `checkForUpdate` tiene timeout
-  de 15 s, marca `downloading` mientras el SW nuevo se precachea y nunca deja el botón bloqueado.
-  `UpdateBanner` muestra "DESCARGANDO NUEVA VERSIÓN…" en ese estado.
 - **BUGS HISTÓRICOS (v3.4.1):** (1) los sheets van en un portal a `#root`, NO a `body`: el VFX
   glitch anima transform/filter en el shell y lo convierte en containing block de `position:fixed`
   (el panel se iba al fondo de la página); `#root` mantiene la delegación de eventos de React y
@@ -448,22 +444,25 @@ service cloud.firestore {
 - **UI:** `ReviewPage` es el setup; `ReviewSession` ejecuta la cola. El botón atrás de la ficha
   del Archivo sigue cerrando solo la ficha (historial `__cvSheet`).
 
-## Actualizaciones de la PWA (v3.6.0)
+## Actualizaciones de la PWA (v3.10.0)
 
-- El SW sigue en `autoUpdate` (`skipWaiting` + `clients.claim`). `lib/pwa.ts` escucha
-  `controllerchange` y, si ya había un SW controlando (`hadController`), muestra
-  `components/UpdateBanner.tsx`: "NUEVA VERSIÓN LISTA · RECARGAR" (recarga sin F5, también en PWA).
-- Registro manual (`injectRegister: false`): `lib/pwa.ts` registra `sw.js?v=APP_VERSION` con
-  `updateViaCache: 'none'`. El script inyectado por el plugin no permitía controlar la caché del
-  `sw.js` y Chrome podía seguir sirviendo uno viejo durante horas.
-- Comprobaciones: al volver a la app (`visibilitychange`/`pageshow`) y cada 30 min,
-  `registration.update()`. En Perfil → Actualizaciones: "BUSCAR ACTUALIZACIÓN" (toasts de
-  resultado) y "FORZAR ACTUALIZACIÓN" (unregister de SW + borrar `caches` + reload; NO toca
-  localStorage/progreso; los audios se re-descargan).
+- **Detección fiable:** `vite.config.ts` emite `/version.json` con un `buildId` único por build
+  (`__APP_BUILD_ID__` queda incrustado en la app). `lib/pwa.ts` lo compara al abrir, al volver
+  (`pageshow`/`visibilitychange`) y cada 30 min con `cache:'no-store'`. No depende de que Android
+  revalide el `sw.js`.
+- **Popup descartable:** `UpdateBanner` es un modal "NUEVA VERSIÓN DISPONIBLE" (ACTUALIZAR /
+  AHORA NO). El descarte se guarda en `sessionStorage` (`cv-update-dismissed`) por buildId.
+- **Un solo botón en Perfil:** `ACTUALIZAR` (`updateApp`) comprueba `version.json`; si no hay
+  versión nueva **no recarga nada** (toast "ya tienes la última"); si la hay, llama a `forceUpdate`.
+- **Forzado con señal:** `forceUpdate` marca `cv-updating` en localStorage y abre
+  `UpdatingOverlay` (z-130) con barra pulsante y "no cierres la app"; persiste tras la recarga
+  hasta `serviceWorker.ready` (o `SEGUIR IGUALMENTE` a los 15 s).
+- El SW sigue en `autoUpdate` (`skipWaiting` + `clients.claim`) con registro manual
+  `sw.js?v=APP_VERSION` y `updateViaCache:'none'` (`injectRegister: false`).
 - `public/reset.html`: escape para una PWA atascada que ni desinstalando se actualiza. Se abre a
   mano (`.../reset.html`), desregistra el SW, borra cachés y redirige a la app. Es la vía para la
-  PRIMERA actualización desde builds antiguas: el banner no existe en la build vieja.
-- No cambiar a `registerType: 'prompt'` sin revisar esto: la elección de `autoUpdate` + banner es
+  PRIMERA actualización desde builds antiguas: el popup no existe en la build vieja.
+- No cambiar a `registerType: 'prompt'` sin revisar esto: la elección de `autoUpdate` + popup es
   deliberada para no dejar un SW en `waiting` bloqueando la primera transición.
 
 ## 404 y rutas (v3.6.1)
