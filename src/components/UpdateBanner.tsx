@@ -9,9 +9,10 @@ import { Btn, Panel } from './ui'
 
 export function UpdateBanner() {
   const needRefresh = useUpdate((s) => s.needRefresh)
+  const downloading = useUpdate((s) => s.downloading)
   const dismiss = useUpdate((s) => s.dismiss)
 
-  if (!needRefresh) return null
+  if (!needRefresh && !downloading) return null
 
   return (
     <div
@@ -20,22 +21,32 @@ export function UpdateBanner() {
       aria-live="polite"
     >
       <Panel solid className="flex items-center gap-2 p-2">
-        <span className="text-xl">🔄</span>
+        <span className={`text-xl ${downloading ? 'animate-pulse' : ''}`}>
+          {downloading ? '⬇️' : '🔄'}
+        </span>
         <div className="min-w-0 flex-1">
-          <p className="font-display text-lg leading-none text-vault-300">NUEVA VERSIÓN LISTA</p>
-          <p className="text-[11px] text-vault-500">recarga para aplicar la actualización</p>
+          <p className="font-display text-lg leading-none text-vault-300">
+            {downloading ? 'DESCARGANDO NUEVA VERSIÓN…' : 'NUEVA VERSIÓN LISTA'}
+          </p>
+          <p className="text-[11px] text-vault-500">
+            {downloading ? 'no cierres la app; puede tardar unos minutos' : 'recarga para aplicarla'}
+          </p>
         </div>
-        <Btn className="px-2 py-1 text-lg" onClick={applyUpdate}>
-          RECARGAR
-        </Btn>
-        <button
-          type="button"
-          className="px-1 text-vault-600"
-          onClick={dismiss}
-          aria-label="cerrar aviso de actualización"
-        >
-          ✕
-        </button>
+        {needRefresh && !downloading && (
+          <>
+            <Btn className="px-2 py-1 text-lg" onClick={applyUpdate}>
+              RECARGAR
+            </Btn>
+            <button
+              type="button"
+              className="px-1 text-vault-600"
+              onClick={dismiss}
+              aria-label="cerrar aviso de actualización"
+            >
+              ✕
+            </button>
+          </>
+        )}
       </Panel>
     </div>
   )

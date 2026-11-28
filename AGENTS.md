@@ -411,6 +411,11 @@ service cloud.firestore {
   TODO y sin persistencia. Oculta emoji, pinyin y/o traducción SOLO en las tarjetas; la ficha al
   tocar revela siempre todo y reproduce la frase automáticamente (se corta al cerrar). La tarjeta
   de frase ya no muestra la lección: el contexto sale en la ficha. No hay nota, XP ni dictado.
+- **Forzado con señal (v3.9.1):** `forceUpdate` marca `cv-updating` en localStorage y abre
+  `UpdatingOverlay` (z-130) con barra pulsante y "no cierres la app"; persiste tras la recarga
+  hasta `serviceWorker.ready` (o `SEGUIR IGUALMENTE` a los 15 s). `checkForUpdate` tiene timeout
+  de 15 s, marca `downloading` mientras el SW nuevo se precachea y nunca deja el botón bloqueado.
+  `UpdateBanner` muestra "DESCARGANDO NUEVA VERSIÓN…" en ese estado.
 - **BUGS HISTÓRICOS (v3.4.1):** (1) los sheets van en un portal a `#root`, NO a `body`: el VFX
   glitch anima transform/filter en el shell y lo convierte en containing block de `position:fixed`
   (el panel se iba al fondo de la página); `#root` mantiene la delegación de eventos de React y

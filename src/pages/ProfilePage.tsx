@@ -46,6 +46,7 @@ export function ProfilePage() {
   const [signingIn, setSigningIn] = useState(false)
   const signingInRef = useRef(false)
   const updateChecking = useUpdate((s) => s.checking)
+  const updateDownloading = useUpdate((s) => s.downloading)
   const location = useLocation()
 
   useEffect(() => {
@@ -562,12 +563,20 @@ export function ProfilePage() {
           <span className="font-display text-lg text-vault-300">{APP_VERSION}</span>
         </div>
         <p className="text-xs leading-relaxed text-vault-600">
-          En la PWA no hace falta F5: si hay una versión nueva, aparecerá un aviso para recargar.
-          También puedes buscarla aquí.
+          Si la app se ha quedado atrás, puedes buscar una actualización aquí.
         </p>
-        <Btn className="w-full" onClick={() => void checkForUpdate(true)} disabled={updateChecking}>
-          {updateChecking ? 'BUSCANDO…' : 'BUSCAR ACTUALIZACIÓN'}
+        <Btn
+          className="w-full"
+          onClick={() => void checkForUpdate(true)}
+          disabled={updateChecking || updateDownloading}
+        >
+          {updateDownloading ? 'DESCARGANDO…' : updateChecking ? 'BUSCANDO…' : 'BUSCAR ACTUALIZACIÓN'}
         </Btn>
+        {updateDownloading && (
+          <p className="animate-pulse text-xs text-vault-amber">
+            Descargando la nueva versión… no cierres la app.
+          </p>
+        )}
         <p className="text-[11px] leading-relaxed text-vault-600">
           Si la app se queda atascada en una versión vieja, abre{' '}
           <a className="text-vault-400 underline" href="./reset.html" target="_blank" rel="noreferrer">

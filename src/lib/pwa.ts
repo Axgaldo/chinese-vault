@@ -1,10 +1,11 @@
 /* ─────────────────────────────────────────────────────────────────────────────
    ACTUALIZACIONES DE LA PWA
 
-   El service worker ya usa autoUpdate (skipWaiting + clients.claim). El problema
-   es que la página abierta sigue con el JS viejo: aquí escuchamos controllerchange
-   y avisamos para recargar. Además comprobamos al volver a la app y cada 30 min,
-   y ofrecemos comprobación manual + forzado (unregister + caches + reload).
+   El service worker usa autoUpdate (skipWaiting + clients.claim). La página
+   abierta sigue con el JS viejo: aquí escuchamos controllerchange y avisamos.
+   · Comprobación al volver a la app y cada 30 min.
+   · Buscar actualización con timeout (nunca deja el botón colgado).
+   · Forzar actualización con overlay hasta que el SW nuevo esté listo.
    ───────────────────────────────────────────────────────────────────────────── */
 
 import { useToasts } from '../stores/useToasts'
@@ -13,6 +14,10 @@ import { APP_VERSION } from './version'
 
 const CHECK_GAP_MS = 60_000
 const AUTO_CHECK_MS = 30 * 60_000
+const UPDATE_CHECK_TIMEOUT_MS = 15_000
+
+/** Marca persistente para mostrar el overlay también tras la recarga del forzado */
+export const UPDATING_KEY = 'cv-updating'
 
 let started = false
 let inFlight = false
@@ -27,6 +32,11 @@ function swSupported() {
   return typeof navigator !== 'undefined' && 'serviceWorker' in navigator
 }
 
+function finishUpdating() {
+  useUpdate.getState().setUpdating(false)
+  localStorage.removeItem(UPDATING_KEY)
+}
+
 /** Arranca el listener de actualizaciones (idempotente) */
 export function initPWA() {
   if (started || !swSupported()) return
@@ -36,6 +46,7 @@ export function initPWA() {
   // En la primera instalación no mostramos el aviso (no hay nada que recargar).
   const hadController = Boolean(navigator.serviceWorker.controller)
   navigator.serviceWorker.addEventListener('controllerchange', () => {
+    useUpdate.getState().setDownloading(false)
     if (hadController) useUpdate.getState().setNeedRefresh(true)
   })
 
@@ -50,6 +61,13 @@ export function initPWA() {
     .catch(() => {
       // En dev no hay SW; en producción, si falla, la app sigue funcionando.
     })
+
+  // Si venimos de un "forzar actualización", el overlay debe seguir hasta que el
+  // SW nuevo esté activo (y haya terminado de precachear los audios).
+  if (localStorage.getItem(UPDATING_KEY) === '1') {
+    useUpdate.getState().setUpdating(true)
+    void navigator.serviceWorker.ready.then(finishUpdating).catch(finishUpdating)
+  }
 
   const maybeCheck = () => {
     if (document.visibilityState !== 'visible') return
@@ -68,7 +86,10 @@ export async function checkForUpdate(manual = false) {
   if (inFlight) return
   inFlight = true
   lastCheck = Date.now()
-  if (manual) store.setChecking(true)
+  if (manual) {
+    store.setChecking(true)
+    store.setDownloading(false)
+  }
 
   try {
     if (!swSupported()) {
@@ -82,17 +103,61 @@ export async function checkForUpdate(manual = false) {
       return
     }
 
-    await reg.update()
+    let updateFailed = false
+    let timedOut = false
+    try {
+      // registration.update() puede colgarse en algunas redes: nunca dejamos el
+      // botón bloqueado para siempre.
+      await Promise.race([
+        reg.update().catch(() => {
+          updateFailed = true
+        }),
+        new Promise<void>((resolve) =>
+          window.setTimeout(() => {
+            timedOut = true
+            resolve()
+          }, UPDATE_CHECK_TIMEOUT_MS),
+        ),
+      ])
+    } catch {
+      updateFailed = true
+    }
+
     // Dar un instante a que el navegador marque installing/waiting o active.
     await new Promise((resolve) => window.setTimeout(resolve, 350))
 
-    if (useUpdate.getState().needRefresh || reg.waiting) {
+    const installing = reg.installing
+    if (installing) {
+      useUpdate.getState().setDownloading(true)
+      if (manual) toast('⬇️', 'Descargando nueva versión… no cierres la app')
+
+      const onStateChange = () => {
+        if (
+          installing.state === 'installed' ||
+          installing.state === 'activated' ||
+          installing.state === 'redundant'
+        ) {
+          installing.removeEventListener('statechange', onStateChange)
+          useUpdate.getState().setDownloading(false)
+          if (installing.state === 'installed' && reg.waiting) {
+            useUpdate.getState().setNeedRefresh(true)
+          }
+        }
+      }
+      installing.addEventListener('statechange', onStateChange)
+      onStateChange()
+    } else if (reg.waiting || useUpdate.getState().needRefresh) {
+      useUpdate.getState().setDownloading(false)
       store.setNeedRefresh(true)
       if (manual) toast('🔄', 'Nueva versión lista — recarga para aplicarla')
-    } else if (reg.installing) {
-      if (manual) toast('⬇️', 'Descargando nueva versión…')
     } else if (manual) {
-      toast('✅', 'Ya tienes la última versión')
+      if (timedOut) {
+        toast('⏳', 'La comprobación está tardando. Prueba otra vez o usa Forzar actualización.')
+      } else if (updateFailed) {
+        toast('📡', 'No se pudo comprobar la actualización')
+      } else {
+        toast('✅', 'Ya tienes la última versión')
+      }
     }
   } catch {
     if (manual) toast('📡', 'No se pudo comprobar la actualización')
@@ -109,6 +174,8 @@ export function applyUpdate() {
 
 /** Escape para una PWA atascada: borra SW y cachés, pero NO el progreso. */
 export async function forceUpdate() {
+  useUpdate.getState().setUpdating(true)
+  localStorage.setItem(UPDATING_KEY, '1')
   try {
     if (swSupported()) {
       const registrations = await navigator.serviceWorker.getRegistrations()

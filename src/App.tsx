@@ -10,6 +10,7 @@ import { BootScreen } from './components/BootScreen'
 import { NavBar } from './components/NavBar'
 import { SideBar } from './components/SideBar'
 import { UpdateBanner } from './components/UpdateBanner'
+import { UpdatingOverlay } from './components/UpdatingOverlay'
 import { useToasts } from './stores/useToasts'
 import { useProgress } from './stores/useProgress'
 import { ArchivePage } from './pages/ArchivePage'
@@ -100,6 +101,7 @@ export default function App() {
 
       <ToastStack />
       <UpdateBanner />
+      <UpdatingOverlay />
       {!booted && <BootScreen onHide={() => setBooted(true)} />}
     </>
   )
