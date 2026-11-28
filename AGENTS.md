@@ -55,7 +55,7 @@ y arreglos. Se muestra en inicio, barra lateral, arranque y perfil: SIEMPRE impo
 | Router          | react-router-dom 7          | **HashRouter** (deploy estático sin rewrites) |
 | Nube (opcional) | Firebase 13 (JS SDK)       | Auth anónima+email, Firestore; **chunk perezoso** (solo carga si hay `.env`) |
 | Audio           | msedge-tts + Web Speech API | MP3 pre-generados en `public/audio` (gitignored) con fallback TTS navegador |
-| PWA             | vite-plugin-pwa 2 · **injectManifest** (SW propio `src/sw.ts`): precache + clic de notificaciones |
+| PWA             | vite-plugin-pwa 2 · **injectManifest** (SW propio `src/sw.ts`): precache del shell + audio on-demand + clic de notificaciones |
 | Lint            | ESLint 10 flat config       | `npm run lint`                              |
 | Tests           | Vitest 5 (`npm run test`)   | libs puras + integridad del curso + COBERTURA OFICIAL HSK 1-3; gate en CI y deploy |
 | SFX             | WebAudio procedural         | pitidos retro, sin archivos de sonido       |
@@ -104,7 +104,7 @@ src/
 │   ├── sentences.ts     # banco de frases (misiones/apuntes/radio) + palabras clave
 │   ├── search.ts        # búsqueda normalizada (hanzi/pinyin/es) del Archivo
 │   ├── review.ts        # alcances del Repaso + cola mixta (palabras/build/match)
-│   ├── pwa.ts           # aviso/actualización de la PWA + forzar limpieza de SW/caché
+│   ├── pwa.ts           # detección de versión, actualización ligera y aviso de la PWA
 │   ├── achievements.ts  # catálogo de logros + newlyUnlocked (se sellan en el store)
 │   ├── sfx.ts           # WebAudio bleeps retro
 │   ├── firebase.ts      # loadFirebase() perezoso (chunk aparte)
@@ -125,7 +125,6 @@ src/
 │   ├── ReviewSession.tsx # sesión de repaso (XP, SRS, build/match, resumen)
 │   ├── UpdateBanner.tsx # popup descartable de nueva versión (ACTUALIZAR/AHORA NO)
 │   ├── UpdatingOverlay.tsx # modal de actualización (máx. 6 s)
-│   ├── OfflinePrepBanner.tsx # aviso no bloqueante: preparando modo sin conexión
 │   ├── BootScreen.tsx   # arranque VAULT-OS (una vez, localStorage 'cv-boot-v1')
 │   ├── NavBar.tsx       # 6 tabs + badge de repasos pendientes (tick 60s)
 │   └── ui.tsx           # Btn, Panel, Chip, Meter, SectionTitle, Prompt, SpeakerBtn
@@ -170,11 +169,19 @@ Todo el curso son datos TS. Mirar `src/content/hsk1/m1.ts` como ejemplo canónic
 ## Sistema de audio
 
 1. `speakEntry` intenta `/audio/{id}.mp3` (uno por palabra) y `/audio/s-{slug}.mp3` (frases,
-   slug = pinyin sin tonos). 404 → marca el id como faltante y usa **Web Speech API** (voz zh-CN,
-   mejor en Chrome/Edge; en Edge hay voces "Natural" online).
+   slug = pinyin sin tonos). Si el archivo no existe (**HEAD 404**) → marca el id como faltante y
+   usa **Web Speech API** (voz zh-CN, mejor en Chrome/Edge; en Edge hay voces "Natural" online).
+   Un fallo de red/autoplay NO lo marca: se reintenta el MP3 más tarde.
 2. `npm run audio` regenera lo que falte con la voz **zh-CN-XiaoxiaoNeural** (servicio Read Aloud de
    Edge, gratuito). 24kHz/48kbps MP3. `public/audio/*` está en .gitignore salvo su README.
 3. Ajuste de velocidad del usuario: playbackRate (MP3) y utterance.rate (TTS), guardado en settings.
+4. **Caché de audio (v3.11.0):** los MP3 NO se precachean. `src/sw.ts` los guarda al reproducirse
+   (`registerRoute` → `CacheFirst`, cache `cv-audio`, 1.500 entradas / 180 días). Sin conexión
+   funcionan los audios ya escuchados; el resto cae al TTS del navegador. Motivo: eran 1.384 MP3
+   (~17,7 MB) y CI los regenera en cada deploy, así que cada actualización se los bajaba enteros.
+   Si algún día los MP3 se sirven desde un CDN, ampliar el predicado de la ruta; si se vuelven
+   deterministas y se quiere offline total, devolver `audio/*.mp3` a `globPatterns` y quitar la ruta
+   runtime (nunca las dos cosas a la vez).
 
 ## Firebase (opcional, plan Spark gratis)
 
@@ -454,7 +461,7 @@ service cloud.firestore {
 - **UI:** `ReviewPage` es el setup; `ReviewSession` ejecuta la cola. El botón atrás de la ficha
   del Archivo sigue cerrando solo la ficha (historial `__cvSheet`).
 
-## Actualizaciones de la PWA (v3.10.4)
+## Actualizaciones de la PWA (v3.11.0)
 
 - **Detección fiable:** `vite.config.ts` emite `/version.json` con un `buildId` único por build
   (`__APP_BUILD_ID__` queda incrustado en la app). `lib/pwa.ts` lo compara al abrir, al volver
@@ -464,22 +471,25 @@ service cloud.firestore {
   AHORA NO). El descarte se guarda en `sessionStorage` (`cv-update-dismissed`) por buildId.
 - **Un solo botón en Perfil:** `ACTUALIZAR` (`updateApp`) comprueba `version.json`; si no hay
   versión nueva **no recarga nada** (toast "ya tienes la última"); si la hay, llama a `applyUpdate`.
+- **Actualización ligera (v3.11.0):** el precache es SOLO el app shell (JS/CSS/HTML/fuentes,
+  ~1-2 MB). El audio va aparte, cache-on-demand (ver Sistema de audio). Antes el precache incluía
+  1.384 MP3 (~17,7 MB) y, como msedge-tts NO es determinista (dos generaciones del mismo texto dan
+  bytes y MD5 distintos), las revisiones de Workbox cambiaban en cada deploy y cada actualización
+  re-descargaba todo. Comprobado: `你好` → mismo tamaño, MD5 distinto.
 - **Actualización en segundo plano:** `applyUpdate` marca `cv-updating` y recarga con
   `?cv=<timestamp>` (para no recibir el HTML viejo de la caché HTTP; GitHub Pages: max-age=600).
-  NO desregistra el SW ni borra cachés: Workbox reutiliza los assets sin cambios (los audios no se
-  vuelven a descargar) y limpia los viejos al activarse. La query se limpia al arrancar.
-- **Espera real sin bloquear:** tras recargar, `initPWA` compara
-  `navigator.serviceWorker.controller.scriptURL` (y `registration.active`) con
-  `sw.js?v=APP_VERSION`: escucha `controllerchange` y sondea cada 1,5 s. El modal
-  `UpdatingOverlay` dura como máximo 6 s; si el precache sigue, pasa a `OfflinePrepBanner`
-  (abajo, `pointer-events-none`): "PREPARANDO MODO SIN CONEXIÓN…" y luego "MODO SIN CONEXIÓN
-  LISTO" 2 s. Tope de 120 s. La app NUNCA queda bloqueada esperando.
+  NO desregistra el SW ni borra cachés: Workbox reutiliza los assets sin cambios y limpia los
+  viejos al activarse. La query se limpia al arrancar.
+- **Modal de 6 s:** tras recargar, `initPWA` compara `navigator.serviceWorker.controller.scriptURL`
+  (y `registration.active`) con `sw.js?v=APP_VERSION`, escucha `controllerchange` y sondea cada
+  1,5 s. `UpdatingOverlay` se cierra en cuanto el SW nuevo toma el control o, como máximo, a los
+  6 s; después la actualización termina en silencio (no hay aviso flotante ni espera indefinida).
 - El SW sigue en `autoUpdate` (`skipWaiting` + `clients.claim`) con registro manual
   `sw.js?v=APP_VERSION` y `updateViaCache:'none'` (`injectRegister: false`).
 - `public/reset.html`: escape para una PWA atascada que ni desinstalando se actualiza. Se abre a
-  mano (`.../reset.html`), desregistra el SW, borra cachés y redirige a la app. Es la vía para la
-  PRIMERA actualización desde builds antiguas: el popup no existe en la build vieja. También limpia
-  `cv-updating` y `cv-update-dismissed`.
+  mano (`.../reset.html`), desregistra el SW, borra cachés (incluida `cv-audio`) y redirige a la
+  app. Es la vía para la PRIMERA actualización desde builds antiguas: el popup no existe en la
+  build vieja. También limpia `cv-updating` y `cv-update-dismissed`.
 - No cambiar a `registerType: 'prompt'` sin revisar esto: la elección de `autoUpdate` + popup es
   deliberada para no dejar un SW en `waiting` bloqueando la primera transición.
 

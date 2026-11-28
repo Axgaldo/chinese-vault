@@ -26,8 +26,8 @@ export function UpdateBanner() {
           🔄 NUEVA VERSIÓN DISPONIBLE
         </p>
         <p className="mt-3 text-sm leading-relaxed text-vault-500">
-          Se recargará la app con la versión nueva. La descarga para uso sin conexión seguirá en
-          segundo plano: puedes seguir usando el refugio mientras tanto.
+          Se recargará la app con la versión nueva. Los audios se guardan a medida que los escuchas,
+          así que la actualización es rápida.
         </p>
         <div className="mt-4 flex flex-col gap-2">
           <Btn className="w-full" onClick={applyUpdate}>

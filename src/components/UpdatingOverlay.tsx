@@ -1,7 +1,7 @@
 /* ─────────────────────────────────────────────────────────────────────────────
-   OVERLAY DE ACTUALIZACIÓN — modal máximo de 6 s mientras se comprueba si el
-   service worker nuevo ya controla la página. Si el precache sigue, se pasa a
-   OfflinePrepBanner (no bloqueante). Nunca se espera indefinidamente.
+   OVERLAY DE ACTUALIZACIÓN — modal máximo de 6 s mientras el service worker
+   nuevo toma el control. Después el aviso desaparece solo; la app ya está
+   actualizada y el audio se cachea a medida que se reproduce.
    ───────────────────────────────────────────────────────────────────────────── */
 
 import { useUpdate } from '../stores/useUpdate'
@@ -23,14 +23,13 @@ export function UpdatingOverlay() {
           ACTUALIZANDO EL REFUGIO
         </p>
         <p className="mt-3 text-sm leading-relaxed text-vault-200">
-          Cargando la versión nueva. Si la preparación para uso sin conexión tarda, terminará en
-          segundo plano.
+          Aplicando la versión nueva. Los audios se guardan a medida que los escuchas.
         </p>
         <div className="mt-4 h-2 overflow-hidden bg-vault-800">
           <div className="cv-indeterminate h-full w-1/3 bg-vault-400" />
         </div>
         <p className="mt-3 text-xs text-vault-600">
-          Este aviso se cierra solo. Puedes seguir en cuanto desaparezca.
+          Este aviso se cierra solo en unos segundos.
         </p>
       </Panel>
     </div>

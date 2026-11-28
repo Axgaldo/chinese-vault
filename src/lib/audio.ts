@@ -114,6 +114,20 @@ function ttsWithFallback(hanzi: string, rate: number | undefined, onFail: () => 
 
 /* ── Reproducción de archivos ─────────────────────────────────────────────── */
 
+/**
+ * Marca el archivo como inexistente SOLO si el servidor confirma 404.
+ * El código de error del <audio> no distingue un 404 de estar sin conexión o
+ * de un fallo de decodificación. Ahora el audio se cachea bajo demanda, así que
+ * marcar por un fallo de red dejaría la palabra en TTS toda la sesión.
+ */
+function confirmMissing(url: string) {
+  void fetch(url, { method: 'HEAD' })
+    .then((response) => {
+      if (response.status === 404) missingFiles.add(url)
+    })
+    .catch(() => {})
+}
+
 function tryPlayFile(url: string, fallback: () => void) {
   const el = new Audio(url)
   el.playbackRate = audioRate
@@ -124,7 +138,7 @@ function tryPlayFile(url: string, fallback: () => void) {
     // Un solo fallback, y nunca si el audio se detuvo a propósito
     if (failed || stoppedFiles.has(el)) return
     failed = true
-    missingFiles.add(url)
+    confirmMissing(url)
     fallback()
   }
 
@@ -196,12 +210,13 @@ export async function speakSentencesSequentially(list: Sentence[], rate?: number
         el.playbackRate = audioRate
         currentEl = el
         el.onerror = () => {
-          missingFiles.add(url)
+          confirmMissing(url)
           resolve(false)
         }
         el.onended = () => resolve(true)
         void el.play().catch(() => {
-          missingFiles.add(url)
+          // Autoplay bloqueado / red caída: no marcar; se reintenta.
+          confirmMissing(url)
           resolve(false)
         })
       })

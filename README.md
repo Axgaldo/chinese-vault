@@ -50,8 +50,9 @@ ABRIENDO LA PUERTA DEL REFUGIO 101..
   10 logros con sus toasts ("Puerta 101", "El Rey de las Chapas"…).
 - **👁 Modo Supervisor (libre):** en Ajustes del Perfil, desbloquea todas las lecciones para
   explorar el contenido sin orden.
-- **PWA offline:** `npm run build` genera un service worker que precachea la app completa,
-  audio incluido. Instálala en el móvil/escritorio y funciona sin conexión.
+- **PWA offline:** `npm run build` genera un service worker que precachea el shell de la app
+  (JS/CSS/HTML/fuentes). Los MP3 se guardan al reproducirlos: sin conexión funcionan los audios ya
+  escuchados y el resto usa la síntesis de voz del navegador. Instálala en el móvil/escritorio.
 - **Progreso 100% local** (localStorage) y **sincronización opcional con Firebase** gratuito para
   tener cuenta y multi-dispositivo.
 - **Misiones de la Caravana 🐂:** cada día, 3 encargos nuevos (dictados, repasos, lecciones,
@@ -86,8 +87,9 @@ npm run dev       # http://localhost:5173
 | `npm run audio`   | Genera los MP3 que falten (`audio:force` = todo)|
 
 > **PWA offline:** el service worker se genera al hacer `npm run build` (en `dev` no hace falta).
-> Sirve `dist/` con cualquier hosting estático y la app instalará como app con su icono,
-> funcionando sin conexión.
+> Precaches el shell y cachea los MP3 a medida que se reproducen (los ya escuchados funcionan sin
+> conexión; el resto cae al TTS). Sirve `dist/` con cualquier hosting estático y la app instalará
+> como app con su icono.
 
 ## Despliegue a GitHub Pages (automático)
 

@@ -16,13 +16,10 @@ interface UpdateStore {
   checking: boolean
   /** Se ha lanzado una actualización y aún mostramos el modal */
   updating: boolean
-  /** Preparación offline tras actualizar: aviso no bloqueante */
-  offlineStatus: 'idle' | 'preparing' | 'ready'
   setNeedRefresh(value: boolean): void
   setRemoteBuildId(value: string | null): void
   setChecking(value: boolean): void
   setUpdating(value: boolean): void
-  setOfflineStatus(value: 'idle' | 'preparing' | 'ready'): void
   dismiss(): void
 }
 
@@ -31,12 +28,10 @@ export const useUpdate = create<UpdateStore>((set) => ({
   remoteBuildId: null,
   checking: false,
   updating: false,
-  offlineStatus: 'idle',
   setNeedRefresh: (value) => set({ needRefresh: value }),
   setRemoteBuildId: (value) => set({ remoteBuildId: value }),
   setChecking: (value) => set({ checking: value }),
   setUpdating: (value) => set({ updating: value }),
-  setOfflineStatus: (value) => set({ offlineStatus: value }),
   dismiss: () =>
     set((state) => {
       if (state.remoteBuildId) {

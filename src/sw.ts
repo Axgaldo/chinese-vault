@@ -1,7 +1,11 @@
 /* ─────────────────────────────────────────────────────────────────────────────
    Service Worker de CHINESE VAULT (injectManifest)
 
-   - Precachea toda la app (manifest que inyecta vite-plugin-pwa).
+   - Precachea el app shell (JS/CSS/HTML/fuentes). El audio NO va aquí: son
+     ~17 MB y los MP3 se regeneran en CI con bytes distintos en cada build
+     (msedge-tts no es determinista), lo que re-descargaba todo en cada deploy.
+   - El audio se cachea al reproducirlo (CacheFirst, cv-audio). Offline sirve
+     para lo ya escuchado; lo demás cae al TTS del navegador.
    - Atiende el clic de la notificación de racha: "Posponer 3 h" avisa a la
      app abierta (o la abre) y "A entrenar" la enfoca.
    ───────────────────────────────────────────────────────────────────────────── */
@@ -38,7 +42,7 @@ interface SWSelf {
 /** El `self` del service worker (sombrea el del DOM) */
 declare const self: SWSelf
 
-/* Precache de la app completa (shell + fuentes + audio del curso) */
+/* Precache del app shell (lo inyecta vite-plugin-pwa en __WB_MANIFEST) */
 // (la referencia literal self.__WB_MANIFEST es donde vite-plugin-pwa inyecta la lista)
 precacheAndRoute(self.__WB_MANIFEST)
 
@@ -49,6 +53,40 @@ registerRoute(
     cacheName: 'google-fonts',
     plugins: [new ExpirationPlugin({ maxEntries: 30, maxAgeSeconds: 60 * 60 * 24 * 365 })],
   }),
+)
+
+/*
+ * AUDIO DEL CURSO — cache-on-demand.
+ *
+ * Antes iba en el precache: 1.384 MP3 (~17 MB) en cada instalación. Como CI
+ * regenera los MP3 en cada deploy y msedge-tts produce bytes distintos para el
+ * mismo texto, las revisiones de Workbox cambiaban siempre y cada actualización
+ * volvía a descargar los 17 MB. Ahora cada audio se guarda la PRIMERA vez que
+ * suena; las siguientes son instantáneas y funcionan sin conexión.
+ *
+ * · CacheFirst: el MP3 de una palabra no cambia (si se corrige, se recupera al
+ *   caducar la entrada — 180 días — o limpiando caché/reset.html).
+ * · maxEntries 1500 cubre el corpus actual (~1.384) con margen para HSK 4.
+ * · Los <audio> piden Range: se pide el archivo COMPLETO (sin Range) para que
+ *   se pueda cachear un 200; una respuesta 206 no se guarda.
+ * · Si algún día los MP3 se sirven desde otro dominio/CDN, ampliar el predicado
+ *   (hoy asume mismo origen y ruta /audio/<archivo>.mp3).
+ */
+const audioStrategy = new CacheFirst({
+  cacheName: 'cv-audio',
+  plugins: [
+    new ExpirationPlugin({
+      maxEntries: 1500,
+      maxAgeSeconds: 60 * 60 * 24 * 180,
+    }),
+  ],
+})
+
+registerRoute(
+  ({ url, request }) =>
+    request.method === 'GET' && url.pathname.includes('/audio/') && url.pathname.endsWith('.mp3'),
+  ({ request, event }) =>
+    audioStrategy.handle({ request: new Request(request.url), event }),
 )
 
 /* Activación de la nueva versión cuando toque */

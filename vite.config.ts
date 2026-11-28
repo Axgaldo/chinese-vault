@@ -73,10 +73,11 @@ export default defineConfig({
       },
       workbox: undefined as never, // (injectManifest usa la clave 'injectManifest' — ver abajo)
       injectManifest: {
-        // App shell + fuentes + TODO el audio del curso (offline total).
-        // OJO: en modo injectManifest las opciones van AQUÍ, no bajo 'workbox'
-        // (bajo 'workbox' se IGNORAN silenciosamente — bug histórico).
-        globPatterns: ['**/*.{js,css,html,svg,woff2,woff,ttf}', 'audio/*.mp3'],
+        // App shell + fuentes. El AUDIO NO se precachea: son ~17 MB y cada
+        // build de CI regenera los MP3 con bytes distintos (msedge-tts no es
+        // determinista), así que Workbox los veía como nuevos en cada deploy y
+        // re-descargaba todo. Se cachea al reproducirlo (src/sw.ts, cv-audio).
+        globPatterns: ['**/*.{js,css,html,svg,woff2,woff,ttf}'],
         maximumFileSizeToCacheInBytes: 4 * 1024 * 1024,
       },
     }),

@@ -18,12 +18,10 @@ const CHECK_GAP_MS = 60_000
 const AUTO_CHECK_MS = 30 * 60_000
 /** Una comprobación nunca debe dejar el botón bloqueado en COMPROBANDO… */
 const VERSION_TIMEOUT_MS = 8_000
-/** Modal máximo antes de pasar a un aviso no bloqueante */
+/** Modal máximo mientras el SW nuevo toma el control */
 const UPDATE_OVERLAY_MS = 6_000
-/** Tiempo máximo esperando al SW nuevo (después se oculta el aviso) */
-const OFFLINE_PREP_MAX_MS = 120_000
 /** Sondeo del SW nuevo (controllerchange no siempre dispara al reclamar) */
-const OFFLINE_POLL_MS = 1_500
+const SW_POLL_MS = 1_500
 
 /** Marca persistente para mostrar el overlay también tras la recarga */
 export const UPDATING_KEY = 'cv-updating'
@@ -75,7 +73,7 @@ export async function checkRemoteVersion(ignoreDismissed = false): Promise<Remot
   }
 }
 
-/** Arranca el registro del SW, el overlay persistente y la comprobación automática. */
+/** Arranca el registro del SW, el modal de actualización y la comprobación automática. */
 export function initPWA() {
   if (started) return
   started = true
@@ -87,66 +85,54 @@ export function initPWA() {
     window.history.replaceState(null, '', `${currentUrl.pathname}${currentUrl.search}${currentUrl.hash}`)
   }
 
-  // Si venimos de ACTUALIZAR, la app YA es la nueva: lo que queda es que el SW
-  // nuevo termine de precachear (~17 MB) para el modo sin conexión. El modal
-  // espera un máximo de 6 s; si aún no ha terminado, pasa a un aviso pequeño
-  // que NO bloquea y se cierra solo cuando el SW nuevo toma el control.
+  // Si venimos de ACTUALIZAR, la app YA es la nueva. El SW nuevo solo precachea
+  // el app shell (~1-2 MB): el modal se cierra en cuanto toma el control o,
+  // como máximo, a los 6 s. El audio ya no se precachea (se cachea al
+  // reproducirlo), así que no hay una descarga de 17 MB que esperar.
   const scope = import.meta.env.BASE_URL
   const expectedSw = new URL(`${scope}sw.js?v=${APP_VERSION}`, window.location.origin).href
 
   if (localStorage.getItem(UPDATING_KEY) === '1') {
-    const store = useUpdate.getState()
-    store.setUpdating(true)
+    useUpdate.getState().setUpdating(true)
 
     let settled = false
     let overlayTimer = 0
-    let capTimer = 0
     let pollTimer = 0
 
-    function finish(ready: boolean) {
+    function finish() {
       if (settled) return
       settled = true
       window.clearTimeout(overlayTimer)
-      window.clearTimeout(capTimer)
       window.clearInterval(pollTimer)
       if (swSupported()) {
         navigator.serviceWorker.removeEventListener('controllerchange', check)
       }
       finishUpdating()
-      store.setOfflineStatus(ready ? 'ready' : 'idle')
     }
 
     /** ¿El SW que controla la página ya es el de ESTA versión? */
     function check() {
       if (settled) return
       if (navigator.serviceWorker.controller?.scriptURL === expectedSw) {
-        finish(true)
+        finish()
         return
       }
       void navigator.serviceWorker
         .getRegistration()
         .then((registration) => {
-          if (registration?.active?.scriptURL === expectedSw) finish(true)
+          if (registration?.active?.scriptURL === expectedSw) finish()
         })
         .catch(() => {})
     }
 
-    function goBackground() {
-      if (settled) return
-      store.setUpdating(false)
-      localStorage.removeItem(UPDATING_KEY)
-      store.setOfflineStatus('preparing')
-    }
-
     if (!swSupported()) {
-      window.setTimeout(() => finish(false), UPDATE_OVERLAY_MS)
+      window.setTimeout(finish, UPDATE_OVERLAY_MS)
     } else {
       check()
       if (!settled) {
         navigator.serviceWorker.addEventListener('controllerchange', check)
-        pollTimer = window.setInterval(check, OFFLINE_POLL_MS)
-        overlayTimer = window.setTimeout(goBackground, UPDATE_OVERLAY_MS)
-        capTimer = window.setTimeout(() => finish(false), OFFLINE_PREP_MAX_MS)
+        pollTimer = window.setInterval(check, SW_POLL_MS)
+        overlayTimer = window.setTimeout(finish, UPDATE_OVERLAY_MS)
       }
     }
   }
@@ -206,7 +192,6 @@ export function applyUpdate() {
   const store = useUpdate.getState()
   if (store.updating) return
   store.setNeedRefresh(false)
-  store.setOfflineStatus('idle')
   store.setUpdating(true)
   localStorage.setItem(UPDATING_KEY, '1')
   // Caché HTTP de GitHub Pages (max-age=600) podría devolver el HTML viejo:
