@@ -70,8 +70,9 @@ npm run dev          # http://localhost:5173
 npm run build        # tsc -b && vite build (debe pasar sin errores)
 npm run lint         # ESLint
 npm run test         # Vitest (pinyin, SRS, retos, logros, integridad del curso, cobertura oficial HSK)
-npm run audio        # genera los MP3 que falten (usa src/content como fuente de verdad)
-npm run audio:force  # regenera TODOS los mp3
+npm run audio        # genera zh + es + combinados rv que falten (ffmpeg para rv)
+npm run audio:es     # solo los MP3 españoles; los rv-* solo si ya existen los zh
+npm run audio:force  # regenera TODOS los mp3 (zh + es + rv)
 npm run icons        # rasteriza favicon.svg → PNGs (icon-192/512, maskable, apple-touch)
                        # el carácter del icono (对) es GEOMETRÍA (sin <text>): el CI no tiene
                        # fuentes chinas y un <text> rasteriza como tofu "4E2D". Nunca poner
@@ -79,8 +80,8 @@ npm run icons        # rasteriza favicon.svg → PNGs (icon-192/512, maskable, a
 ```
 
 **Regla de oro del contenido:** cada vez que se añadan/editen palabras o frases (`src/content/**`),
-ejecutar `npm run audio` para que los MP3 existan. Si no existen, la app sigue funcionando (fallback
-TTS), pero la calidad es peor.
+ejecutar `npm run audio` para que los MP3 existan (zh + es + combinados). Si no existen, la app
+sigue funcionando (fallback TTS en chino), pero el repaso auditivo no tendrá audio.
 
 ## Estructura
 
@@ -97,7 +98,9 @@ src/
 │   └── hsk3/m21….ts    # SECTORES S-28 en adelante (HSK 3)
 ├── types/               # content.ts (curso) y progress.ts (progreso/SRS/rangos)
 ├── lib/
-│   ├── audio.ts         # speakEntry/speakSentence: MP3 → fallback TTS
+│   ├── audio.ts         # speakEntry/speakSentence: MP3 → fallback TTS + paradas externas
+│   ├── audioNaming.ts   # nombres zh/es/rv + hash del texto español (script y app)
+│   ├── audioReview.ts   # repaso auditivo: bolsa de últimas lecciones + peso por recencia
 │   ├── pinyin.ts        # sílabas, tonos, colores, normalización (ü/v/u:, sin tonos)
 │   ├── srs.ts           # SM-2 simplificado (again/hard/good/easy)
 │   ├── questions.ts     # distractores en runtime + reviewStepFor (dedup por etiqueta visible)
@@ -129,11 +132,12 @@ src/
 │   ├── NavBar.tsx       # 6 tabs + badge de repasos pendientes (tick 60s)
 │   └── ui.tsx           # Btn, Panel, Chip, Meter, SectionTitle, Prompt, SpeakerBtn
 ├── pages/               # Home (mapa por niveles plegable), Lesson, Review (SRS, tope 30),
-│   │                    # Archive (paginado), Radio, Dialogues, Practice, Profile, Shop, NotFound
+│   │                    # Archive (paginado), Radio, AudioReview (repaso pasivo), Dialogues,
+│   │                    # Practice, Profile, Shop, NotFound
 ├── App.tsx              # rutas + carcasa (max-w-460px) + overlays CRT
 └── main.tsx             # initSfx/initSync/syncDay/settings + HashRouter
-scripts/generate-audio.ts  # msedge-tts → public/audio (slugs CON tonos desde v2.9)
-scripts/clean-audio.ts     # borra MP3 del esquema antiguo (sin tonos)
+scripts/generate-audio.ts  # msedge-tts zh+es → public/audio; ffmpeg crea los rv-* combinados
+scripts/clean-audio.ts     # borra solo MP3 chinos antiguos (s-*, sin tonos); no toca es/rv
 scripts/hsk-coverage.ts    # informe: qué palabras oficiales faltan
 scripts/gen-official-hsk.ts# regenera official-hsk.ts desde scripts/hsk-data
 public/audio/              # MP3 GENERADOS, gitignored. Regenerables siempre.
@@ -172,19 +176,34 @@ Todo el curso son datos TS. Mirar `src/content/hsk1/m1.ts` como ejemplo canónic
    slug = pinyin sin tonos). Si el archivo no existe (**HEAD 404**) → marca el id como faltante y
    usa **Web Speech API** (voz zh-CN, mejor en Chrome/Edge; en Edge hay voces "Natural" online).
    Un fallo de red/autoplay NO lo marca: se reintenta el MP3 más tarde.
-2. `npm run audio` regenera lo que falte con la voz **zh-CN-XiaoxiaoNeural** (servicio Read Aloud de
-   Edge, gratuito). 24kHz/48kbps MP3. `public/audio/*` está en .gitignore salvo su README.
+2. `npm run audio` genera zh + es + combinados del repaso: voces **zh-CN-XiaoxiaoNeural** y
+   **es-ES-ElviraNeural** (servicio Read Aloud de Edge, gratuito), 24kHz/48kbps MP3.
+   `npm run audio:es` solo español (los combinados necesitan los MP3 chinos ya generados);
+   `npm run audio:force` regenera todo. `public/audio/*` está en .gitignore salvo su README.
 3. Ajuste de velocidad del usuario: playbackRate (MP3) y utterance.rate (TTS), guardado en settings.
-4. **Caché de audio (v3.11.0):** los MP3 NO se precachean. `src/sw.ts` los guarda al reproducirse
-   (`registerRoute` → `CacheFirst`, cache `cv-audio`, 2.000 entradas / 180 días / purgeOnQuotaError).
-   Sin conexión funcionan los audios ya escuchados; el resto cae al TTS del navegador. Motivo: eran
-   1.368 MP3 (~15,8 MB) y CI los regenera en cada deploy, así que cada actualización se los bajaba
-   enteros. `maxEntries` es una caché LRU, no un límite de contenido: si algún día hay HSK 4-6, los
-   audios viejos se re-descargan al reproducirse. La primera reproducción de un audio no cacheado
-   pide ~12 KB (latencia de red); después es instantánea y no bloquea la UI. Si los MP3 se sirven
-   desde un CDN, ampliar el predicado de la ruta; si se vuelven deterministas y se quiere offline
-   total, devolver `audio/*.mp3` a `globPatterns` y quitar la ruta runtime (nunca las dos cosas a la
-   vez).
+4. **Nombres y variantes:** entradas `{id}.mp3` / `es-{id}.mp3`; frases `s-{slug}.mp3` (chino, gana
+   la primera aparición) y `es-s-{slug}-{hash}.mp3` (español; el hash del texto limpio evita que dos
+   traducciones del mismo pinyin compartan MP3). El repaso auditivo usa un **MP3 combinado**
+   `rv-{id}.mp3` / `rv-s-{slug}-{hash}.mp3` (chino + pausa + español + cola, >5 s). Las reglas
+   viven en `lib/audioNaming.ts` y las comparten script y app; `spanishTtsText` quita anotaciones
+   entre paréntesis antes de sintetizar.
+5. **Caché de audio (v3.12.0):** los MP3 NO se precachean. `src/sw.ts` los guarda al reproducirse
+   (`registerRoute` → `CacheFirst`, cache `cv-audio`, 4.000 entradas / 180 días / purgeOnQuotaError).
+   Sin conexión funcionan los audios ya escuchados; si falta un MP3 chino, la app cae al TTS del
+   navegador; los `rv-*`/`es-*` no cacheados se omiten (el repaso auditivo no usa TTS). Motivo: eran
+   1.368 MP3 chinos (~15,8 MB) y CI los regenera en cada deploy, así que cada actualización se los
+   bajaba enteros. Ahora hay ~1.389 españoles + 875 combinados; el LRU solo guarda lo que suena y
+   lo viejo se re-descarga. La primera reproducción de un audio no cacheado pide ~12-35 KB
+   (latencia de red); después es instantánea. Si los MP3 se sirven desde un CDN, ampliar el
+   predicado de la ruta; si se vuelven deterministas y se quiere offline total, devolver
+   `audio/*.mp3` a `globPatterns` y quitar la ruta runtime (nunca las dos cosas a la vez).
+6. **ffmpeg:** los combinados se crean concatenando los MP3 zh/es con ffmpeg (`apad` + `concat`,
+   cola mínima de 5,8 s). CI lo instala/comprueba; en local hace falta ffmpeg. Si falta, el script
+   avisa y no genera los `rv-*`.
+7. **Corregir texto sin cambiar id:** las entradas (`{id}.mp3`, `es-{id}.mp3`, `rv-{id}.mp3`) no
+   llevan hash; tras editar `entry.hanzi`/`entry.es` hay que `npm run audio:force` y limpiar
+   `cv-audio` (o `reset.html`), porque los clientes pueden conservar el MP3 viejo hasta 180 días.
+   Las frases sí cambian de URL (hash del texto limpio).
 
 ## Firebase (opcional, plan Spark gratis)
 
@@ -476,10 +495,10 @@ service cloud.firestore {
   versión nueva **no recarga nada** (toast "ya tienes la última"); si la hay, llama a `applyUpdate`.
 - **Actualización ligera (v3.11.0):** el precache es SOLO el app shell (JS/CSS/HTML/fuentes,
   ~1,5 MB). El audio va aparte, cache-on-demand (ver Sistema de audio). Antes el precache incluía
-  1.368 MP3 (~15,8 MB; ~17,7 MB con el shell) y, como msedge-tts NO es determinista (dos
+  1.368 MP3 chinos (~15,8 MB; ~17,7 MB con el shell) y, como msedge-tts NO es determinista (dos
   generaciones del mismo texto dan bytes y MD5 distintos), las revisiones de Workbox cambiaban en
-  cada deploy y cada actualización re-descargaba todo. Comprobado: `你好` → mismo tamaño, MD5
-  distinto.
+  cada deploy y cada actualización re-descargaba todo. Hoy hay además ~1.389 MP3 españoles y 875
+  combinados `rv-*`, todos on-demand. Comprobado: `你好` → mismo tamaño, MD5 distinto.
 - **Actualización en segundo plano:** `applyUpdate` marca `cv-updating` y recarga con
   `?cv=<timestamp>` (para no recibir el HTML viejo de la caché HTTP; GitHub Pages: max-age=600).
   NO desregistra el SW ni borra cachés: Workbox reutiliza los assets sin cambios y limpia los
@@ -536,6 +555,21 @@ Reglas nuevas que surgieron en esta iteración (ya aplicadas, no romperlas):
   "BOLETÍN · sector X" (frases: ¿qué oyes? → elegir traducción / transcripción → escribir
   pinyin completo sin tonos) y "TONOS & MÚSICA" (identificar tono al oído). Items fallados
   se reencolan con `retry: true` (sin XP doble). XP +5 por acierto, alimenta `steps` diario.
+- **Repaso auditivo (v3.12.0):** añadido pasivo de la Radio (`pages/AudioReviewPage.tsx`, ruta
+  `/radio/audio`; tarjeta en `RadioPage` fuera del estado "sin frases"). Reproduce palabras y frases
+  de las **últimas 5 lecciones completadas** (`lib/audioReview.ts`): aleatorio ponderado por
+  recencia (`0.75^rank`), sin repetir las últimas 15, sin XP ni SRS. Cada item suena como **un solo
+  MP3 combinado** (`rv-*`: chino → pausa → español → cola), no dos clips: así Android lo trata como
+  audio persistente (>5 s) y muestra controles de bloqueo. Un único `<audio>` (elemento en el DOM),
+  `Media Session` (título hanzi+pinyin, artista español, artwork 192/512), `next/previous`,
+  `audioSession.type='playback'` en iOS. Se avanza con `ended` + guarda de `timeupdate` (sin
+  `setTimeout`); se precarga el siguiente `rv`; `registerAudioStop` de `lib/audio.ts` corta el
+  repaso si otra pantalla reproduce audio. Al salir de la página se detiene; con el móvil bloqueado
+  o en otra app sigue.
+- **Audio español:** 608 entradas + 781 variantes de frase (760 slugs chinos; algunas frases tienen
+  más de una traducción y el hash las separa) = 1.389 MP3 españoles; además 875 combinados `rv-*`.
+  Se generan en CI, no se commitean y el SW los cachea on-demand. `clean-audio.ts` ignora
+  `es-*`/`rv-*` (si no, borraría cientos de archivos).
 - **HSK 2** (`content/hsk2/m11..m20.ts`, sectores S-11 a S-20, ~130 palabras nuevas):
   la gramática va EXPLICADA con profundidad ("el error número uno…", contrastes ✗/✓,
   "Tip del Overseer"): 了 como CAMBIO (no "pasado"), 正在, V+到 (resultado logrado),
@@ -563,6 +597,9 @@ estadísticas con gráficas, PWA iOS pulida, **dictado de frases** y **SRS de fr
 ## Notas de entorno conocidas
 
 - Windows + PowerShell: los comandos de npm funcionan igual.
+- **ffmpeg** es necesario para los MP3 combinados `rv-*` del repaso auditivo. El workflow de
+  GitHub Pages lo comprueba/instala; en local tiene que estar en el PATH (si falta, `npm run audio`
+  avisa y omite los combinados).
 - El preinstall de msedge-tts ("only-allow pnpm") se salta con npm ≥11 (install-scripts): es
   inofensivo, el paquete funciona igual.
 - El chunk de Firebase pesa ~580KB (gzip ~173KB) y solo se descarga con `.env` activo.
@@ -571,8 +608,10 @@ estadísticas con gráficas, PWA iOS pulida, **dictado de frases** y **SRS de fr
 ## Despliegue (GitHub Pages)
 
 - Workflow `.github/workflows/deploy.yml`: push a main → `npm ci` → **escribe `.env` desde el
-  secret `FIREBASE_ENV`** (Settings → Secrets → Actions; vacío = modo local) → `npm run audio`
-  (los MP3 se regeneran en CI, nunca en Git) → `npm run build:pages` (base `/chinese-vault/` vía
+  secret `FIREBASE_ENV`** (Settings → Secrets → Actions; vacío = modo local) → **cachea
+  `public/audio` por hash de contenido** (evita regenerar zh/es/rv si nada cambió y mantiene
+  estables las revisiones) → **asegura ffmpeg** → `npm run audio` (zh + es + combinados rv; los MP3
+  se regeneran en CI, nunca en Git) → `npm run build:pages` (base `/chinese-vault/` vía
   `VITE_BASE_PATH` y cross-env) → `actions/deploy-pages`.
 - Configuración única del repo: **Settings → Pages → Source: GitHub Actions** + secret
   `FIREBASE_ENV` (contenido del `.env` pegado tal cual) + dominio de Pages en

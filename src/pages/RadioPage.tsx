@@ -88,6 +88,26 @@ export function RadioPage() {
     return (
       <div className="flex flex-col gap-4 p-4 pb-8">
         <Prompt className="pt-1">▓ RADIO DEL REFUGIO ▓</Prompt>
+
+        {completed.length > 0 && (
+          <Panel className="p-4">
+            <p className="font-display text-xl text-vault-300">🎧 REPASO AUDITIVO</p>
+            <p className="mt-1 text-sm leading-relaxed text-vault-500">
+              Tus últimas lecciones en chino y español, con texto en pantalla. Sin preguntas:
+              puedes bloquear el móvil y seguir escuchando.
+            </p>
+            <Btn
+              className="mt-3"
+              onClick={() => {
+                sfx.tap()
+                navigate('/radio/audio')
+              }}
+            >
+              ESCUCHAR ▸
+            </Btn>
+          </Panel>
+        )}
+
         {!sentences.length ? (
           <Panel className="p-5 text-center">
             <p className="text-sm text-vault-500">

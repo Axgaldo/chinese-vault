@@ -34,6 +34,9 @@ ABRIENDO LA PUERTA DEL REFUGIO 101..
 - **📻 Radio del Refugio:** escucha pura con las frases que ya has aprendido — boletines por
   sector, transcripción de emisiones (dictado de frase completa), el programa de tonos y
   **🎭 diálogos** con retos por línea.
+- **🎧 Repaso auditivo:** modo pasivo de la Radio: palabras y frases de tus últimas lecciones en
+  chino y español, con aleatorio ponderado por recencia. Puedes bloquear el móvil y seguir
+  escuchando; controles en la pantalla de bloqueo.
 - **12 tipos de reto:** tarjetas de vocabulario, traducción, dictado por oído, entrenador de tonos,
   escribir pinyin, **dictado de oído puro** (quiz de escucha sin texto), construir frases,
   emparejar, apuntes de gramática, **desafío oral con micro** (reconocimiento de voz), **escritura
@@ -71,12 +74,13 @@ ABRIENDO LA PUERTA DEL REFUGIO 101..
 
 ```bash
 npm install
-npm run audio     # genera los MP3 del curso (voz neuronal gratuita de Edge; ~1 min)
+npm run audio     # MP3 zh + es + combinados rv (requiere ffmpeg para los rv)
 npm run dev       # http://localhost:5173
 ```
 
-> El `npm run audio` es opcional (la app cae a la síntesis del navegador si falta), pero se oye
-> mucho mejor. Solo genera lo que falte: puedes repetirlo siempre.
+> El `npm run audio` es opcional (la app cae a la síntesis del navegador si falta el chino), pero
+> se oye mucho mejor. Genera zh, es y los combinados del repaso auditivo; solo lo que falte.
+> Instala **ffmpeg** para los combinados (en CI ya está).
 
 | Comando           | Qué hace                                        |
 | ----------------- | ----------------------------------------------- |
@@ -84,12 +88,13 @@ npm run dev       # http://localhost:5173
 | `npm run build`   | Producción (`tsc -b` + Vite)                    |
 | `npm run preview` | Sirve el build de producción                    |
 | `npm run lint`    | ESLint                                          |
-| `npm run audio`   | Genera los MP3 que falten (`audio:force` = todo)|
+| `npm run audio`   | Genera MP3 zh+es+rv que falten (`audio:force` = todo) |
+| `npm run audio:es`| Solo MP3 españoles; rv-* si ya hay zh                 |
 
 > **PWA offline:** el service worker se genera al hacer `npm run build` (en `dev` no hace falta).
-> Precaches el shell y cachea los MP3 a medida que se reproducen (los ya escuchados funcionan sin
-> conexión; el resto cae al TTS). Sirve `dist/` con cualquier hosting estático y la app instalará
-> como app con su icono.
+> Precaches el shell y cachea los MP3 (zh/es/combinados) a medida que se reproducen: los ya
+> escuchados funcionan sin conexión; si falta un MP3 chino, la app usa el TTS del navegador. Sirve
+> `dist/` con cualquier hosting estático y la app instalará como app con su icono.
 
 ## Despliegue a GitHub Pages (automático)
 

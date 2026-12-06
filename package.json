@@ -1,7 +1,7 @@
 {
   "name": "chinese-vault",
   "private": true,
-  "version": "3.11.0",
+  "version": "3.12.0",
   "type": "module",
   "description": "Aprende chino mandarín desde 0 — refugio post-apocalíptico estilo Pip-Boy. Pinyin primero, hanzi de propina, UI en español. HSK 0-1.",
   "license": "MIT",
@@ -15,6 +15,7 @@
     "test:watch": "vitest",
     "preview": "vite preview",
     "audio": "tsx scripts/generate-audio.ts",
+    "audio:es": "tsx scripts/generate-audio.ts --lang es",
     "audio:force": "tsx scripts/generate-audio.ts --force",
     "audio:clean": "tsx scripts/clean-audio.ts",
     "icons": "tsx scripts/generate-icons.ts"

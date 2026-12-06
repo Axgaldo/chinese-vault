@@ -44,7 +44,19 @@ jobs:
       - name: Tests (vitest)
         run: npm run test
 
-      - name: Generar audio del curso (MP3 no viven en Git)
+      # Reutiliza los MP3 generados entre deploys si el contenido no cambió:
+      # evita regenerar ~3.600 audios en cada push y mantiene estables las
+      # revisiones de Workbox (los MP3 no son deterministas).
+      - name: Cache de audio generado (zh/es/rv)
+        uses: actions/cache@v4
+        with:
+          path: public/audio
+          key: cv-audio-${{ hashFiles('src/content/**', 'src/lib/dialogues.ts', 'src/lib/pinyin.ts', 'scripts/generate-audio.ts', 'src/lib/audioNaming.ts') }}
+
+      - name: Asegurar ffmpeg (audio combinado del repaso)
+        run: command -v ffmpeg || (sudo apt-get update && sudo apt-get install -y ffmpeg)
+
+      - name: Generar audio del curso zh+es+combinados (MP3 no viven en Git)
         run: npm run audio
 
       - name: Generar iconos PNG (rueda dentada del refugio)

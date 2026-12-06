@@ -67,9 +67,9 @@ registerRoute(
  *
  * · CacheFirst: el MP3 de una palabra no cambia (si se corrige, se recupera al
  *   caducar la entrada — 180 días — o limpiando caché/reset.html).
- * · maxEntries 2000: no es un límite de contenido, es una caché LRU (~24 MB
- *   con el audio medio actual de ~12 KB). Cubre el corpus actual (1.368) con
- *   margen; si algún día hay HSK 4-6, lo viejo se re-descarga al reproducirse.
+ * · maxEntries 4000: no es un límite de contenido, es una caché LRU. Cubre los
+ *   ~1.368 MP3 chinos + ~1.389 españoles + ~875 combinados del repaso. Si se
+ *   llena, lo menos usado se re-descarga al reproducirse.
  * · purgeOnQuotaError: si el navegador se queda sin cuota, Workbox limpia la
  *   caché de audio en vez de fallar (el MP3 se sirve igual desde la red).
  * · Los <audio> piden Range: se pide el archivo COMPLETO (sin Range) para que
@@ -81,7 +81,7 @@ const audioStrategy = new CacheFirst({
   cacheName: 'cv-audio',
   plugins: [
     new ExpirationPlugin({
-      maxEntries: 2000,
+      maxEntries: 4000,
       maxAgeSeconds: 60 * 60 * 24 * 180,
       purgeOnQuotaError: true,
     }),

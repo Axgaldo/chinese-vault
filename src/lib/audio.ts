@@ -1,17 +1,37 @@
 /* ─────────────────────────────────────────────────────────────────────────────
-   Audio chino — sistema híbrido:
-   1) MP3 pre-generado en /audio/{id}.mp3 (scripts/generate-audio.ts)
-   2) Fallback automático: Web Speech API del navegador (voz zh-CN)
+   Audio del curso — sistema híbrido:
+   1) MP3 pre-generado en /audio/{id}.mp3 (chino) y es-…/rv-… (español/combinado)
+      (scripts/generate-audio.ts; los nombres los comparte lib/audioNaming.ts)
+   2) Fallback automático: Web Speech API del navegador (voz zh-CN) para el chino
    ───────────────────────────────────────────────────────────────────────────── */
 
 import type { Sentence, VocabEntry } from '../types/content'
-import { pinyinSlug } from './pinyin'
+import {
+  combinedEntryAudioId,
+  combinedSentenceAudioId,
+  sentenceAudioId,
+  spanishEntryAudioId,
+  spanishSentenceAudioId,
+} from './audioNaming'
+
+export { sentenceAudioId } from './audioNaming'
 
 /** Base de despliegue: '/' en local, '/chinese-vault/' en GitHub Pages */
 const BASE = import.meta.env.BASE_URL
 
 /** Ids cuyo MP3 no existe (para no reintentar 404 en cada reproducción) */
 const missingFiles = new Set<string>()
+
+/** Paradas externas registradas (p. ej. el repaso auditivo) */
+const externalStops = new Set<() => void>()
+
+/** Registra una parada que stopAudio() debe invocar (devuelve el unregister) */
+export function registerAudioStop(stop: () => void): () => void {
+  externalStops.add(stop)
+  return () => {
+    externalStops.delete(stop)
+  }
+}
 
 /** Audio <html> en curso, para cortarlo al navegar */
 let currentEl: HTMLAudioElement | null = null
@@ -155,21 +175,47 @@ export function stopAudio() {
     currentEl.pause()
     currentEl = null
   }
+  for (const stop of externalStops) stop()
 }
 
 /* ── API pública ───────────────────────────────────────────────────────────── */
 
+/** URL del MP3 chino de una palabra */
+export function entryAudioUrl(entryId: string): string {
+  return `${BASE}audio/${entryId}.mp3`
+}
+
+/** URL del MP3 español de una palabra */
+export function spanishEntryAudioUrl(entryId: string): string {
+  return `${BASE}audio/${spanishEntryAudioId(entryId)}.mp3`
+}
+
+/** URL del MP3 chino de una frase */
+export function sentenceAudioUrl(s: Sentence): string {
+  return `${BASE}audio/${sentenceAudioId(s)}.mp3`
+}
+
+/** URL del MP3 español de una frase (hash del texto para variantes) */
+export function spanishSentenceAudioUrl(s: Sentence): string {
+  return `${BASE}audio/${spanishSentenceAudioId(s)}.mp3`
+}
+
+/** URL del MP3 combinado (chino + español) de una palabra */
+export function combinedEntryAudioUrl(entryId: string): string {
+  return `${BASE}audio/${combinedEntryAudioId(entryId)}.mp3`
+}
+
+/** URL del MP3 combinado (chino + español) de una frase */
+export function combinedSentenceAudioUrl(s: Sentence): string {
+  return `${BASE}audio/${combinedSentenceAudioId(s)}.mp3`
+}
+
 /** Reproduce una palabra/frase del curso (MP3 si existe, si no TTS) */
 export function speakEntry(entry: VocabEntry, rate?: number) {
   stopAudio()
-  const url = `${BASE}audio/${entry.id}.mp3`
+  const url = entryAudioUrl(entry.id)
   if (missingFiles.has(url)) return tts(entry.hanzi, rate)
   tryPlayFile(url, () => tts(entry.hanzi, rate))
-}
-
-/** Id de audio de una frase ejemplo (estable a partir de su pinyin) */
-export function sentenceAudioId(s: Sentence): string {
-  return `s-${pinyinSlug(s.pinyin) || pinyinSlug(s.hanzi)}`
 }
 
 /**
@@ -179,7 +225,7 @@ export function sentenceAudioId(s: Sentence): string {
  */
 export function speakSentence(s: Sentence, rate?: number, randomize = false) {
   stopAudio()
-  const url = `${BASE}audio/${sentenceAudioId(s)}.mp3`
+  const url = sentenceAudioUrl(s)
   const fileAvailable = !missingFiles.has(url)
   const preferFile = fileAvailable && (!randomize || Math.random() < 0.5)
 
@@ -202,7 +248,7 @@ export function speakSentence(s: Sentence, rate?: number, randomize = false) {
 export async function speakSentencesSequentially(list: Sentence[], rate?: number) {
   stopAudio()
   for (const s of list) {
-    const url = `${BASE}audio/${sentenceAudioId(s)}.mp3`
+    const url = sentenceAudioUrl(s)
     const hasFile = !missingFiles.has(url)
     if (hasFile) {
       const ok: boolean = await new Promise((resolve) => {

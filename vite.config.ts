@@ -1,4 +1,4 @@
-import { readFileSync } from 'node:fs'
+import { existsSync, readFileSync, readdirSync, unlinkSync } from 'node:fs'
 import { defineConfig, type Plugin } from 'vite'
 import react from '@vitejs/plugin-react'
 import tailwindcss from '@tailwindcss/vite'
@@ -31,6 +31,26 @@ function versionFile(): Plugin {
   }
 }
 
+/** Limpia restos .part de audio antes de copiar public/ a dist */
+function cleanAudioPartials(): Plugin {
+  return {
+    name: 'cv-clean-audio-partials',
+    apply: 'build',
+    buildStart() {
+      const dir = 'public/audio'
+      if (!existsSync(dir)) return
+      for (const file of readdirSync(dir)) {
+        if (!file.endsWith('.part') && !file.endsWith('.part.mp3')) continue
+        try {
+          unlinkSync(`${dir}/${file}`)
+        } catch {
+          // Si otro proceso lo tiene abierto, se ignora.
+        }
+      }
+    },
+  }
+}
+
 // https://vite.dev/config/
 export default defineConfig({
   base,
@@ -38,6 +58,7 @@ export default defineConfig({
     __APP_BUILD_ID__: JSON.stringify(buildId),
   },
   plugins: [
+    cleanAudioPartials(),
     versionFile(),
     react(),
     tailwindcss(),
@@ -73,11 +94,11 @@ export default defineConfig({
       },
       workbox: undefined as never, // (injectManifest usa la clave 'injectManifest' — ver abajo)
       injectManifest: {
-        // App shell + fuentes. El AUDIO NO se precachea: son ~15,8 MB (1.368
-        // MP3) y cada build de CI regenera los MP3 con bytes distintos
+        // App shell + fuentes. El AUDIO NO se precachea: había 1.368 MP3
+        // chinos (~15,8 MB) y cada build de CI los regenera con bytes distintos
         // (msedge-tts no es determinista), así que Workbox los veía como nuevos
-        // en cada deploy y re-descargaba todo. Se cachea al reproducirlo
-        // (src/sw.ts, cv-audio).
+        // en cada deploy y re-descargaba todo. Ahora también hay es/rv; todos
+        // se cachean al reproducirlos (src/sw.ts, cv-audio).
         globPatterns: ['**/*.{js,css,html,svg,woff2,woff,ttf}'],
         maximumFileSizeToCacheInBytes: 4 * 1024 * 1024,
       },

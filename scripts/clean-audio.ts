@@ -14,10 +14,13 @@ const DIR = 'public/audio'
 const DRY_RUN = process.argv.includes('--dry')
 
 // un slug del esquema nuevo tiene dígitos de tono; el antiguo (v≤2.8) nunca
-// los tenía: "s-ni-hao-ma.mp3" vs "s-ni3-hao3-ma.mp3". Borraremos los archivos
-// cuyo nombre NO contenga ningún dígito de tono (los .mp3 con solo letras+guiones)
+// los tenía: "s-ni-hao-ma.mp3" vs "s-ni3-hao3-ma.mp3". Solo se limpian las
+// frases chinas `s-*`: los MP3 de entrada (`w-*`) y los nuevos `es-*`/`rv-*`
+// (español y repaso auditivo) NO deben tocarse.
 async function main() {
-  const files = (await readdir(DIR)).filter((f) => f.endsWith('.mp3'))
+  const files = (await readdir(DIR)).filter(
+    (f) => f.startsWith('s-') && f.endsWith('.mp3'),
+  )
   let removed = 0
   for (const f of files) {
     const name = f.replace(/^s-/, '').replace(/\.mp3$/, '')
