@@ -8,6 +8,7 @@ import { useEffect, useMemo, useState } from 'react'
 import { entriesById, lessonEntryIds } from '../content'
 import { sfx } from '../lib/sfx'
 import { isGraded } from '../lib/questions'
+import { arrangeLessonSteps } from '../lib/lessonFlow'
 import { QUEST_POOL } from '../lib/quests'
 import { useProgress } from '../stores/useProgress'
 import type { Lesson, Step } from '../types/content'
@@ -66,7 +67,7 @@ export function LessonRunner({
   const scriptMode = useProgress((s) => s.settings.scriptMode)
   const setSettings = useProgress((s) => s.setSettings)
 
-  const steps = useMemo(() => lessonSteps(lesson), [lesson])
+  const steps = useMemo(() => arrangeLessonSteps(lessonSteps(lesson)), [lesson])
 
   const [queue, setQueue] = useState<number[]>(() => steps.map((_, i) => i))
   const [pos, setPos] = useState(0)

@@ -44,6 +44,8 @@ ABRIENDO LA PUERTA DEL REFUGIO 101..
 - **Omitir ejercicios:** botón pequeño con confirmación en cualquier lección; los retos de
   micrófono y caligrafía son opcionales de facto. No da XP ni baja la precisión (solo cuentan los
   pasos intentados).
+- **Lecciones menos repetitivas:** las palabras nuevas de un bloque se presentan juntas y sus
+  ejercicios se mezclan (mismos pasos, distinto orden). Sin cambios de XP, SRS ni contenido.
 - **Repetición espaciada (SRS):** cada palabra vista entra en tu cola de repaso con intervalos
   crecientes (SM-2 simplificado).
 - **3 modos de escritura (estilo HelloChinese):** botón 拼 → 拼+漢 → 漢 en plena lección —
@@ -93,6 +95,7 @@ npm run dev       # http://localhost:5173
 | `npm run lint`    | ESLint                                          |
 | `npm run audio`   | Genera MP3 zh+es+rv que falten (`audio:force` = todo) |
 | `npm run audio:es`| Solo MP3 españoles; rv-* si ya hay zh                 |
+| `npm run lesson:audit` | Informe de lecciones; `-- --strict` falla   |
 
 > **PWA offline:** el service worker se genera al hacer `npm run build` (en `dev` no hace falta).
 > Precaches el shell y cachea los MP3 (zh/es/combinados) a medida que se reproducen: los ya

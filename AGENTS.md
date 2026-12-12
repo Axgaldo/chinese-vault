@@ -73,6 +73,7 @@ npm run test         # Vitest (pinyin, SRS, retos, logros, integridad del curso,
 npm run audio        # genera zh + es + combinados rv que falten (ffmpeg para rv)
 npm run audio:es     # solo los MP3 españoles; los rv-* solo si ya existen los zh
 npm run audio:force  # regenera TODOS los mp3 (zh + es + rv)
+npm run lesson:audit # informe de tamaño/secuencia/cobertura de lecciones (--strict falla)
 npm run icons        # rasteriza favicon.svg → PNGs (icon-192/512, maskable, apple-touch)
                        # el carácter del icono (对) es GEOMETRÍA (sin <text>): el CI no tiene
                        # fuentes chinas y un <text> rasteriza como tofu "4E2D". Nunca poner
@@ -101,6 +102,7 @@ src/
 │   ├── audio.ts         # speakEntry/speakSentence: MP3 → fallback TTS + paradas externas
 │   ├── audioNaming.ts   # nombres zh/es/rv + hash del texto español (script y app)
 │   ├── audioReview.ts   # repaso auditivo: bolsa de últimas lecciones + peso por recencia
+│   ├── lessonFlow.ts    # agrupa intros y mezcla ejercicios sin cambiar pasos/XP
 │   ├── pinyin.ts        # sílabas, tonos, colores, normalización (ü/v/u:, sin tonos)
 │   ├── srs.ts           # SM-2 simplificado (again/hard/good/easy)
 │   ├── questions.ts     # distractores en runtime + reviewStepFor (dedup por etiqueta visible)
@@ -137,6 +139,7 @@ src/
 ├── App.tsx              # rutas + carcasa (max-w-460px) + overlays CRT
 └── main.tsx             # initSfx/initSync/syncDay/settings + HashRouter
 scripts/generate-audio.ts  # msedge-tts zh+es → public/audio; ffmpeg crea los rv-* combinados
+scripts/lesson-audit.ts    # informe de lecciones: nuevas, pasos, bloques, builds (--strict)
 scripts/clean-audio.ts     # borra solo MP3 chinos antiguos (s-*, sin tonos); no toca es/rv
 scripts/hsk-coverage.ts    # informe: qué palabras oficiales faltan
 scripts/gen-official-hsk.ts# regenera official-hsk.ts desde scripts/hsk-data
@@ -291,6 +294,34 @@ service cloud.firestore {
   para probar sin coste (equip* lo permiten; van marcados con 👁). Al DESACTIVARLO, el equipo
   vuelve a lo comprado de verdad (setSettings lo reajusta: theme→green, font→mono, vfx→crt
   si no eran owned).
+
+## Flujo de lecciones (v3.14.0)
+
+- **Problema medido:** `drill()` genera intro + 3 ejercicios de la MISMA palabra. En las 166
+  lecciones, 123 tenían 4 pasos seguidos de la misma palabra; 586 unidades usan exactamente
+  choose-es + listen + choose-hanzi. HSK 3 es el que más sufre (media 4,4 palabras nuevas y hasta
+  10; 43 pasos), pero el patrón es igual en HSK 1/2.
+- **Reordenador puro:** `lib/lessonFlow.ts` → `arrangeLessonSteps(steps)` se aplica en
+  `LessonRunner` después de inyectar los retos de auditoría. No añade, quita ni edita pasos: solo
+  reordena.
+  - Detecta **runs** de palabras nuevas (cada una empieza por intro) separados por notas, builds,
+    matches o pasos sueltos.
+  - En cada grupo de 3-5 palabras presenta **todas las intros juntas** y luego reparte los
+    ejercicios con un **reparto voraz**: sale la palabra con más pasos pendientes, sin repetir la
+    última si hay otra opción. Los `introLite` se intercalan; un run de una sola palabra se deja
+    tal cual.
+  - Los grupos de un run largo se reparten 3-5 (nunca un grupo de 1): 6→3+3, 7→4+3, 9→5+4,
+    11→4+4+3.
+  - No cambia XP, precisión, SRS, contenido ni el número de pasos; OMITIR sigue funcionando.
+- **Tests:** `lib/lessonFlow.test.ts` comprueba permutación exacta, idempotencia, fronteras de
+  notas/builds, runs largos y que no queden bloques de 4 en runs multi-palabra (todas las
+  lecciones).
+- **Auditoría:** `npm run lesson:audit` (o `-- --strict` para que falle) informa de palabras
+  nuevas, pasos, bloques antes/después y cobertura de builds. Estado actual: 166 lecciones,
+  64 marcadas (la mayoría por cobertura de builds <50 %); 36 tienen más de 5 palabras nuevas.
+- **Pendiente (siguiente fase):** partir las lecciones de >5 palabras (empezando por m26-l4,
+  m31-l5, m28-l3, m29-l2…), subir la cobertura de builds y decidir si se añade un repaso mezclado
+  entre lecciones. NO se ha tocado contenido todavía.
 
 ## Modo de escritura (pinyin-first)
 
