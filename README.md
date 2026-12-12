@@ -41,6 +41,9 @@ ABRIENDO LA PUERTA DEL REFUGIO 101..
   escribir pinyin, **dictado de oído puro** (quiz de escucha sin texto), construir frases,
   emparejar, apuntes de gramática, **desafío oral con micro** (reconocimiento de voz), **escritura
   de hanzi a mano** (canvas con puntuación por superposición) y auditorías de repaso.
+- **Omitir ejercicios:** botón pequeño con confirmación en cualquier lección; los retos de
+  micrófono y caligrafía son opcionales de facto. No da XP ni baja la precisión (solo cuentan los
+  pasos intentados).
 - **Repetición espaciada (SRS):** cada palabra vista entra en tu cola de repaso con intervalos
   crecientes (SM-2 simplificado).
 - **3 modos de escritura (estilo HelloChinese):** botón 拼 → 拼+漢 → 漢 en plena lección —

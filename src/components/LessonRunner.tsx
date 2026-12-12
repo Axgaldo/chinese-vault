@@ -4,7 +4,7 @@
    en el pool SRS (vía store.completeLesson).
    ───────────────────────────────────────────────────────────────────────────── */
 
-import { useMemo, useState } from 'react'
+import { useEffect, useMemo, useState } from 'react'
 import { entriesById, lessonEntryIds } from '../content'
 import { sfx } from '../lib/sfx'
 import { isGraded } from '../lib/questions'
@@ -77,6 +77,7 @@ export function LessonRunner({
   const [result, setResult] = useState<RunnerResult | null>(null)
   const [caravanGain, setCaravanGain] = useState(0)
   const [confirmExit, setConfirmExit] = useState(false)
+  const [confirmSkip, setConfirmSkip] = useState(false)
 
   const current = queue[pos]
   const step = current !== undefined ? steps[current] : null
@@ -94,8 +95,10 @@ export function LessonRunner({
 
   const finish = (finalFirst: Record<number, boolean>, finalXp: number) => {
     const graded = steps.map((s, i) => (isGraded(s) ? i : -1)).filter((i) => i >= 0)
-    const correct = graded.filter((i) => finalFirst[i]).length
-    const accuracy = graded.length ? correct / graded.length : 1
+    // La precisión solo cuenta los pasos INTENTADOS: omitir no penaliza.
+    const attempted = graded.filter((i) => i in finalFirst)
+    const correct = attempted.filter((i) => finalFirst[i]).length
+    const accuracy = attempted.length ? correct / attempted.length : graded.length ? 0 : 1
     const stars = accuracy >= 0.9 ? 3 : accuracy >= 0.65 ? 2 : 1
     const firstTime = !useProgress.getState().completed[lesson.id]
     const bonus = firstTime ? BONUS_FIRST + (accuracy === 1 ? BONUS_PERFECT : 0) : 0
@@ -154,6 +157,31 @@ export function LessonRunner({
       setPos(pos + 1)
     }
   }
+
+  /**
+   * OMITIR un ejercicio: neutral. No da XP, no marca firstTry y no reencola; la
+   * precisión final solo cuenta los pasos intentados. Sirve para micrófono,
+   * caligrafía o cualquier reto redundante sin romper la lección.
+   */
+  const skipStep = () => {
+    if (current === undefined || !step) return
+    setConfirmSkip(false)
+    sfx.tap()
+    if (pos + 1 >= queue.length) finish(firstTry, xpGain)
+    else setPos(pos + 1)
+  }
+
+  // Al cambiar de paso, la confirmación de omitir no debe quedarse colgada.
+  useEffect(() => {
+    setConfirmSkip(false)
+  }, [pos])
+
+  // La confirmación caduca sola: un toque no omite nada por accidente.
+  useEffect(() => {
+    if (!confirmSkip) return
+    const timer = window.setTimeout(() => setConfirmSkip(false), 3000)
+    return () => window.clearTimeout(timer)
+  }, [confirmSkip])
 
   /* ── Pantalla de completado ─────────────────────────────────────────────── */
   if (result) {
@@ -229,7 +257,10 @@ export function LessonRunner({
             type="button"
             aria-label="salir de la lección"
             className="btn-vault px-2 py-0.5 text-xl"
-            onClick={() => setConfirmExit(true)}
+            onClick={() => {
+              setConfirmSkip(false)
+              setConfirmExit(true)
+            }}
           >
             ✕
           </button>
@@ -252,7 +283,30 @@ export function LessonRunner({
           </button>
           <span className="font-display text-xl text-vault-300">+{xpGain} XP</span>
         </div>
-        <p className="mt-1 text-center font-display text-lg text-vault-500">{lesson.title}</p>
+        <div className="mt-1 flex items-center justify-center gap-2">
+          <p className="min-w-0 truncate text-center font-display text-lg text-vault-500">
+            {lesson.title}
+          </p>
+          {!confirmExit && (
+            <button
+              type="button"
+              aria-label={
+                confirmSkip ? 'confirmar omitir este ejercicio' : 'omitir este ejercicio'
+              }
+              title="omitir este ejercicio (no da XP ni cuenta para la precisión)"
+              className={`btn-vault shrink-0 px-2 py-0.5 text-[11px] tracking-wider ${
+                confirmSkip ? 'text-vault-amber' : 'text-vault-600'
+              }`}
+              onClick={() => {
+                sfx.tap()
+                if (confirmSkip) skipStep()
+                else setConfirmSkip(true)
+              }}
+            >
+              {confirmSkip ? '¿OMITIR?' : 'OMITIR'}
+            </button>
+          )}
+        </div>
       </header>
 
       {confirmExit ? (

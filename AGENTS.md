@@ -265,7 +265,15 @@ service cloud.firestore {
 - XP: +10 acierto (solo primer intento del paso), match sin fallos +10 / con fallos +5,
   lección nueva +30 bonus, precisión perfecta +20, repaso +5.
 - Estrellas: ≥90% primera intención → 3★, ≥65% → 2★, resto 1★. Precisión = aciertos a la primera /
-  pasos que puntúan (intro y apuntes no puntúan).
+  pasos puntuables **intentados** (intro y apuntes no puntúan).
+- **Omitir (v3.13.0):** botón pequeño `OMITIR` en la cabecera de CUALQUIER lección; el primer toque
+  pide confirmación (`¿OMITIR?`, caduca a los 3 s) y el segundo omite el paso. Es neutral: no da XP,
+  no marca `firstTry`, no reencola y no altera el contenido; al completar, la lección inscribe sus
+  palabras en SRS como siempre. Como la precisión solo cuenta pasos
+  intentados, omitir no baja las estrellas; si se omiten todos los puntuables → 0 % y 1★ (sin +20
+  de precisión perfecta). El bono de primera vez de la lección no cambia. Los retos inyectados de
+  **micrófono (`speak`) y caligrafía (`write`) siguen inyectándose en las auditorías, pero este
+  botón los hace opcionales** sin cambiar el contenido.
 - Fallo → el paso se reencola 4 posiciones más adelante y no da XP al repetirse.
   IMPORTANTE: `LessonRunner` monta cada paso con `key={pos}` — sin la key, el estado interno
   de un reto se filtra al siguiente paso del mismo tipo (bug histórico de los "escucha" seguidos).
