@@ -71,6 +71,7 @@ import { m52 } from './hsk4/m52'
 import { m53 } from './hsk4/m53'
 import { m54 } from './hsk4/m54'
 import { m55 } from './hsk4/m55'
+import { m56 } from './hsk4/m56'
 
 export const modules: VaultModule[] = [
   hsk0,
@@ -105,6 +106,7 @@ export const modules: VaultModule[] = [
   m53,
   m54,
   m55,
+  m56,
 ]
 
 export const moduleById = new Map(modules.map((m) => [m.id, m]))

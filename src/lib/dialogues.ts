@@ -1335,6 +1335,22 @@ export const DIALOGUES: Dialogue[] = [
       { who: 'B', hanzi: '多吃水果，少吃甜的。', pinyin: 'duō chī shuǐguǒ, shǎo chī tián de.', es: 'Come más fruta y menos dulce.' },
     ],
   },
+
+  /* ── S-63 Trámites y oficinas (HSK 4) ─────────────────────────────── */
+  {
+    id: 'dlg-tramites-1',
+    sector: 'm56',
+    topic: 'Gestiones',
+    title: 'En la ventanilla',
+    lines: [
+      { who: 'A', hanzi: '您好，我要寄一封信。', pinyin: 'nín hǎo, wǒ yào jì yì fēng xìn.', es: 'Hola, quiero enviar una carta.' },
+      { who: 'B', hanzi: '请买邮票，贴在这个信封上。', pinyin: 'qǐng mǎi yóupiào, tiē zài zhège xìnfēng shang.', es: 'Compre un sello y péguelo en este sobre.' },
+      { who: 'A', hanzi: '好的。我还想取款。', pinyin: 'hǎo de. wǒ hái xiǎng qǔkuǎn.', es: 'Vale. También quiero sacar dinero.' },
+      { who: 'B', hanzi: '取款请去银行的三号窗口。', pinyin: 'qǔkuǎn qǐng qù yínháng de sān hào chuāngkǒu.', es: 'Para sacar dinero, vaya a la ventanilla tres del banco.' },
+      { who: 'A', hanzi: '需要填表格吗？', pinyin: 'xūyào tián biǎogé ma?', es: '¿Hace falta rellenar un formulario?' },
+      { who: 'B', hanzi: '需要出示身份证，然后签字。', pinyin: 'xūyào chūshì shēnfènzhèng, ránhòu qiānzì.', es: 'Hay que mostrar el carné y luego firmar.' },
+    ],
+  },
 ]
 
 /** Diálogos desbloqueados: los del sector completado (todas sus lecciones) */
