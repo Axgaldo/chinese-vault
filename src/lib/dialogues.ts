@@ -1479,6 +1479,22 @@ export const DIALOGUES: Dialogue[] = [
       { who: 'B', hanzi: '会的，合作也很顺利。', pinyin: 'huì de, hézuò yě hěn shùnlì.', es: 'Sí, y la colaboración también va bien.' },
     ],
   },
+
+  /* ── S-72 Bienestar y salud mental (HSK 4) ────────────────────────── */
+  {
+    id: 'dlg-bienestar-1',
+    sector: 'm65',
+    topic: 'Bienestar',
+    title: 'Una charla tranquila',
+    lines: [
+      { who: 'A', hanzi: '你最近心情怎么样？', pinyin: 'nǐ zuìjìn xīnqíng zěnmeyàng?', es: '¿Qué tal tu ánimo últimamente?' },
+      { who: 'B', hanzi: '有点焦虑，晚上常失眠。', pinyin: 'yǒudiǎn jiāolǜ, wǎnshang cháng shīmián.', es: 'Algo ansioso; por la noche a menudo tengo insomnio.' },
+      { who: 'A', hanzi: '工作压力太大了吧？', pinyin: 'gōngzuò yālì tài dà le ba?', es: '¿Demasiada presión en el trabajo, verdad?' },
+      { who: 'B', hanzi: '可能是，我不知道怎么办。', pinyin: 'kěnéng shì, wǒ bù zhīdào zěnme bàn.', es: 'Puede ser; no sé qué hacer.' },
+      { who: 'A', hanzi: '试试冥想和深呼吸。', pinyin: 'shìshi míngxiǎng hé shēnhūxī.', es: 'Prueba la meditación y la respiración profunda.' },
+      { who: 'B', hanzi: '好，我也去看看心理医生。', pinyin: 'hǎo, wǒ yě qù kànkan xīnlǐ yīshēng.', es: 'Vale, también iré a ver al psicólogo.' },
+    ],
+  },
 ]
 
 /** Diálogos desbloqueados: los del sector completado (todas sus lecciones) */
