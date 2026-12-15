@@ -1063,6 +1063,22 @@ export const DIALOGUES: Dialogue[] = [
       { who: 'B', hanzi: '好主意！为了地球。', pinyin: 'hǎo zhǔyì! wèile dìqiú.', es: '¡Buena idea! Por la Tierra.' },
     ],
   },
+
+  /* ── S-46 Cocina y restaurante (HSK 4) ───────────────────────────── */
+  {
+    id: 'dlg-cocina-1',
+    sector: 'm39',
+    topic: 'Comida',
+    title: 'En el restaurante del refugio',
+    lines: [
+      { who: 'A', hanzi: '这个菜味道怎么样？', pinyin: 'zhège cài wèidao zěnmeyàng?', es: '¿Qué tal está este plato?' },
+      { who: 'B', hanzi: '很香，但是有点辣。', pinyin: 'hěn xiāng, dànshì yǒudiǎn là.', es: 'Huele muy bien, pero está un poco picante.' },
+      { who: 'A', hanzi: '要不要加点醋？', pinyin: 'yào bú yào jiā diǎn cù?', es: '¿Quieres que añada un poco de vinagre?' },
+      { who: 'B', hanzi: '好，谢谢。再点一个菜吧。', pinyin: 'hǎo, xièxie. zài diǎn yí ge cài ba.', es: 'Sí, gracias. Pidamos otro plato.' },
+      { who: 'A', hanzi: '吃不完可以打包。', pinyin: 'chī bù wán kěyǐ dǎbāo.', es: 'Lo que no nos acabemos lo podemos pedir para llevar.' },
+      { who: 'B', hanzi: '好主意！', pinyin: 'hǎo zhǔyì!', es: '¡Buena idea!' },
+    ],
+  },
 ]
 
 /** Diálogos desbloqueados: los del sector completado (todas sus lecciones) */

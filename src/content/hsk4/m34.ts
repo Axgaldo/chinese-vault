@@ -47,7 +47,7 @@ export const m34: VaultModule = {
         grammar('n-hsk4-city', '交通, 堵车, 距离, 方向 y 小区: el mapa vivo', [
           '交通 (jiāotōng) es el tráfico y también el sistema de transporte: 这里的交通很方便 = "el transporte aquí es cómodo". La valoración típica es 方便 / 不方便; no se dice ✗交通很好 para hablar de fluidez, eso sería el estado del tráfico, no el sistema.',
           '堵车 (dǔchē) es un verbo-objeto: 堵 "atascar" + 车 "coche". 路上堵车了 = "ha habido un atasco en el camino". Se separa como todos los V-O: 堵了一个小时车 = "he estado una hora atascado". El 了 (S-13) certifica que el atasco ocurrió; no es un pasado, es un cambio de estado.',
-          '距离 (jùlí) es la distancia como sustantivo: 距离很远 = "la distancia es grande". No confundir con 离 (S-31), que es la preposición: 我家离公司很近 = "mi casa está cerca de la empresa". 距离 mide; 离 conecta dos puntos.',
+          '距离 (jùlí) es la distancia como sustantivo: 距离很远 = "la distancia es grande". No confundir con 离 (S-17), que es la preposición: 我家离公司很近 = "mi casa está cerca de la empresa". 距离 mide; 离 conecta dos puntos.',
           '方向 (fāngxiàng) es el rumbo: 你走错方向了 = "te has equivocado de dirección" (走错 = "caminar equivocadamente"). Para indicar hacia dónde se va: 往东边走 = "ir hacia el este", con 往 + dirección + 走. Perderse en el refugio también es una dirección, morador.',
           '小区 (xiǎoqū) es la urbanización: un grupo cerrado de edificios con su portal y sus normas. 这个小区很大 = "esta urbanización es muy grande". Es la unidad urbana entre la calle y el edificio; el 地址 (S-41) empieza justo ahí.',
           'Tip del Overseer: para orientarte solo necesitas tres datos — 交通 (cómo se mueve la ciudad), 堵车 (qué la atasca) y 方向 (hacia dónde mirar). El 小区 es donde termina el día. 出发, morador.',

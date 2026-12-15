@@ -79,7 +79,7 @@ export const m35: VaultModule = {
           '笔记 (bǐjì) son los apuntes: 我有很多笔记 = "tengo muchos apuntes". El verbo que los produce es 记 ("anotar"): 记笔记 = "tomar apuntes". 笔记 se cuenta con 本 ("cuaderno") o simplemente con 很多, como aquí.',
           '论文 (lùnwén) es el trabajo académico: 我在写论文 = "estoy escribiendo la tesis". Se cuenta con 篇, el clasificador de textos: 一篇论文. El 在 (S-14) marca la acción en curso; la tesis, en cambio, parece no terminar nunca.',
           '讲座 (jiǎngzuò) es la conferencia o charla académica: 今天有一个讲座 = "hoy hay una conferencia". Se va a 听讲座 = "escuchar una conferencia". No es una clase normal: hay un ponente y un público, y a veces preguntas al final.',
-          '奖学金 (jiǎngxuéjīn) es la beca: 奖 "premio" + 学 "estudio" + 金 "dinero". El molde es 拿到奖学金 = "conseguir una beca" (con el 到 de resultado, S-21). 她拿到了奖学金 = "ella ha conseguido una beca". Dinero que premia el esfuerzo, no el apellido.',
+          '奖学金 (jiǎngxuéjīn) es la beca: 奖 "premio" + 学 "estudio" + 金 "dinero". El molde es 拿到奖学金 = "conseguir una beca" (con el 到 de resultado, S-18). 她拿到了奖学金 = "ella ha conseguido una beca". Dinero que premia el esfuerzo, no el apellido.',
           '硕士 (shuòshì) es el máster: 他在读硕士 = "está haciendo el máster". El verbo 读 sirve para estudios ("cursar"). Por encima queda el 博士 (doctorado), que llegará en otro tramo. La escalera académica es 大学 → 硕士 → 博士.',
           'Tip del Overseer: el refugio también tiene su jerarquía de estudios — primero 笔记, luego 论文, después 讲座 y al final 奖学金. Nadie salta del primer apunte a la beca sin pasar por el aula. 继续, morador.',
         ], [

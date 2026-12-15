@@ -81,7 +81,7 @@ export const m36: VaultModule = {
           '手术 (shǒushù) es la operación quirúrgica: 明天有手术 = "mañana hay una operación". Se hace con 做: 做手术 = "operarse / operar". Como sustantivo se cuenta con 次 o 个: 一次手术. Y el cirujano es quien la practica, no el 病人.',
           '恢复 (huīfù) es recuperarse: 他恢复得很快 = "se recupera muy rápido". El 得 (S-32) introduce la valoración del grado. También se usa como sustantivo: 恢复需要时间 = "la recuperación necesita tiempo".',
           '营养 (yíngyǎng) es la nutrición: 营养很重要 = "la nutrición es importante". Para decir que un alimento es nutritivo: 很有营养 = "tiene mucho valor nutritivo". No se dice ✗很营养 sin 有.',
-          '体重 (tǐzhòng) es el peso corporal: 我的体重是七十公斤 = "peso setenta kilos". Los verbos típicos son 增加 ("aumentar") y 减少 ("reducir"), no ✗变大/变小. El 体重 se mide; la 健康 (S-22) se cuida.',
+          '体重 (tǐzhòng) es el peso corporal: 我的体重是七十公斤 = "peso setenta kilos". Los verbos típicos son 增加 ("aumentar") y 减少 ("reducir"), no ✗变大/变小. El 体重 se mide; la 健康 (S-29) se cuida.',
           'Tip del Overseer: el protocolo de recuperación tiene cuatro pasos — 治疗, quizá 手术, luego 恢复 y siempre 营养. El 体重 es solo el marcador del viaje. Paciencia, morador, el cuerpo también tiene su SRS.',
         ], [
           ['他需要治疗。', 'tā xūyào zhìliáo.', 'Él necesita tratamiento.'],

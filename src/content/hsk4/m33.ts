@@ -48,7 +48,7 @@ export const m33: VaultModule = {
           '应聘 (yìngpìn) es presentarse a un puesto: el CANDIDATO da el paso. Su pareja del tramo anterior es 招聘 (zhāopìn): la EMPRESA recluta. La diferencia está en quién mira a quién: 公司招聘员工 = "la empresa contrata empleados" · 我来应聘 = "vengo a solicitar el puesto". Nunca se dice ✗公司应聘人.',
           '员工 (yuángōng) es el empleado, la plantilla: 公司有很多员工 = "la empresa tiene muchos empleados". Se cuenta con 名, el clasificador de personas (S-03): 一名员工. Es palabra de empresa; para el puesto concreto sigue valiendo 工作 (S-13).',
           '部门 (bùmén) es el departamento: 门 es "puerta" y 部 "sección". El molde es 在这个部门工作 = "trabajar en este departamento". Cada 部门 tiene su 经理, su 秘书 y sus reuniones; el refugio entero es un 部门 grande.',
-          '老板 (lǎobǎn) es el jefe de carne y hueso, sobre todo en empresas privadas: 老板来了 = "ha llegado el jefe" (y todo el mundo se endereza). 秘书 (mìshū) es quien le organiza la agenda: 她是老板的秘书 = "es la secretaria del jefe". Ojo: 经理 (S-37) es un CARGO; 老板 es quien manda. A veces coinciden, pero no siempre.',
+          '老板 (lǎobǎn) es el jefe de carne y hueso, sobre todo en empresas privadas: 老板来了 = "ha llegado el jefe" (y todo el mundo se endereza). 秘书 (mìshū) es quien le organiza la agenda: 她是老板的秘书 = "es la secretaria del jefe". Ojo: 经理 (S-34) es un CARGO; 老板 es quien manda. A veces coinciden, pero no siempre.',
           'Tip del Overseer: en la puerta se 应聘, dentro te recibe un 员工, te asignan un 部门 y al final aparece el 老板 con su 秘书. Ese es el mapa completo de la oficina, morador.',
         ], [
           ['我来应聘这个工作。', 'wǒ lái yìngpìn zhège gōngzuò.', 'Vengo a solicitar este trabajo.'],
@@ -77,7 +77,7 @@ export const m33: VaultModule = {
         grammar('n-hsk4-contract', '合同, 入职, 辞职, 开会 y 报告: el papeleo del puesto', [
           '合同 (hétong, con tong NEUTRA) es el contrato. Se cuenta con 份 (S-15): 一份合同 = "un contrato". El verbo que lo acompaña es 签 ("firmar"): 签合同 = "firmar un contrato" — la rúbrica que convierte una promesa en obligación.',
           '入职 (rùzhí) es incorporarse: 入 "entrar" + 职 "puesto". 我明天入职 = "mañana empiezo en el puesto". Su opuesto exacto es 辞职 (cízhí): 辞 "renunciar" + 职. 他想辞职 = "quiere dimitir". Son un par de puertas: una se cruza hacia dentro y la otra hacia fuera; el puesto (职) es el mismo.',
-          '开会 (kāihuì) es tener una reunión, otro verbo-objeto: 开 "abrir" + 会 "reunión". Por eso se puede separar: 开了一个会 = "tuve una reunión". 经理在开会 = "el gerente está en una reunión" — el 在 (S-14) marca la acción en curso. Y la 会议 (S-37) es la reunión formal, con su orden del día.',
+          '开会 (kāihuì) es tener una reunión, otro verbo-objeto: 开 "abrir" + 会 "reunión". Por eso se puede separar: 开了一个会 = "tuve una reunión". 经理在开会 = "el gerente está en una reunión" — el 在 (S-14) marca la acción en curso. Y la 会议 (S-34) es la reunión formal, con su orden del día.',
           '报告 (bàogào) es el informe y también el verbo informar: 看我的报告 = "mirar mi informe" · 向老板报告 = "informar al jefe" (con 向, "dirigido a", más formal). En la oficina, el ciclo es: 开会 → trabajar → 报告. El documento cierra el circuito.',
           'Tip del Overseer: no confundas las puertas — 入职 se cruza al entrar, 辞职 al salir, y 合同 es el papel que te ata mientras tanto. Si el 报告 sale mal, siempre queda 开会 para explicarlo. Paciencia, morador.',
         ], [
