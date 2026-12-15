@@ -1351,6 +1351,22 @@ export const DIALOGUES: Dialogue[] = [
       { who: 'B', hanzi: '需要出示身份证，然后签字。', pinyin: 'xūyào chūshì shēnfènzhèng, ránhòu qiānzì.', es: 'Hay que mostrar el carné y luego firmar.' },
     ],
   },
+
+  /* ── S-64 Banca e inversión (HSK 4) ───────────────────────────────── */
+  {
+    id: 'dlg-banco-1',
+    sector: 'm57',
+    topic: 'Finanzas',
+    title: 'Conversación de sobremesa',
+    lines: [
+      { who: 'A', hanzi: '你平时怎么理财？', pinyin: 'nǐ píngshí zěnme lǐcái?', es: '¿Cómo gestionas tus finanzas normalmente?' },
+      { who: 'B', hanzi: '一半存款，一半基金。', pinyin: 'yí bàn cúnkuǎn, yí bàn jījīn.', es: 'Mitad depósito, mitad fondo.' },
+      { who: 'A', hanzi: '为什么不买股票？', pinyin: 'wèishénme bù mǎi gǔpiào?', es: '¿Por qué no compras acciones?' },
+      { who: 'B', hanzi: '风险太大，我怕亏钱。', pinyin: 'fēngxiǎn tài dà, wǒ pà kuīqián.', es: 'El riesgo es demasiado alto; me da miedo perder dinero.' },
+      { who: 'A', hanzi: '我贷款买了房子。', pinyin: 'wǒ dàikuǎn mǎi le fángzi.', es: 'Yo pedí un préstamo para comprar casa.' },
+      { who: 'B', hanzi: '只要利息不高，没问题。', pinyin: 'zhǐyào lìxī bù gāo, méi wèntí.', es: 'Mientras el interés no sea alto, no hay problema.' },
+    ],
+  },
 ]
 
 /** Diálogos desbloqueados: los del sector completado (todas sus lecciones) */
