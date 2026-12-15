@@ -1255,6 +1255,22 @@ export const DIALOGUES: Dialogue[] = [
       { who: 'B', hanzi: '对农村很好。', pinyin: 'duì nóngcūn hěn hǎo.', es: 'Es muy buena para el campo.' },
     ],
   },
+
+  /* ── S-58 Medios y noticias (HSK 4) ───────────────────────────────── */
+  {
+    id: 'dlg-medios-1',
+    sector: 'm51',
+    topic: 'Actualidad',
+    title: 'La noticia del día',
+    lines: [
+      { who: 'A', hanzi: '你今天看新闻了吗？', pinyin: 'nǐ jīntiān kàn xīnwén le ma?', es: '¿Has visto las noticias hoy?' },
+      { who: 'B', hanzi: '看了，有一条重要的消息。', pinyin: 'kàn le, yǒu yì tiáo zhòngyào de xiāoxi.', es: 'Sí, hay una noticia importante.' },
+      { who: 'A', hanzi: '是记者采访市长的报道吗？', pinyin: 'shì jìzhě cǎifǎng shìzhǎng de bàodào ma?', es: '¿Es el reportaje del periodista entrevistando al alcalde?' },
+      { who: 'B', hanzi: '对，他谈了新政策。', pinyin: 'duì, tā tán le xīn zhèngcè.', es: 'Sí, habló de la nueva política.' },
+      { who: 'A', hanzi: '媒体影响很大。', pinyin: 'méitǐ yǐngxiǎng hěn dà.', es: 'Los medios tienen mucha influencia.' },
+      { who: 'B', hanzi: '所以我们不能全信。', pinyin: 'suǒyǐ wǒmen bù néng quán xìn.', es: 'Por eso no podemos creérnoslo todo.' },
+    ],
+  },
 ]
 
 /** Diálogos desbloqueados: los del sector completado (todas sus lecciones) */
