@@ -48,6 +48,7 @@ import { m29 } from './hsk3/m29'
 import { m30 } from './hsk3/m30'
 import { m31 } from './hsk3/m31'
 import { m32 } from './hsk4/m32'
+import { m33 } from './hsk4/m33'
 
 export const modules: VaultModule[] = [
   hsk0,
@@ -59,6 +60,7 @@ export const modules: VaultModule[] = [
   m21, m22, m23, m24, m25, m26, m27, m28, m29, m30, m31,
   // HSK 4 — S-39 en adelante (piloto alineado hacia el syllabus HSK 3.0 vigente)
   m32,
+  m33,
 ]
 
 export const moduleById = new Map(modules.map((m) => [m.id, m]))

@@ -967,6 +967,22 @@ export const DIALOGUES: Dialogue[] = [
       { who: 'B', hanzi: '没关系，我有责任，也愿意学习。', pinyin: 'méi guānxi, wǒ yǒu zérèn, yě yuànyì xuéxí.', es: 'No pasa nada, tengo responsabilidad y estoy dispuesto a aprender.' },
     ],
   },
+
+  /* ── S-40 La oficina (HSK 4) ──────────────────────────────────────── */
+  {
+    id: 'dlg-oficina-1',
+    sector: 'm33',
+    topic: 'Trabajo',
+    title: 'Primer día en la oficina',
+    lines: [
+      { who: 'A', hanzi: '你来应聘什么工作？', pinyin: 'nǐ lái yìngpìn shénme gōngzuò?', es: '¿A qué puesto vienes a presentarte?' },
+      { who: 'B', hanzi: '我来应聘秘书。', pinyin: 'wǒ lái yìngpìn mìshū.', es: 'Vengo a presentarme para secretaria.' },
+      { who: 'A', hanzi: '你有经验吗？', pinyin: 'nǐ yǒu jīngyàn ma?', es: '¿Tienes experiencia?' },
+      { who: 'B', hanzi: '有，我在这个部门工作了三年。', pinyin: 'yǒu, wǒ zài zhège bùmén gōngzuò le sān nián.', es: 'Sí, trabajé tres años en este departamento.' },
+      { who: 'A', hanzi: '好。这是合同，你看看。', pinyin: 'hǎo. zhè shì hétong, nǐ kàn kan.', es: 'Bien. Este es el contrato, échale un vistazo.' },
+      { who: 'B', hanzi: '谢谢老板！我明天入职。', pinyin: 'xièxie lǎobǎn! wǒ míngtiān rùzhí.', es: '¡Gracias, jefe! Mañana me incorporo.' },
+    ],
+  },
 ]
 
 /** Diálogos desbloqueados: los del sector completado (todas sus lecciones) */
