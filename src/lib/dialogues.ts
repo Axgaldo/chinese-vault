@@ -1207,6 +1207,22 @@ export const DIALOGUES: Dialogue[] = [
       { who: 'B', hanzi: '好，谢谢你！', pinyin: 'hǎo, xièxie nǐ!', es: 'Vale, ¡gracias!' },
     ],
   },
+
+  /* ── S-55 Culturas y costumbres (HSK 4) ───────────────────────────── */
+  {
+    id: 'dlg-cultura-1',
+    sector: 'm48',
+    topic: 'Cultura',
+    title: 'Costumbres del Año Nuevo',
+    lines: [
+      { who: 'A', hanzi: '你了解中国文化吗？', pinyin: 'nǐ liǎojiě zhōngguó wénhuà ma?', es: '¿Conoces la cultura china?' },
+      { who: 'B', hanzi: '了解一点，传统很有意思。', pinyin: 'liǎojiě yìdiǎn, chuántǒng hěn yǒu yìsi.', es: 'Un poco; la tradición es muy interesante.' },
+      { who: 'A', hanzi: '这里有什么风俗？', pinyin: 'zhèlǐ yǒu shénme fēngsú?', es: '¿Qué costumbres hay aquí?' },
+      { who: 'B', hanzi: '春节要一起吃饭。', pinyin: 'chūnjié yào yìqǐ chīfàn.', es: 'En el Año Nuevo hay que comer juntos.' },
+      { who: 'A', hanzi: '外国游客也要注意礼仪。', pinyin: 'wàiguó yóukè yě yào zhùyì lǐyí.', es: 'Los turistas extranjeros también deben cuidar la etiqueta.' },
+      { who: 'B', hanzi: '对，尊重最重要。', pinyin: 'duì, zūnzhòng zuì zhòngyào.', es: 'Sí, el respeto es lo más importante.' },
+    ],
+  },
 ]
 
 /** Diálogos desbloqueados: los del sector completado (todas sus lecciones) */
