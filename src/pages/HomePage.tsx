@@ -19,6 +19,7 @@ const LEVELS: Array<{ hsk: VaultModule['hsk']; name: string; desc: string }> = [
   { hsk: 1, name: 'HSK 1', desc: 'fundamentos · lista histórica HSK 2.0' },
   { hsk: 2, name: 'HSK 2', desc: 'ruta histórica HSK 2.0 · conversación y gramática' },
   { hsk: 3, name: 'HSK 3', desc: 'tramo histórico HSK 2.0 · puente hacia HSK 3.0/4' },
+  { hsk: 4, name: 'HSK 4', desc: 'piloto · alineación provisional hacia HSK 3.0 nivel 4' },
 ]
 
 export function HomePage() {

@@ -30,7 +30,7 @@ import {
 } from '../components/SentenceSheets'
 import type { VaultModule, VocabEntry } from '../types/content'
 
-type HskFilter = 0 | 1 | 2 | 3
+type HskFilter = 0 | 1 | 2 | 3 | 4
 
 type StudyVisibility = 'hanzi' | 'hanzi-pinyin' | 'hanzi-es' | 'all'
 
@@ -47,6 +47,7 @@ const HSK_FILTERS: Array<{ value: HskFilter; label: string }> = [
   { value: 1, label: 'HSK 1' },
   { value: 2, label: 'HSK 2' },
   { value: 3, label: 'HSK 3' },
+  { value: 4, label: 'HSK 4' },
 ]
 
 const WORD_MODES = [

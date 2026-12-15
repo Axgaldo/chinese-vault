@@ -35,6 +35,12 @@ The current framework describes learning outcomes through tasks, topics, vocabul
 4. **Pilot the Level 4 design against the official outcomes.** For each unit, state the vocabulary, grammar and communicative task; introduce no more than five new headwords at once, keep lessons near or below 30 steps, recycle new words in meaningful builds/dialogues, and increase connected reading/listening and guided speaking/writing. Maintain pinyin-first presentation while adding optional character recognition and writing.
 5. **Audit before publishing.** Have a Mandarin reviewer check pinyin, tone/sandhi, grammar, pragmatics and Spanish translations. Run integrity/build/audio checks. Describe the result as “aligned toward HSK 3.0 Level 4” until the mapping and skill outcomes have been verified.
 
+## Pilot status: S-39
+
+- `src/content/hsk4/m32.ts` (S-39, “Trabajo y entrevistas”) is the first small HSK 4 pilot unit: ten high-frequency headwords in two five-word lessons plus a review audit, with builds and one Radio dialogue.
+- Its `hsk: 4` label means “pilot material intended for Level 4”, not verified coverage of the current CTI syllabus. The lesson and module copy state this provisional status.
+- Next units should stay small (≤5 new headwords per lesson), recycle these words, and extend the same scenario before moving to a new topic.
+
 ## Next iteration: reversible vocabulary cards
 
 The card mechanic is deliberately deferred until the current content corrections are settled.

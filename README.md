@@ -172,9 +172,12 @@ S-22..26  Refuerzos HSK 2.0        ── familia, cifras, salud, viajes y modal
 S-27      Cierre HSK 2.0           ── idioma y experiencia con 过 (sin certificación)
 S-28..38  Tramo heredado HSK 2.0   ── resultados, cuerpo, ciudad, conectores y temas
                                      abstractos; material puente hacia HSK 3.0
+S-39      Piloto HSK 4 (provisional) ── trabajo, entrevista, salario y presión
 ```
 
 Cada sector termina con una **Auditoría** que consolida todo antes de abrir la siguiente puerta.
+El S-39 es el primer tramo de un pilotaje del nivel 4: el vocabulario es de alta frecuencia, pero
+la alineación con el syllabus CTI vigente sigue siendo provisional hasta verificar el inventario.
 La estructura pedagógica está inspirada en el curso básico de
 [hablochino.com](https://hablochino.com/aprende-chino-online/) y en la filosofía de retos de
 apps como HelloChinese.
@@ -185,9 +188,9 @@ apps como HelloChinese.
 - Estándar objetivo para contenido nuevo: **CTI HSK 3.0 (syllabus 2025, implantado en 2026)**;
   revisar [la política de alineación](docs/hsk-alignment.md). El contenido actual sigue la ruta
   léxica histórica HSK 2.0 y no equivale a completar niveles actuales ni a preparación integral.
-- **Siguiente paso HSK 4:** crear primero un mapa verificable del syllabus CTI HSK 3.0, detectar
-  huecos en la ruta heredada y construir un puente con input conectado y producción guiada. No usar
-  `old-4.json` como lista del HSK 4 vigente. La secuencia de trabajo está en
+- **Siguiente paso HSK 4:** el S-39 abre un pilotaje por tramos (trabajo y entrevistas). Antes de
+  ampliarlo, crear un mapa verificable del syllabus CTI HSK 3.0 y detectar huecos en la ruta heredada.
+  No usar `old-4.json` como lista del HSK 4 vigente. La secuencia de trabajo está en
   [docs/hsk-alignment.md](docs/hsk-alignment.md).
 - **Iteración futura de tarjetas reversibles:** elegir su ubicación (Repaso, Archivo o modo de
   estudio), permitir Hanzi/pinyin/ambos por delante y filtros por todo/nivel/sector/lección; al

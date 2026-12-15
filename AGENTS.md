@@ -583,6 +583,7 @@ La numeración DEFINITIVA de sectores (40 en total, se pegó al hueco de los ref
 - **S-00** hsk0 · **S-01..S-09** m1-m9 · **S-10/S-11** m9b/m9c (refuerzo HSK 1) · **S-12** m10 (auditoría HSK 1)
 - **S-13..S-21** m11-m19 · **S-22..S-26** m19a-m19e (refuerzo HSK 2) · **S-27** m20 (auditoría HSK 2)
 - **S-28..S-30** m21-m23 (HSK 3 oleada 1) · **S-31..S-38** m24-m31 (HSK 3 oleada 2)
+- **S-39** m32 (primer tramo piloto HSK 4; alineación provisional, no certificación)
 
 Reglas nuevas que surgieron en esta iteración (ya aplicadas, no romperlas):
 

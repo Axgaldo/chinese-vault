@@ -24,7 +24,7 @@ describe('unlockedStudySentences', () => {
     expect(items.length).toBeGreaterThan(0)
     expect(new Set(items.map((item) => sentenceKey(item.sentence))).size).toBe(items.length)
     expect(items.every((item, index) => item.order === index)).toBe(true)
-    expect(items.every((item) => [0, 1, 2, 3].includes(item.hsk))).toBe(true)
+    expect(items.every((item) => [0, 1, 2, 3, 4].includes(item.hsk))).toBe(true)
 
     const sources = new Set(items.map((item) => item.source))
     expect(sources.has('mission')).toBe(true)

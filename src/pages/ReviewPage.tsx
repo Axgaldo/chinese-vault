@@ -17,13 +17,14 @@ import { useProgress } from '../stores/useProgress'
 import { Btn, Chip, Panel, Prompt } from '../components/ui'
 import { ReviewSession } from '../components/ReviewSession'
 
-type HskLevel = 0 | 1 | 2 | 3
+type HskLevel = 0 | 1 | 2 | 3 | 4
 
 const HSK_LEVELS: Array<{ value: HskLevel; label: string }> = [
   { value: 0, label: 'HSK 0' },
   { value: 1, label: 'HSK 1' },
   { value: 2, label: 'HSK 2' },
   { value: 3, label: 'HSK 3' },
+  { value: 4, label: 'HSK 4' },
 ]
 
 const QUICK_SIZE = 20

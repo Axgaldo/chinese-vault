@@ -951,6 +951,22 @@ export const DIALOGUES: Dialogue[] = [
       { who: 'B', hanzi: '对！我们一起练习吧。', pinyin: 'duì! wǒmen yìqǐ liànxí ba.', es: '¡Exacto! Practiquemos juntos.' },
     ],
   },
+
+  /* ── S-39 Trabajo y entrevistas (HSK 4) ────────────────────────────── */
+  {
+    id: 'dlg-trabajo-1',
+    sector: 'm32',
+    topic: 'Trabajo',
+    title: 'La entrevista del refugio',
+    lines: [
+      { who: 'A', hanzi: '你好，请坐。你有工作经验吗？', pinyin: 'nǐ hǎo, qǐng zuò. nǐ yǒu gōngzuò jīngyàn ma?', es: 'Hola, siéntate. ¿Tienes experiencia laboral?' },
+      { who: 'B', hanzi: '有，我有三年的经验。', pinyin: 'yǒu, wǒ yǒu sān nián de jīngyàn.', es: 'Sí, tengo tres años de experiencia.' },
+      { who: 'A', hanzi: '你为什么想做这个职业？', pinyin: 'nǐ wèishénme xiǎng zuò zhège zhíyè?', es: '¿Por qué quieres hacer esta profesión?' },
+      { who: 'B', hanzi: '我喜欢这个工作，也不担心压力。', pinyin: 'wǒ xǐhuan zhège gōngzuò, yě bù dānxīn yālì.', es: 'Me gusta este trabajo y no me preocupa la presión.' },
+      { who: 'A', hanzi: '工资不高，有时候要加班。', pinyin: 'gōngzī bù gāo, yǒushíhou yào jiābān.', es: 'El salario no es alto y a veces hay que hacer horas extra.' },
+      { who: 'B', hanzi: '没关系，我有责任，也愿意学习。', pinyin: 'méi guānxi, wǒ yǒu zérèn, yě yuànyì xuéxí.', es: 'No pasa nada, tengo responsabilidad y estoy dispuesto a aprender.' },
+    ],
+  },
 ]
 
 /** Diálogos desbloqueados: los del sector completado (todas sus lecciones) */
