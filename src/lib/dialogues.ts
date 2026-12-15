@@ -1111,6 +1111,22 @@ export const DIALOGUES: Dialogue[] = [
       { who: 'B', hanzi: '好，请在这里付款。', pinyin: 'hǎo, qǐng zài zhèlǐ fùkuǎn.', es: 'Bien, pague aquí, por favor.' },
     ],
   },
+
+  /* ── S-49 Viajes y fronteras (HSK 4) ─────────────────────────────── */
+  {
+    id: 'dlg-viajes-2',
+    sector: 'm42',
+    topic: 'Viajes',
+    title: 'Maletas y aduanas',
+    lines: [
+      { who: 'A', hanzi: '你的航班是几点的？', pinyin: 'nǐ de hángbān shì jǐ diǎn de?', es: '¿A qué hora es tu vuelo?' },
+      { who: 'B', hanzi: '早上八点。你预订酒店了吗？', pinyin: 'zǎoshang bā diǎn. nǐ yùdìng jiǔdiàn le ma?', es: 'A las ocho de la mañana. ¿Has reservado el hotel?' },
+      { who: 'A', hanzi: '预订了，在市中心。', pinyin: 'yùdìng le, zài shì zhōngxīn.', es: 'Sí, en el centro.' },
+      { who: 'B', hanzi: '太好了。别忘了带签证。', pinyin: 'tài hǎo le. bié wàng le dài qiānzhèng.', es: 'Genial. No olvides llevar el visado.' },
+      { who: 'A', hanzi: '放心，行李也整理好了。', pinyin: 'fàngxīn, xíngli yě zhěnglǐ hǎo le.', es: 'Tranquilo, el equipaje también está listo.' },
+      { who: 'B', hanzi: '那我们机场见！', pinyin: 'nà wǒmen jīchǎng jiàn!', es: '¡Nos vemos en el aeropuerto!' },
+    ],
+  },
 ]
 
 /** Diálogos desbloqueados: los del sector completado (todas sus lecciones) */
