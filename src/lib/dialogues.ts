@@ -1399,6 +1399,22 @@ export const DIALOGUES: Dialogue[] = [
       { who: 'B', hanzi: '放心，都在包里。', pinyin: 'fàngxīn, dōu zài bāo li.', es: 'Tranquilo, están todas en la bolsa.' },
     ],
   },
+
+  /* ── S-67 Reciclaje y residuos (HSK 4) ────────────────────────────── */
+  {
+    id: 'dlg-reciclaje-1',
+    sector: 'm60',
+    topic: 'Medio ambiente',
+    title: 'Cuatro contenedores',
+    lines: [
+      { who: 'A', hanzi: '这个垃圾桶是放什么的？', pinyin: 'zhège lājītǒng shì fàng shénme de?', es: '¿Para qué es este cubo de basura?' },
+      { who: 'B', hanzi: '放塑料和金属。', pinyin: 'fàng sùliào hé jīnshǔ.', es: 'Para plástico y metal.' },
+      { who: 'A', hanzi: '玻璃瓶呢？', pinyin: 'bōli píng ne?', es: '¿Y las botellas de vidrio?' },
+      { who: 'B', hanzi: '玻璃放在左边那个。', pinyin: 'bōli fàng zài zuǒbiān nàge.', es: 'El vidrio va en el de la izquierda.' },
+      { who: 'A', hanzi: '纸张也要分类吗？', pinyin: 'zhǐzhāng yě yào fēnlei ma?', es: '¿El papel también hay que separarlo?' },
+      { who: 'B', hanzi: '要，这样才可以回收。', pinyin: 'yào, zhèyàng cái kěyǐ huíshōu.', es: 'Sí, así se puede reciclar.' },
+    ],
+  },
 ]
 
 /** Diálogos desbloqueados: los del sector completado (todas sus lecciones) */
