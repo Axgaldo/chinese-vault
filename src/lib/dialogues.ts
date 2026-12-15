@@ -999,6 +999,22 @@ export const DIALOGUES: Dialogue[] = [
       { who: 'B', hanzi: '我住在银行后面的小区。', pinyin: 'wǒ zhù zài yínháng hòumiàn de xiǎoqū.', es: 'Vivo en la urbanización que hay detrás del banco.' },
     ],
   },
+
+  /* ── S-42 Estudios y exámenes (HSK 4) ─────────────────────────────── */
+  {
+    id: 'dlg-estudios-1',
+    sector: 'm35',
+    topic: 'Estudios',
+    title: 'La tesis y la beca',
+    lines: [
+      { who: 'A', hanzi: '你明年毕业吗？', pinyin: 'nǐ míngnián bìyè ma?', es: '¿Te gradúas el año que viene?' },
+      { who: 'B', hanzi: '是，我在写论文。', pinyin: 'shì, wǒ zài xiě lùnwén.', es: 'Sí, estoy escribiendo la tesis.' },
+      { who: 'A', hanzi: '你的专业是什么？', pinyin: 'nǐ de zhuānyè shì shénme?', es: '¿Cuál es tu especialidad?' },
+      { who: 'B', hanzi: '我的专业是中文。', pinyin: 'wǒ de zhuānyè shì zhōngwén.', es: 'Mi especialidad es el chino.' },
+      { who: 'A', hanzi: '毕业以后你想做什么？', pinyin: 'bìyè yǐhòu nǐ xiǎng zuò shénme?', es: '¿Qué quieres hacer después de graduarte?' },
+      { who: 'B', hanzi: '我想读硕士，也想拿奖学金。', pinyin: 'wǒ xiǎng dú shuòshì, yě xiǎng ná jiǎngxuéjīn.', es: 'Quiero hacer el máster y también conseguir una beca.' },
+    ],
+  },
 ]
 
 /** Diálogos desbloqueados: los del sector completado (todas sus lecciones) */
