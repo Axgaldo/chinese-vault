@@ -1271,6 +1271,22 @@ export const DIALOGUES: Dialogue[] = [
       { who: 'B', hanzi: '所以我们不能全信。', pinyin: 'suǒyǐ wǒmen bù néng quán xìn.', es: 'Por eso no podemos creérnoslo todo.' },
     ],
   },
+
+  /* ── S-59 Auditoría del nivel 4 (HSK 4) ───────────────────────────── */
+  {
+    id: 'dlg-nivel4-1',
+    sector: 'm52',
+    topic: 'Balance',
+    title: 'Balance del piloto',
+    lines: [
+      { who: 'A', hanzi: '你觉得这一年怎么样？', pinyin: 'nǐ juéde zhè yì nián zěnmeyàng?', es: '¿Qué tal te ha ido este año?' },
+      { who: 'B', hanzi: '很累，但是有很多进步。', pinyin: 'hěn lèi, dànshì yǒu hěn duō jìnbù.', es: 'Cansado, pero he progresado mucho.' },
+      { who: 'A', hanzi: '你最喜欢哪个部分？', pinyin: 'nǐ zuì xǐhuan nǎ ge bùfen?', es: '¿Qué parte te ha gustado más?' },
+      { who: 'B', hanzi: '文化和艺术。', pinyin: 'wénhuà hé yìshù.', es: 'La cultura y el arte.' },
+      { who: 'A', hanzi: '明年有什么计划？', pinyin: 'míngnián yǒu shénme jìhuà?', es: '¿Qué planes tienes para el año que viene?' },
+      { who: 'B', hanzi: '继续学习，坚持复习。', pinyin: 'jìxù xuéxí, jiānchí fùxí.', es: 'Seguir estudiando y mantener el repaso.' },
+    ],
+  },
 ]
 
 /** Diálogos desbloqueados: los del sector completado (todas sus lecciones) */
