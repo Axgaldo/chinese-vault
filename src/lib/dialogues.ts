@@ -1159,6 +1159,22 @@ export const DIALOGUES: Dialogue[] = [
       { who: 'B', hanzi: '还需要更多实验。', pinyin: 'hái xūyào gèng duō shíyàn.', es: 'Hacen falta más experimentos.' },
     ],
   },
+
+  /* ── S-52 Arte y espectáculo (HSK 4) ──────────────────────────────── */
+  {
+    id: 'dlg-arte-1',
+    sector: 'm45',
+    topic: 'Cultura',
+    title: 'Entradas para el concierto',
+    lines: [
+      { who: 'A', hanzi: '你喜欢什么艺术？', pinyin: 'nǐ xǐhuan shénme yìshù?', es: '¿Qué arte te gusta?' },
+      { who: 'B', hanzi: '我喜欢音乐和电影。', pinyin: 'wǒ xǐhuan yīnyuè hé diànyǐng.', es: 'Me gustan la música y el cine.' },
+      { who: 'A', hanzi: '明天有演唱会，你去吗？', pinyin: 'míngtiān yǒu yǎnchànghuì, nǐ qù ma?', es: 'Mañana hay un concierto, ¿vas?' },
+      { who: 'B', hanzi: '去！是谁的演唱会？', pinyin: 'qù! shì shéi de yǎnchànghuì?', es: '¡Voy! ¿De quién es el concierto?' },
+      { who: 'A', hanzi: '一个很有名的演员。', pinyin: 'yí ge hěn yǒumíng de yǎnyuán.', es: 'De un actor muy famoso.' },
+      { who: 'B', hanzi: '太好了，我买票。', pinyin: 'tài hǎo le, wǒ mǎi piào.', es: '¡Genial! Compro las entradas.' },
+    ],
+  },
 ]
 
 /** Diálogos desbloqueados: los del sector completado (todas sus lecciones) */
