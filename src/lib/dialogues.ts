@@ -1319,6 +1319,22 @@ export const DIALOGUES: Dialogue[] = [
       { who: 'B', hanzi: '这里有充电器，也可以扫二维码。', pinyin: 'zhèlǐ yǒu chōngdiànqì, yě kěyǐ sǎo èrwéimǎ.', es: 'Aquí hay cargador; también puedes escanear el QR.' },
     ],
   },
+
+  /* ── S-62 Alimentación y dieta (HSK 4) ────────────────────────────── */
+  {
+    id: 'dlg-dieta-1',
+    sector: 'm55',
+    topic: 'Comida',
+    title: 'Una dieta sana',
+    lines: [
+      { who: 'A', hanzi: '你的饮食怎么样？', pinyin: 'nǐ de yǐnshí zěnmeyàng?', es: '¿Cómo es tu alimentación?' },
+      { who: 'B', hanzi: '还可以，我不常吃零食。', pinyin: 'hái kěyǐ, wǒ bù cháng chī língshí.', es: 'No está mal; no suelo comer snacks.' },
+      { who: 'A', hanzi: '早餐吃什么？', pinyin: 'zǎocān chī shénme?', es: '¿Qué desayunas?' },
+      { who: 'B', hanzi: '鸡蛋和牛奶，有很多蛋白质。', pinyin: 'jīdàn hé niúnǎi, yǒu hěn duō dànbáizhì.', es: 'Huevo y leche; mucha proteína.' },
+      { who: 'A', hanzi: '我也想吃素减肥。', pinyin: 'wǒ yě xiǎng chī sù jiǎnféi.', es: 'Yo también quiero comer vegetariano para adelgazar.' },
+      { who: 'B', hanzi: '多吃水果，少吃甜的。', pinyin: 'duō chī shuǐguǒ, shǎo chī tián de.', es: 'Come más fruta y menos dulce.' },
+    ],
+  },
 ]
 
 /** Diálogos desbloqueados: los del sector completado (todas sus lecciones) */
