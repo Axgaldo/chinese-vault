@@ -1447,6 +1447,22 @@ export const DIALOGUES: Dialogue[] = [
       { who: 'B', hanzi: '秋天一定有好收获。', pinyin: 'qiūtiān yídìng yǒu hǎo shōuhuò.', es: 'En otoño seguro que habrá una buena cosecha.' },
     ],
   },
+
+  /* ── S-70 Cine y televisión (HSK 4) ───────────────────────────────── */
+  {
+    id: 'dlg-cine-1',
+    sector: 'm63',
+    topic: 'Cultura',
+    title: '¿Vemos una película?',
+    lines: [
+      { who: 'A', hanzi: '今晚我们看电影吧。', pinyin: 'jīnwǎn wǒmen kàn diànyǐng ba.', es: 'Esta noche vamos al cine.' },
+      { who: 'B', hanzi: '哪部电影？', pinyin: 'nǎ bù diànyǐng?', es: '¿Qué película?' },
+      { who: 'A', hanzi: '一部新上映的，票房很高。', pinyin: 'yí bù xīn shàngyìng de, piàofáng hěn gāo.', es: 'Una recién estrenada, con mucha taquilla.' },
+      { who: 'B', hanzi: '剧情怎么样？有字幕吗？', pinyin: 'jùqíng zěnmeyàng? yǒu zìmù ma?', es: '¿Qué tal la trama? ¿Tiene subtítulos?' },
+      { who: 'A', hanzi: '有中文字幕，主角演得很好。', pinyin: 'yǒu zhōngwén zìmù, zhǔjué yǎn de hěn hǎo.', es: 'Tiene subtítulos en chino; el protagonista actúa muy bien.' },
+      { who: 'B', hanzi: '好，快去买票！', pinyin: 'hǎo, kuài qù mǎi piào!', es: 'Vale, ¡vamos a comprar las entradas!' },
+    ],
+  },
 ]
 
 /** Diálogos desbloqueados: los del sector completado (todas sus lecciones) */
