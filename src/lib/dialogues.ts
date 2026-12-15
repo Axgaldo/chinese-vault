@@ -1415,6 +1415,22 @@ export const DIALOGUES: Dialogue[] = [
       { who: 'B', hanzi: '要，这样才可以回收。', pinyin: 'yào, zhèyàng cái kěyǐ huíshōu.', es: 'Sí, así se puede reciclar.' },
     ],
   },
+
+  /* ── S-68 Comunidad y convivencia (HSK 4) ─────────────────────────── */
+  {
+    id: 'dlg-comunidad-1',
+    sector: 'm61',
+    topic: 'Barrio',
+    title: 'Reunión de vecinos',
+    lines: [
+      { who: 'A', hanzi: '社区明天开会，你参与吗？', pinyin: 'shèqū míngtiān kāihuì, nǐ cānyù ma?', es: 'La comunidad se reúne mañana, ¿participas?' },
+      { who: 'B', hanzi: '参与，听说有矛盾。', pinyin: 'cānyù, tīngshuō yǒu máodùn.', es: 'Sí, he oído que hay un conflicto.' },
+      { who: 'A', hanzi: '邻居们不满意公共环境。', pinyin: 'línjūmen bù mǎnyì gōnggòng huánjìng.', es: 'Los vecinos no están contentos con el espacio público.' },
+      { who: 'B', hanzi: '沟通一下就好了。', pinyin: 'gōutōng yíxià jiù hǎo le.', es: 'Con hablarlo se arregla.' },
+      { who: 'A', hanzi: '我们可以做志愿者。', pinyin: 'wǒmen kěyǐ zuò zhìyuànzhě.', es: 'Podemos ser voluntarios.' },
+      { who: 'B', hanzi: '好，一起想办法。', pinyin: 'hǎo, yìqǐ xiǎng bànfǎ.', es: 'Vale, pensemos juntos una solución.' },
+    ],
+  },
 ]
 
 /** Diálogos desbloqueados: los del sector completado (todas sus lecciones) */
