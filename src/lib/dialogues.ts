@@ -1303,6 +1303,22 @@ export const DIALOGUES: Dialogue[] = [
       { who: 'B', hanzi: '好，我们保持安全距离。', pinyin: 'hǎo, wǒmen bǎochí ānquán jùlí.', es: 'Bien, mantengamos una distancia segura.' },
     ],
   },
+
+  /* ── S-61 Vida digital (HSK 4) ────────────────────────────────────── */
+  {
+    id: 'dlg-digital-1',
+    sector: 'm54',
+    topic: 'Tecnología',
+    title: 'Problemas de conexión',
+    lines: [
+      { who: 'A', hanzi: '这个应用怎么用？', pinyin: 'zhège yìngyòng zěnme yòng?', es: '¿Cómo se usa esta aplicación?' },
+      { who: 'B', hanzi: '先下载，然后注册账号。', pinyin: 'xiān xiàzài, ránhòu zhùcè zhànghào.', es: 'Primero se descarga y luego se registra la cuenta.' },
+      { who: 'A', hanzi: '需要密码吗？', pinyin: 'xūyào mìmǎ ma?', es: '¿Hace falta contraseña?' },
+      { who: 'B', hanzi: '需要，密码要长一点。', pinyin: 'xūyào, mìmǎ yào cháng yìdiǎn.', es: 'Sí, la contraseña debe ser algo más larga.' },
+      { who: 'A', hanzi: '我的手机没电了。', pinyin: 'wǒ de shǒujī méi diàn le.', es: 'Mi móvil se ha quedado sin batería.' },
+      { who: 'B', hanzi: '这里有充电器，也可以扫二维码。', pinyin: 'zhèlǐ yǒu chōngdiànqì, yě kěyǐ sǎo èrwéimǎ.', es: 'Aquí hay cargador; también puedes escanear el QR.' },
+    ],
+  },
 ]
 
 /** Diálogos desbloqueados: los del sector completado (todas sus lecciones) */
