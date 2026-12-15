@@ -587,6 +587,8 @@ La numeración DEFINITIVA de sectores (60 en total, se pegó al hueco de los ref
   carácter, naturaleza, cocina, amor, dinero, viajes, familia, tecnología, arte, deporte, lengua,
   culturas, ley, política y medios; alineación provisional, no certificación)
 - **S-59** m52 (auditoría del nivel 4 · repaso mezclado sin vocabulario nuevo)
+- **S-60..S-69** m53-m62 (segunda oleada piloto HSK 4: emergencias, vida digital, dieta, trámites,
+  banca, construcción, servicios de barrio, reciclaje, comunidad y agricultura)
 
 Reglas nuevas que surgieron en esta iteración (ya aplicadas, no romperlas):
 
