@@ -1031,6 +1031,22 @@ export const DIALOGUES: Dialogue[] = [
       { who: 'B', hanzi: '谢谢护士！', pinyin: 'xièxie hùshi!', es: '¡Gracias, enfermera!' },
     ],
   },
+
+  /* ── S-44 Carácter y emociones (HSK 4) ────────────────────────────── */
+  {
+    id: 'dlg-caracter-1',
+    sector: 'm37',
+    topic: 'Opiniones',
+    title: 'Retrato de un compañero',
+    lines: [
+      { who: 'A', hanzi: '你觉得他性格怎么样？', pinyin: 'nǐ juéde tā xìnggé zěnmeyàng?', es: '¿Qué te parece su carácter?' },
+      { who: 'B', hanzi: '他很幽默，也很有耐心。', pinyin: 'tā hěn yōumò, yě hěn yǒu nàixīn.', es: 'Es muy divertido y tiene mucha paciencia.' },
+      { who: 'A', hanzi: '但是他有时候很骄傲。', pinyin: 'dànshì tā yǒushíhou hěn jiāo\'ào.', es: 'Pero a veces es muy arrogante.' },
+      { who: 'B', hanzi: '他很自信，不骄傲。', pinyin: 'tā hěn zìxìn, bù jiāo\'ào.', es: 'Tiene confianza en sí mismo, no es arrogante.' },
+      { who: 'A', hanzi: '你说得对。', pinyin: 'nǐ shuō de duì.', es: 'Tienes razón.' },
+      { who: 'B', hanzi: '谢谢！', pinyin: 'xièxie!', es: '¡Gracias!' },
+    ],
+  },
 ]
 
 /** Diálogos desbloqueados: los del sector completado (todas sus lecciones) */
