@@ -1287,6 +1287,22 @@ export const DIALOGUES: Dialogue[] = [
       { who: 'B', hanzi: '继续学习，坚持复习。', pinyin: 'jìxù xuéxí, jiānchí fùxí.', es: 'Seguir estudiando y mantener el repaso.' },
     ],
   },
+
+  /* ── S-60 Emergencias y desastres (HSK 4) ─────────────────────────── */
+  {
+    id: 'dlg-emergencia-1',
+    sector: 'm53',
+    topic: 'Emergencias',
+    title: 'Un accidente en la superficie',
+    lines: [
+      { who: 'A', hanzi: '你听说了吗？前面发生事故了。', pinyin: 'nǐ tīngshuō le ma? qiánmiàn fāshēng shìgù le.', es: '¿Te has enterado? Ha habido un accidente más adelante.' },
+      { who: 'B', hanzi: '严重吗？需要报警吗？', pinyin: 'yánzhòng ma? xūyào bàojǐng ma?', es: '¿Es grave? ¿Hace falta llamar a la policía?' },
+      { who: 'A', hanzi: '已经报警了，有人受伤。', pinyin: 'yǐjīng bàojǐng le, yǒu rén shòushāng.', es: 'Ya han llamado; hay un herido.' },
+      { who: 'B', hanzi: '我们不要靠近，很危险。', pinyin: 'wǒmen bú yào kàojìn, hěn wēixiǎn.', es: 'No nos acerquemos, es peligroso.' },
+      { who: 'A', hanzi: '消防员和救护车来了。', pinyin: 'xiāofángyuán hé jiùhùchē lái le.', es: 'Han llegado los bomberos y la ambulancia.' },
+      { who: 'B', hanzi: '好，我们保持安全距离。', pinyin: 'hǎo, wǒmen bǎochí ānquán jùlí.', es: 'Bien, mantengamos una distancia segura.' },
+    ],
+  },
 ]
 
 /** Diálogos desbloqueados: los del sector completado (todas sus lecciones) */
