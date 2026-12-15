@@ -1015,6 +1015,22 @@ export const DIALOGUES: Dialogue[] = [
       { who: 'B', hanzi: '我想读硕士，也想拿奖学金。', pinyin: 'wǒ xiǎng dú shuòshì, yě xiǎng ná jiǎngxuéjīn.', es: 'Quiero hacer el máster y también conseguir una beca.' },
     ],
   },
+
+  /* ── S-43 Salud y cuidados (HSK 4) ────────────────────────────────── */
+  {
+    id: 'dlg-salud-2',
+    sector: 'm36',
+    topic: 'Salud',
+    title: 'En la enfermería del refugio',
+    lines: [
+      { who: 'A', hanzi: '你怎么了？', pinyin: 'nǐ zěnme le?', es: '¿Qué te pasa?' },
+      { who: 'B', hanzi: '我一直咳嗽，还发烧。', pinyin: 'wǒ yìzhí késou, hái fāshāo.', es: 'No paro de toser y además tengo fiebre.' },
+      { who: 'A', hanzi: '你对药过敏吗？', pinyin: 'nǐ duì yào guòmǐn ma?', es: '¿Eres alérgico a la medicina?' },
+      { who: 'B', hanzi: '不过敏。需要打针吗？', pinyin: 'bú guòmǐn. xūyào dǎzhēn ma?', es: 'No soy alérgico. ¿Necesito una inyección?' },
+      { who: 'A', hanzi: '不用，先吃药，多休息。', pinyin: 'bú yòng, xiān chī yào, duō xiūxi.', es: 'No hace falta; primero toma la medicina y descansa mucho.' },
+      { who: 'B', hanzi: '谢谢护士！', pinyin: 'xièxie hùshi!', es: '¡Gracias, enfermera!' },
+    ],
+  },
 ]
 
 /** Diálogos desbloqueados: los del sector completado (todas sus lecciones) */
