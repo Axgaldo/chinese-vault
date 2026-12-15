@@ -1095,6 +1095,22 @@ export const DIALOGUES: Dialogue[] = [
       { who: 'B', hanzi: '他们很快就会和好的。', pinyin: 'tāmen hěn kuài jiù huì héhǎo de.', es: 'Pronto harán las paces.' },
     ],
   },
+
+  /* ── S-48 Dinero y consumo (HSK 4) ────────────────────────────────── */
+  {
+    id: 'dlg-dinero-1',
+    sector: 'm41',
+    topic: 'Compras',
+    title: 'En la caja del mercado',
+    lines: [
+      { who: 'A', hanzi: '这个星期有折扣吗？', pinyin: 'zhège xīngqī yǒu zhékòu ma?', es: '¿Hay descuento esta semana?' },
+      { who: 'B', hanzi: '有，打八折。', pinyin: 'yǒu, dǎ bā zhé.', es: 'Sí, un 20 % de descuento.' },
+      { who: 'A', hanzi: '可以用信用卡吗？', pinyin: 'kěyǐ yòng xìnyòngkǎ ma?', es: '¿Se puede pagar con tarjeta de crédito?' },
+      { who: 'B', hanzi: '可以，也可以付现金。', pinyin: 'kěyǐ, yě kěyǐ fù xiànjīn.', es: 'Sí, también puede pagar en efectivo.' },
+      { who: 'A', hanzi: '我想省钱，还是付现金吧。', pinyin: 'wǒ xiǎng shěngqián, háishì fù xiànjīn ba.', es: 'Quiero ahorrar; mejor pago en efectivo.' },
+      { who: 'B', hanzi: '好，请在这里付款。', pinyin: 'hǎo, qǐng zài zhèlǐ fùkuǎn.', es: 'Bien, pague aquí, por favor.' },
+    ],
+  },
 ]
 
 /** Diálogos desbloqueados: los del sector completado (todas sus lecciones) */
