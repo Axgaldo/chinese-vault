@@ -1127,6 +1127,22 @@ export const DIALOGUES: Dialogue[] = [
       { who: 'B', hanzi: '那我们机场见！', pinyin: 'nà wǒmen jīchǎng jiàn!', es: '¡Nos vemos en el aeropuerto!' },
     ],
   },
+
+  /* ── S-50 Familia y etapas de la vida (HSK 4) ─────────────────────── */
+  {
+    id: 'dlg-familia-2',
+    sector: 'm43',
+    topic: 'Familia',
+    title: 'Los abuelos y la nieta',
+    lines: [
+      { who: 'A', hanzi: '你父母住在哪里？', pinyin: 'nǐ fùmǔ zhù zài nǎlǐ?', es: '¿Dónde viven tus padres?' },
+      { who: 'B', hanzi: '他们住在上海。', pinyin: 'tāmen zhù zài Shànghǎi.', es: 'Viven en Shanghái.' },
+      { who: 'A', hanzi: '他们退休了吗？', pinyin: 'tāmen tuìxiū le ma?', es: '¿Se han jubilado?' },
+      { who: 'B', hanzi: '退休了，现在在家带孙女。', pinyin: 'tuìxiū le, xiànzài zài jiā dài sūnnǚ.', es: 'Sí, ahora cuidan en casa a su nieta.' },
+      { who: 'A', hanzi: '真幸福！', pinyin: 'zhēn xìngfú!', es: '¡Qué felicidad!' },
+      { who: 'B', hanzi: '是啊，家人很重要。', pinyin: 'shì a, jiārén hěn zhòngyào.', es: 'Sí, la familia es muy importante.' },
+    ],
+  },
 ]
 
 /** Diálogos desbloqueados: los del sector completado (todas sus lecciones) */
