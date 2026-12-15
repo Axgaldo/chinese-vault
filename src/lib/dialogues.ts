@@ -1463,6 +1463,22 @@ export const DIALOGUES: Dialogue[] = [
       { who: 'B', hanzi: '好，快去买票！', pinyin: 'hǎo, kuài qù mǎi piào!', es: 'Vale, ¡vamos a comprar las entradas!' },
     ],
   },
+
+  /* ── S-71 Empresa y emprendimiento (HSK 4) ────────────────────────── */
+  {
+    id: 'dlg-empresa-1',
+    sector: 'm64',
+    topic: 'Trabajo',
+    title: 'Presentar un proyecto',
+    lines: [
+      { who: 'A', hanzi: '你们的新项目怎么样？', pinyin: 'nǐmen de xīn xiàngmù zěnmeyàng?', es: '¿Qué tal vuestro nuevo proyecto?' },
+      { who: 'B', hanzi: '目标很清楚，团队很好。', pinyin: 'mùbiāo hěn qīngchu, tuánduì hěn hǎo.', es: 'El objetivo está claro y el equipo es bueno.' },
+      { who: 'A', hanzi: '市场竞争力强吗？', pinyin: 'shìchǎng jìngzhēng lì qiáng ma?', es: '¿Es fuerte la competitividad en el mercado?' },
+      { who: 'B', hanzi: '强，我们有新品牌。', pinyin: 'qiáng, wǒmen yǒu xīn pǐnpái.', es: 'Sí, tenemos una marca nueva.' },
+      { who: 'A', hanzi: '客户会喜欢吗？', pinyin: 'kèhù huì xǐhuan ma?', es: '¿Les gustará a los clientes?' },
+      { who: 'B', hanzi: '会的，合作也很顺利。', pinyin: 'huì de, hézuò yě hěn shùnlì.', es: 'Sí, y la colaboración también va bien.' },
+    ],
+  },
 ]
 
 /** Diálogos desbloqueados: los del sector completado (todas sus lecciones) */
