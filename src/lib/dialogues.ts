@@ -1383,6 +1383,22 @@ export const DIALOGUES: Dialogue[] = [
       { who: 'B', hanzi: '需要我帮你修理门吗？', pinyin: 'xūyào wǒ bāng nǐ xiūlǐ mén ma?', es: '¿Quieres que te arregle la puerta?' },
     ],
   },
+
+  /* ── S-66 Servicios de barrio (HSK 4) ─────────────────────────────── */
+  {
+    id: 'dlg-barrio-1',
+    sector: 'm59',
+    topic: 'Barrio',
+    title: 'Un día de recados',
+    lines: [
+      { who: 'A', hanzi: '这附近有理发店吗？', pinyin: 'zhè fùjìn yǒu lǐfàdiàn ma?', es: '¿Hay una peluquería cerca?' },
+      { who: 'B', hanzi: '有，旁边还有裁缝。', pinyin: 'yǒu, pángbiān hái yǒu cáifeng.', es: 'Sí, y al lado también hay una costurera.' },
+      { who: 'A', hanzi: '太好了，我想缝一下外套。', pinyin: 'tài hǎo le, wǒ xiǎng féng yíxià wàitào.', es: 'Genial, quiero coser un poco el abrigo.' },
+      { who: 'B', hanzi: '我的锁坏了，得去维修。', pinyin: 'wǒ de suǒ huài le, děi qù wéixiū.', es: 'Mi cerradura está rota; tengo que repararla.' },
+      { who: 'A', hanzi: '别忘了带钥匙。', pinyin: 'bié wàng le dài yàoshi.', es: 'No olvides llevar las llaves.' },
+      { who: 'B', hanzi: '放心，都在包里。', pinyin: 'fàngxīn, dōu zài bāo li.', es: 'Tranquilo, están todas en la bolsa.' },
+    ],
+  },
 ]
 
 /** Diálogos desbloqueados: los del sector completado (todas sus lecciones) */
