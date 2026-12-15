@@ -983,6 +983,22 @@ export const DIALOGUES: Dialogue[] = [
       { who: 'B', hanzi: '谢谢老板！我明天入职。', pinyin: 'xièxie lǎobǎn! wǒ míngtiān rùzhí.', es: '¡Gracias, jefe! Mañana me incorporo.' },
     ],
   },
+
+  /* ── S-41 La ciudad y los trámites (HSK 4) ────────────────────────── */
+  {
+    id: 'dlg-ciudad-1',
+    sector: 'm34',
+    topic: 'Viajes',
+    title: 'Cómo llegar al refugio',
+    lines: [
+      { who: 'A', hanzi: '你家离公司远吗？', pinyin: 'nǐ jiā lí gōngsī yuǎn ma?', es: '¿Tu casa está lejos de la empresa?' },
+      { who: 'B', hanzi: '不远，但是路上经常堵车。', pinyin: 'bù yuǎn, dànshì lù shang jīngcháng dǔchē.', es: 'No está lejos, pero a menudo hay atascos en el camino.' },
+      { who: 'A', hanzi: '你坐地铁吗？', pinyin: 'nǐ zuò dìtiě ma?', es: '¿Vas en metro?' },
+      { who: 'B', hanzi: '有时候坐，有时候走路。', pinyin: 'yǒushíhou zuò, yǒushíhou zǒulù.', es: 'A veces lo tomo, a veces voy andando.' },
+      { who: 'A', hanzi: '你住哪个小区？', pinyin: 'nǐ zhù nǎge xiǎoqū?', es: '¿En qué urbanización vives?' },
+      { who: 'B', hanzi: '我住在银行后面的小区。', pinyin: 'wǒ zhù zài yínháng hòumiàn de xiǎoqū.', es: 'Vivo en la urbanización que hay detrás del banco.' },
+    ],
+  },
 ]
 
 /** Diálogos desbloqueados: los del sector completado (todas sus lecciones) */

@@ -67,7 +67,7 @@ describe('sentencesForEntry', () => {
 
   it('id desconocido o palabra sin frases → vacío', () => {
     expect(sentencesForEntry('w-no-existe', ALL)).toEqual([])
-    expect(sentencesForEntry('w-ma2', ALL)).toEqual([])
+    expect(sentencesForEntry('w-ma2', ['hsk0-l1'])).toEqual([])
   })
 
   it('sin la lección completada no adelanta frases', () => {
