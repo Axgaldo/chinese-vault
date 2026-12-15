@@ -1143,6 +1143,22 @@ export const DIALOGUES: Dialogue[] = [
       { who: 'B', hanzi: '是啊，家人很重要。', pinyin: 'shì a, jiārén hěn zhòngyào.', es: 'Sí, la familia es muy importante.' },
     ],
   },
+
+  /* ── S-51 Ciencia y tecnología (HSK 4) ────────────────────────────── */
+  {
+    id: 'dlg-tecnologia-1',
+    sector: 'm44',
+    topic: 'Tecnología',
+    title: 'El taller de inventos',
+    lines: [
+      { who: 'A', hanzi: '你在做什么实验？', pinyin: 'nǐ zài zuò shénme shíyàn?', es: '¿Qué experimento estás haciendo?' },
+      { who: 'B', hanzi: '我们在测试一个新的机器人。', pinyin: 'wǒmen zài cèshì yí ge xīn de jīqìrén.', es: 'Estamos probando un robot nuevo.' },
+      { who: 'A', hanzi: '是谁发明的？', pinyin: 'shì shéi fāmíng de?', es: '¿Quién lo ha inventado?' },
+      { who: 'B', hanzi: '一个年轻的科学家。', pinyin: 'yí ge niánqīng de kēxuéjiā.', es: 'Un científico joven.' },
+      { who: 'A', hanzi: '这些数据可靠吗？', pinyin: 'zhèxiē shùjù kěkào ma?', es: '¿Son fiables estos datos?' },
+      { who: 'B', hanzi: '还需要更多实验。', pinyin: 'hái xūyào gèng duō shíyàn.', es: 'Hacen falta más experimentos.' },
+    ],
+  },
 ]
 
 /** Diálogos desbloqueados: los del sector completado (todas sus lecciones) */
