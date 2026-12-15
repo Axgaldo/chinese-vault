@@ -81,9 +81,9 @@ export const m4: VaultModule = {
           ['我家有三个人。', 'wǒ jiā yǒu sān gè rén.', 'Somos tres en casa.'],
         ]),
         grammar('n-men', '们 (men): plurales de personas', [
-          '们 hace plurales de PERSONAS: 我们 nosotros, 你们 vosotros, 他们 ellos. Se pega al pronombre como una sombra.',
-          'NUNCA con animales ni cosas: no existen "狗们" ni "猫们". Con ellos no se añade nada: el número ya marca el plural.',
-          '他们 sirve para "ellos" y "ellas": el plural no distingue género. En singular lo apunta el carácter: 他 / 她, ambos tā.',
+          '们 se usa sobre todo con pronombres de personas: 我们 nosotros, 你们 vosotros, 他们 ellos. Se pega al pronombre como una sombra.',
+          'En escritura también existe 它们 para animales o cosas. A menudo el plural se deja implícito si el contexto ya lo aclara.',
+          '他们 sirve para "ellos" o, según el contexto, "ellas"; en la escritura también existe 她们. En singular 他 y 她 se pronuncian igual: tā.',
         ], [
           ['我们是老师。', 'wǒmen shì lǎoshī.', 'Somos profesores.'],
           ['他们很好。', 'tāmen hěn hǎo.', 'Ellos están muy bien.'],

@@ -43,7 +43,7 @@ export const m17: VaultModule = {
       [
         grammar('n-yong', '用: el instrumento como héroe', [
           'El español esconde la herramienta dentro de una preposición: "mando mensajes CON el móvil". El chino la promociona a verbo propio y la pone DELANTE: 我用手机发短信 = literalmente "yo USO el móvil para mandar mensajes" (发短信 fā duǎnxìn = "mandar un mensaje"). Primero declaras tu instrumento, luego haces la faena: 用 + HERRAMIENTA + ACCIÓN.',
-          'El error típico: arrastrar la herramienta al final, como en español → ✗我发短信手机. En chino el carril es SUJETO + 用 + HERRAMIENTA + VERBO: el instrumento va pegado al sujeto, nunca detrás del verbo. Pensamiento de instrumento-primero.',
+          'Para indicar con qué haces algo, una estructura clara es SUJETO + 用 + HERRAMIENTA + VERBO: 我用手机发短信. No coloques simplemente la herramienta al final: 我发短信手机 no expresa "mando mensajes con el móvil".',
           'Bonus del sector: la misma lógica explica 在...上 = "en (encima de, sobre la superficie de)". 他在电脑上看新闻 = "mira noticias EN el ordenador", literal "está en el ordenador-encima mirando noticias". Donde tu español dice "en", el chino señala la superficie exacta donde ocurre la acción.',
           'Tip del Overseer: antes de actuar, pregúntate ¿CON QUÉ? La respuesta se dice con 用 y se coloca antes del verbo. Con ese solo hábito, todas las frases de herramientas se montan solas.',
         ], [
@@ -69,10 +69,10 @@ export const m17: VaultModule = {
       ],
       [
         grammar('n-chaoshi', 'Verbo + objeto: bloques prefabricados', [
-          'La era digital construyó pares verbo+objeto que funcionan como UNA sola palabra: 发短信 (fā duǎnxìn) = "mandar-mensaje", 上网 (shàngwǎng) = "subir-a-la-red", o sea conectarse y navegar; 看照片 (kàn zhàopiàn) = "mirar fotos". Son ladrillos como 吃饭 (S-11): una vez fundidos, el refugio nunca los dice por separado.',
-          'El error típico: dejar al verbo huérfano → ✗我发 (¿enviar... el qué?). Los verbos de envío viajan con su paquete: 发短信, no 发 suelto. Y cada bloque con su verbo fijo: las fotos se MIRAN (看照片) y también se ENVÍAN (发照片); la red se SUBE (上网).',
-          'El sector regala dos adjetivos de bolsillo: 好玩 (hǎowán, "divertido") para juegos y planes, y el sufijo 吧 (ba) que convierte cualquier frase en sugerencia suave: 我们听音乐吧 = "escuchemos música (¿te parece?)". A 吧 lo desmontaremos con lupa en el S-19.',
-          'Tip del Overseer: aprende cada bloque como si fuera UNA palabra nueva — 发短信 entera, no 发 + 短信. El oído chino los procesa fundidos, y el tuyo debería imitarlo.',
+          '发短信, 上网 y 看照片 son combinaciones frecuentes de verbo y objeto: aprende su significado como conjunto. Algunas combinaciones permiten insertar aspecto o clasificador: 发了短信, 发了一条短信. El contexto también puede dejar implícito el objeto, así que 发 no es siempre imposible por sí solo.',
+          'Como modelo inicial, practica el objeto explícito: 发短信 = mandar mensajes; 看照片 = mirar fotos; 发照片 = enviar fotos. Eso ayuda a que el interlocutor entienda qué haces.',
+          'El sector regala dos recursos de bolsillo: 好玩 (hǎowán, "divertido") para juegos y planes, y 吧, que aquí suaviza una propuesta: 我们听音乐吧 = "escuchemos música, ¿te parece?".',
+          'Tip del Overseer: aprende estas colocaciones junto con su objeto habitual; luego podrás añadir 了, un clasificador u otra información cuando la frase lo requiera.',
         ], [
           ['我们听音乐吧。', 'wǒmen tīng yīnyuè ba.', 'Escuchemos música.'],
           ['他每天上网。', 'tā měitiān shàngwǎng.', 'Se conecta todos los días.'],

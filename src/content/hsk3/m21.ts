@@ -77,8 +77,8 @@ export const m21: VaultModule = {
       [
         grammar('n-ba-ba', '把: la partícula que maneja el objeto', [
           '把 (bǎ) hace algo muy chino: COGE EL OBJETO y lo adelanta, colocándolo ANTES del verbo. El molde: S + 把 + OBJETO + VERBO + remate. 我把窗户关了 es literalmente "yo, a la ventana, la cerré". El objeto pasa a primer plano porque le va a PASAR algo: se cierra, se mueve, se rompe, se arregla.',
-          'La regla de oro: 把 solo entra cuando el objeto CAMBIA o SE MUEVE — cuando la acción le deja marca. 关窗户 = "cerrar ventanas" en abstracto; 我把窗户关了 = "ESA ventana ahora está cerrada". Por eso los sentimientos no lo aceptan: ✗我把喜欢 — gustar no deja marcas — · ✓我喜欢. Los estados de ánimo viajan sin 把.',
-          'Y fíjate: tras el verbo, 把 SIEMPRE pide un remate (了, un complemento de resultado, un lugar…): ✗我把窗户关 se queda cojo, como un informe sin firma. La frase con 把 anuncia consecuencias: hay que certificarlas.',
+          'Una pauta útil: 把 suele presentar un objeto concreto o identificable sobre el que recae la acción, a menudo con un resultado o cambio relevante. 关窗户 = "cerrar ventanas" en abstracto; 我把窗户关了 = "he cerrado la ventana". No es una regla literal de "mover/cambiar": lo importante es cómo se trata el objeto. Los verbos de emoción, como 喜欢, normalmente no llevan un objeto dispuesto con 把: ✓我喜欢这本书.',
+          'En este patrón, el verbo suele ir seguido de información que completa la acción: 了, un complemento de resultado/dirección, una ubicación u otro elemento pertinente. Por eso 我把窗户关了 funciona como ejemplo básico, pero no conviertas una sola forma de cierre en regla absoluta para todos los usos de 把.',
           'Ojo al doble oficio del carácter: este 把 es pura GRAMÁTICA, una partícula de manejo. "Coger" con las manos es 拿 (S-18). Mismo trazado, distinto uniforme: aquí 把 no se toca, se usa.',
           'Tip del Overseer: ¿la acción le hace algo a un objeto concreto y queda certificada (了, 完, 在+lugar)? Entonces 把 te está esperando. ¿Es un sentimiento o algo vago? Ni se te ocurra, morador.',
         ], [

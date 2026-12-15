@@ -52,11 +52,11 @@ export const m19e: VaultModule = {
       ],
       [
         grammar('n-ke-neng-yao', '会 · 可以 · 可能 · 要: el panel del poder', [
-          'Cuatro maneras de "poder" y ninguna es intercambiable. El chino las reparte en las casillas de un panel: 会 (huì, S-08) es la HABILIDAD aprendida — ¿sabes hacerlo? · 可以 (kěyǐ) es el PERMISO — ¿te dejan? · 可能 (kěnéng) es la PROBABILIDAD — ¿sucederá? · 要 (yào) es la VOLUNTAD — ¿lo quieres?',
-          'El mapa con ejemplos: 我会说中文 = "sé hablar chino" (lo aprendí: es mío). 你可以去北京 = "puedes ir a Pekín" (la puerta está abierta, nadie te lo prohíbe). 明天可能下雨 = "mañana quizás llueva" (decide el cielo: 50/50). 我要喝水 = "quiero beber agua" (la decisión sale de ti).',
-          'El error número uno del sector: pedirle permiso a la suerte. ✗明天可以下雨 — la lluvia no rellena formularios. Para lo que escapa a tu control solo hay una casilla: 可能. Y al revés, 可以 es social: si la pregunta es "¿me dejas?", la respuesta es 可以 (o no).',
-          '要 vive dos vidas: QUERER (deseo: 我要喝水) e IR A (futuro inmediato: 我要走了 = "me voy ya"). La frontera es fina porque el deseo de hoy es el plan del siguiente minuto. Pista para no fallar: 要 siempre mira hacia ADELANTE — jamás cuenta lo que ya pasó.',
-          'Fíjate en el par sonoro: kěyǐ y kěnéng comparten el mismo kě antes de bifurcarse en permiso (yǐ) o probabilidad (néng). Tip del Overseer: antes de elegir, pregúntate ¿quién manda? Mandas tú → 要; manda la norma → 可以; manda el azar → 可能; manda tu entrenamiento → 会.',
+          'No hay cuatro formas totalmente intercambiables de "poder"; sus usos se solapan. 会 (huì, S-08) expresa a menudo una habilidad aprendida y también puede indicar una predicción. 能 (néng, S-08) expresa capacidad o posibilidad dadas ciertas condiciones. 可以 (kěyǐ) se usa mucho para permiso o factibilidad. 可能 (kěnéng) indica probabilidad. 要 (yào) puede expresar deseo, necesidad o una acción inminente.',
+          'Ejemplos: 我会说中文 = "sé hablar chino"; 我今天不能去 = "hoy no puedo ir"; 你可以坐这儿 = "puedes sentarte aquí"; 明天可能下雨 = "mañana quizá llueva"; 我要喝水 = "quiero beber agua"; 明天要下雨了 = "parece que va a llover".',
+          'Para dar un pronóstico, 可能下雨 suele ser más directo que 可以下雨. Pero 可以 no es una forma agramatical junto a 下雨: normalmente expresa permiso o posibilidad según el contexto. Elige la palabra por el significado que quieres transmitir, no solo por quién "manda".',
+          '会 y 要 también pueden hablar del futuro, con matices distintos: 明天会下雨 es una predicción; 要下雨了 indica que parece inminente; 我要走了 puede significar "me voy ya". Ninguna de estas formas tiene un único equivalente en español.',
+          'Tip del Overseer: pregúntate si hablas de habilidad, condiciones, permiso, probabilidad, deseo o inminencia. Luego elige 会, 能, 可以, 可能 o 要 según contexto.',
         ], [
           ['我会说中文。', 'wǒ huì shuō zhōngwén.', 'Sé hablar chino.'],
           ['你可以去北京。', 'nǐ kěyǐ qù Běijīng.', 'Puedes ir a Pekín.'],
@@ -130,22 +130,40 @@ export const m19e: VaultModule = {
         ...drill('w-tiao-wu'),
         ...drill('w-ti1'),
         ...drill('w-da-lan-qiu'),
-        ...drill('w-huan-ying'),
-        ...drill('w-fei-chang'),
         noteStep('n-ye-yu'),
-        build('欢迎大家！我们唱歌跳舞。', 'huānyíng dàjiā! wǒmen chàng gē tiào wǔ.', '¡Bienvenidos todos! Cantamos y bailamos.'),
+        build('我们唱歌跳舞。', 'wǒmen chàng gē tiào wǔ.', 'Cantamos y bailamos.'),
       ],
       [
         grammar('n-ye-yu', 'Los pasatiempos: máquinas V+O y la escalera de intensidad', [
-          'Los hobbies chinos son máquinas V+O: verbo + objeto pegados. 唱歌 (cantar-canción), 跳舞 (bailar-danza), 打篮球 (golpear-baloncesto, "jugar al baloncesto"). El verbo lo decide el juego: 打 (dǎ) manda en los juegos de manos, y 踢 (tī) en todo lo que va con el pie — 踢足球 (tī zúqiú) = jugar al fútbol. No se "juega" al baloncesto: se golpea.',
-          '欢迎 (huānyíng) es la bienvenida en acción: 欢迎 + persona. 欢迎大家！ = "¡bienvenidos todos!" — el saludo oficial cada vez que la puerta del refugio se abre. Con destinatario único: 欢迎你 = "te damos la bienvenida".',
-          '非常 (fēicháng) es el "extremadamente": el turbo del curso. La escalera completa de intensidad: 很 (muy, el neutro de andar por casa) < 非常 (extremadamente) < 太…了 (¡demasiado!, la exclamación del S-21). 他非常喜欢唱歌 = "le encanta cantar": 很 se queda corto, 太…了 ya es grito; 非常 enfatiza sin perder la compostura.',
-          'Y el molde de fiesta: 欢迎大家！我们唱歌跳舞。 — dos máquinas V+O en serie, sin "y" entre ellas: el chino apila acciones como latas en la despensa. Añade 我们 delante y 吧 detrás — 我们一起跳舞吧 — y el plan de noche del refugio queda cerrado.',
-          'Tip del Overseer: ¿cuánto te gusta? 很 si es normal, 非常 si es mucho, 太…了 si no cabes en ti. ¿Y la propuesta? 我们一起唱歌吧。',
+          'Varios pasatiempos se expresan con combinaciones frecuentes de verbo + objeto: 唱歌 (cantar canciones), 跳舞 (bailar) y 打篮球 (jugar al baloncesto).',
+          'El verbo depende de la actividad: 打篮球 se forma con 打; para fútbol se dice 踢足球. Aprende la colocación completa y practica: 我们唱歌跳舞 = "cantamos y bailamos".',
         ], [
-          ['欢迎大家！我们唱歌跳舞。', 'huānyíng dàjiā! wǒmen chàng gē tiào wǔ.', '¡Bienvenidos todos! Cantamos y bailamos.'],
+          ['我们唱歌跳舞。', 'wǒmen chàng gē tiào wǔ.', 'Cantamos y bailamos.'],
+          ['他打篮球。', 'tā dǎ lánqiú.', 'Él juega al baloncesto.'],
+        ]),
+      ],
+    ),
+    lesson(
+      'm19e-l4b',
+      'Bienvenida y énfasis',
+      'vocab',
+      [
+        ...drill('w-huan-ying'),
+        ...drill('w-fei-chang'),
+        noteStep('n-huanying'),
+        build('欢迎大家！', 'huānyíng dàjiā.', '¡Bienvenidos todos!'),
+        build('他非常喜欢唱歌。', 'tā fēicháng xǐhuan chàng gē.', 'Le encanta cantar.'),
+        build('我们一起跳舞吧。', 'wǒmen yìqǐ tiào wǔ ba.', 'Bailemos juntos, ¿vale?'),
+      ],
+      [
+        grammar('n-huanying', '欢迎 y 非常', [
+          '欢迎 (huānyíng) significa dar la bienvenida: 欢迎 + persona o grupo. 欢迎大家 = "bienvenidos todos".',
+          '非常 (fēicháng) significa "muy / sumamente" y refuerza el grado: 他非常喜欢唱歌 = "le encanta cantar". El matiz depende de la frase.',
+          'Para una propuesta suave, 吧 puede aparecer al final: 我们一起跳舞吧 = "bailemos juntos, ¿vale?".',
+        ], [
+          ['欢迎大家！', 'huānyíng dàjiā.', '¡Bienvenidos todos!'],
           ['他非常喜欢唱歌。', 'tā fēicháng xǐhuan chàng gē.', 'Le encanta cantar.'],
-          ['我们一起跳舞吧。', 'wǒmen yìqǐ tiào wǔ ba.', 'Bailamos juntos, ¿vale?'],
+          ['我们一起跳舞吧。', 'wǒmen yìqǐ tiào wǔ ba.', 'Bailemos juntos, ¿vale?'],
         ]),
       ],
     ),

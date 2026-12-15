@@ -18,19 +18,21 @@ CALIBRANDO TONOS (4/4).............. OK
 ABRIENDO LA PUERTA DEL REFUGIO 101..
 ```
 
-## Qué tiene hoy (v3.0) — HSK 0–3 COMPLETO
+## Estado del curso — alineación hacia HSK 3.0
 
-- **Sector 0 (HSK 0):** tonos, fonética y pinyin antes de hablar.
-- **Sectores 1–12 (HSK 1 completo):** saludos, identidad, números, familia, lugares, comida,
-  tiempo, rutina, cualidades, ciudad y preguntas — **las 150 palabras oficiales del HSK 1**
-  (verificado por test contra la lista oficial).
-- **Sectores 13–27 (HSK 2 completo):** la gran partícula **了** (explicada como cambio de estado,
-  no como "pasado"), posiciones, comida, gente, comparaciones con **比**, dar/tomar con **V+到**,
-  tecnología, direcciones con deixis **V+来/V+去**, conectores **因为...所以**, la experiencia
-  con **V+过**… y los sectores de refuerzo que cierran **todas las palabras oficiales del HSK 2**:
-  familia ampliada, tiempo y cifras, salud, viajes y los modales (会/可以/可能/要, 着, 让).
-- **Sectores 28+ (HSK 3):** el complemento de resultado y la partícula **把**, el cuerpo y las
-  sensaciones, las estaciones — y el resto del nivel 3 en camino.
+- **Sector 0:** fundamentos de tonos, fonética y pinyin.
+- **Sectores 1–38:** curso existente organizado con la secuencia y listas léxicas del HSK 2.0.
+  Es una base y material puente aprovechable; **no equivale a completar los niveles actuales del
+  HSK 3.0 ni constituye preparación integral de examen**.
+- **Criterio para contenido nuevo:** acercarnos al syllabus vigente del CTI HSK 3.0 (edición 2025,
+  implantada en 2026), ampliando progresivamente tareas, input conectado, caracteres y producción.
+  Ver [política de alineación HSK](docs/hsk-alignment.md).
+- **Gramática ya trabajada:** **了**, posiciones, comida, gente, comparaciones con **比**, dar/tomar
+  con **V+到**, tecnología, direcciones con deixis **V+来/V+去**, conectores **因为...所以** y
+  experiencia con **V+过**; los sectores de refuerzo amplían familia, tiempo, salud y viajes.
+- **Sectores 28–38 (tramo legado HSK 2.0):** complementos de resultado, **把**, cuerpo,
+  conectores, clasificadores y temas abstractos; material de transición, no cobertura completa
+  de un nivel HSK 3.0.
 - **📻 Radio del Refugio:** escucha pura con las frases que ya has aprendido — boletines por
   sector, transcripción de emisiones (dictado de frase completa), el programa de tonos y
   **🎭 diálogos** con retos por línea.
@@ -70,9 +72,9 @@ ABRIENDO LA PUERTA DEL REFUGIO 101..
   (manuscrita y redonda) y **VFX** (Glitch y Neón, además del CRT de serie).
 - **Estadísticas del morador:** registro con XP, racha (con récord), precisión media y por
   sector, calor de actividad de 14 días y contadores varios.
-- **Tests automatizados** (Vitest) de pinyin, SRS, retos, la integridad completa del curso
-  y la **cobertura de las listas oficiales HSK 1–3** (ninguna palabra oficial puede quedarse
-  fuera), corriendo en CI en cada push.
+- **Tests automatizados** (Vitest) de pinyin, SRS, retos, integridad del curso y menciones del
+  vocabulario de las listas heredadas HSK 2.0. Esa prueba de corpus no acredita que cada palabra
+  esté enseñada ni mide la cobertura del HSK 3.0; corre en CI en cada push.
 - Cero backend, cero binarios en el repo, licencia **MIT**.
 
 ## Arranque rápido
@@ -160,27 +162,16 @@ service cloud.firestore {
 ## Estructura del aprendizaje
 
 ```
-S-00 Protocolo de Iniciación  ── tonos, sonidos y pinyin en acción
-S-01 Primer Contacto          ── 你好， ¿cómo estás?, cortesía
-S-02 Identidad                ── nombres, países, posesión con 的
-S-03 Números                  ── contar, precios, teléfono y edad
-S-04 Familia                  ── los tuyos, tener (有)， plurales con 们
-S-05 Lugares                  ── estar en (在)， este/ese, ¿dónde?
-S-06 Comida y bebida          ── 我想喝茶 y el comedor del refugio
-S-07 Tiempo                   ── hoy/mañana, fechas, horas y 两点半
-S-08 Rutina                   ── verbos sin conjugación, 会/能， 我在学习
-S-09 Cualidades               ── adjetivos-como-verbo, estados y gustos
-S-10 Auditoría Final          ── el dictado del Overseer + certificado HSK 1
-S-11 El Tiempo y 了           ── 了 como CAMBIO, 正在, planes y antes/después
-S-12 Casa y Posiciones        ── habitaciones, 旁边/前面/后面
-S-13 Mesa del Comedor         ── comidas del día, sabores 甜/酸
-S-14 Gente del Refugio        ── 男/女， oficios y las palabras del idioma
-S-15 Comparar y Describir     ── opuestos en pareja, colores y la báscula 比
-S-16 Dar y Tomar              ── 给 (persona primero), V+到 = misión cumplida
-S-17 Mundo y Tecnología       ── 用手机发短信 y la vida digital
-S-18 Rutas y Movimiento      ── V+来/V+去 (aquí/allá), 一直走，然后左拐
-S-19 Opiniones del Overseer   ── 因为...所以， 还是, 太...了， 越来越
-S-20 El Idioma + Final        ── 声调/拼音/汉字/语法 y el certificado HSK 2
+S-00      Protocolo de Iniciación ── tonos, sonidos y pinyin
+S-01..09  Fundamentos históricos   ── saludos, identidad, números, familia, lugares,
+                                     comida, tiempo, rutina y cualidades
+S-10..12  Refuerzo y cierre        ── ciudad, preguntas y repaso de fundamentos
+S-13..21  Ruta histórica HSK 2.0   ── tiempo/了, casa, comida, gente, comparación,
+                                     transporte, tecnología, direcciones y opiniones
+S-22..26  Refuerzos HSK 2.0        ── familia, cifras, salud, viajes y modales
+S-27      Cierre HSK 2.0           ── idioma y experiencia con 过 (sin certificación)
+S-28..38  Tramo heredado HSK 2.0   ── resultados, cuerpo, ciudad, conectores y temas
+                                     abstractos; material puente hacia HSK 3.0
 ```
 
 Cada sector termina con una **Auditoría** que consolida todo antes de abrir la siguiente puerta.
@@ -191,10 +182,17 @@ apps como HelloChinese.
 ## Desarrollo y roadmap
 
 - Cómo se añade contenido (palabras, lecciones, módulos nuevos): ver **AGENTS.md**.
-- Próximos sectores: **S-07 Tiempo**, **S-08 Rutina (verbos)**, **S-09 Cualidades** y
-  **S-10 Auditoría final** — con eso se completa el HSK 1 (~150 palabras).
-- Ideas en la nevera: mini-diálogos con huecos (reto `dialog`), misión diaria mejorada,
-  HSK 3, estadísticas con gráficas.
+- Estándar objetivo para contenido nuevo: **CTI HSK 3.0 (syllabus 2025, implantado en 2026)**;
+  revisar [la política de alineación](docs/hsk-alignment.md). El contenido actual sigue la ruta
+  léxica histórica HSK 2.0 y no equivale a completar niveles actuales ni a preparación integral.
+- **Siguiente paso HSK 4:** crear primero un mapa verificable del syllabus CTI HSK 3.0, detectar
+  huecos en la ruta heredada y construir un puente con input conectado y producción guiada. No usar
+  `old-4.json` como lista del HSK 4 vigente. La secuencia de trabajo está en
+  [docs/hsk-alignment.md](docs/hsk-alignment.md).
+- **Iteración futura de tarjetas reversibles:** elegir su ubicación (Repaso, Archivo o modo de
+  estudio), permitir Hanzi/pinyin/ambos por delante y filtros por todo/nivel/sector/lección; al
+  volver la tarjeta, revelar traducción, audio y contexto disponible. La integración con SRS se
+  decidirá antes de implementarla. No forma parte de esta iteración.
 
 ## Créditos
 

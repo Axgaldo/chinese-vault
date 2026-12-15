@@ -86,19 +86,28 @@ export const m2: VaultModule = {
     ),
     lesson(
       'm2-l3',
-      'De dónde eres',
+      'País y nacionalidad',
       'vocab',
       [
         ...practice('w-wo3'),
         ...drill('w-ren2'),
         ...drill('w-zhong-guo'),
         ...drill('w-xi-ban-ya'),
+        build('我是西班牙人。', 'wǒ shì Xībānyá rén.', 'Soy español.'),
+        build('你是中国人吗？', 'nǐ shì Zhōngguó rén ma?', '¿Eres chino?'),
+      ],
+    ),
+    lesson(
+      'm2-l3b',
+      'Nombres y amistad',
+      'vocab',
+      [
         ...drill('w-xian-sheng'),
         ...drill('w-xiao-jie'),
         ...drill('w-peng-you'),
         ...drill('w-de5'),
         noteStep('n-de5'),
-        build('我的名字是安东。', 'wǒ de míngzi shì Āndōng.', 'Mi nombre es Antonio.'),
+        build('我的名字是安东。', 'wǒ de míngzi shì Āndōng.', 'Me llamo Antonio.'),
         build('他是我的朋友。', 'tā shì wǒ de péngyou.', 'Él es mi amigo.'),
       ],
       [

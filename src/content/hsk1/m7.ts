@@ -49,11 +49,11 @@ export const m7: VaultModule = {
       [
         grammar('n-shijian', 'Las palabras de tiempo van delante', [
           'Las palabras de tiempo (今天, 明天, 昨天, 现在…) van ANTES del verbo o al principio de la frase. El chino dice "hoy voy a la escuela" (我今天去学校); el español dice "voy hoy". Mismo mensaje, otro orden.',
-          'Cambia la palabra y cambia el día: 明天我去学校 = "mañana voy", 昨天他去商店 = "ayer fue a la tienda". El verbo no cambia de forma NUNCA: el tiempo lo marca la palabra, no el verbo.',
+          'Cambia la palabra y cambia el día: 明天我去学校 = "mañana voy"; 昨天他去了商店 = "ayer fue a la tienda". El verbo no se conjuga para pasado o futuro. Para presentar una acción realizada, es frecuente usar 了; estudiaremos sus usos con más detalle más adelante.',
           '现在 (xiànzài) = "ahora", y también abre la frase: 现在是上午 = "ahora es por la mañana". El reloj del refugio ya está en marcha; quedan las fechas del calendario.',
         ], [
           ['我今天去学校。', 'wǒ jīntiān qù xuéxiào.', 'Hoy voy a la escuela.'],
-          ['昨天他去商店。', 'zuótiān tā qù shāngdiàn.', 'Ayer fue a la tienda.'],
+          ['昨天他去了商店。', 'zuótiān tā qù le shāngdiàn.', 'Ayer fue a la tienda.'],
           ['我现在喝茶。', 'wǒ xiànzài hē chá.', 'Ahora tomo té.'],
         ]),
       ],

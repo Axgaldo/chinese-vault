@@ -57,7 +57,7 @@ y arreglos. Se muestra en inicio, barra lateral, arranque y perfil: SIEMPRE impo
 | Audio           | msedge-tts + Web Speech API | MP3 pre-generados en `public/audio` (gitignored) con fallback TTS navegador |
 | PWA             | vite-plugin-pwa 2 · **injectManifest** (SW propio `src/sw.ts`): precache del shell + audio on-demand + clic de notificaciones |
 | Lint            | ESLint 10 flat config       | `npm run lint`                              |
-| Tests           | Vitest 5 (`npm run test`)   | libs puras + integridad del curso + COBERTURA OFICIAL HSK 1-3; gate en CI y deploy |
+| Tests           | Vitest 5 (`npm run test`)   | libs puras + integridad del curso + referencias léxicas heredadas HSK 2.0; gate en CI y deploy |
 | SFX             | WebAudio procedural         | pitidos retro, sin archivos de sonido       |
 
 Node >= 20 (desarrollado con Node 26). npm como gestor.
@@ -69,7 +69,7 @@ npm install          # dependencias
 npm run dev          # http://localhost:5173
 npm run build        # tsc -b && vite build (debe pasar sin errores)
 npm run lint         # ESLint
-npm run test         # Vitest (pinyin, SRS, retos, logros, integridad del curso, cobertura oficial HSK)
+npm run test         # Vitest (pinyin, SRS, retos, logros, integridad y referencias léxicas HSK 2.0 heredadas)
 npm run audio        # genera zh + es + combinados rv que falten (ffmpeg para rv)
 npm run audio:es     # solo los MP3 españoles; los rv-* solo si ya existen los zh
 npm run audio:force  # regenera TODOS los mp3 (zh + es + rv)
@@ -92,8 +92,8 @@ src/
 │   ├── builders.ts      # helpers: e(), grammar(), lesson(), drill(), build(), match()…
 │   ├── hsk0.ts          # SECTOR 0: tonos y fonética
 │   ├── index.ts         # registro: modules, lessonById, entriesById, seenEntries…
-│   ├── official-hsk.ts  # listas oficiales HSK 1-3 (generadas; alimentan coverage.test.ts)
-│   ├── coverage.test.ts # EL GUARDIÁN: TODAS las palabras oficiales HSK 1-3 deben estar
+│   ├── official-hsk.ts  # listas legacy HSK 2.0 (generadas; alimentan coverage.test.ts)
+│   ├── coverage.test.ts # smoke test de menciones legacy; no mide aprendizaje/HSK 3.0
 │   ├── hsk1/m1…m10.ts  # SECTORES S-01 a S-09 + m9b/m9c (S-10/11 refuerzo) + m10 (S-12 auditoría)
 │   ├── hsk2/m11…m20.ts # SECTORES S-13 a S-21 + m19a-e (S-22..26 refuerzo) + m20 (S-27 auditoría)
 │   └── hsk3/m21….ts    # SECTORES S-28 en adelante (HSK 3)
@@ -141,7 +141,7 @@ src/
 scripts/generate-audio.ts  # msedge-tts zh+es → public/audio; ffmpeg crea los rv-* combinados
 scripts/lesson-audit.ts    # informe de lecciones: nuevas, pasos, bloques, builds (--strict)
 scripts/clean-audio.ts     # borra solo MP3 chinos antiguos (s-*, sin tonos); no toca es/rv
-scripts/hsk-coverage.ts    # informe: qué palabras oficiales faltan
+scripts/hsk-coverage.ts    # informe de menciones respecto a las listas legacy HSK 2.0
 scripts/gen-official-hsk.ts# regenera official-hsk.ts desde scripts/hsk-data
 public/audio/              # MP3 GENERADOS, gitignored. Regenerables siempre.
 ```
@@ -562,7 +562,21 @@ service cloud.firestore {
 - `pages/NotFoundPage.tsx`: cubre rutas hash desconocidas (`/#/loquesea`); `App.tsx` la monta en
   `*` (antes redirigía en silencio al inicio). Mantiene el estilo y el botón VOLVER AL REFUGIO.
 
-## HSK 3 (v3.0.0 — en curso)
+## Alineación HSK (política vigente)
+
+- El objetivo para contenido nuevo es aproximarse al **syllabus actual del examen CTI HSK 3.0
+  (edición 2025, implantada en 2026)**. Chinese Vault no promete ser un curso completo de preparación
+  de examen. Referencias primarias y criterios: `docs/hsk-alignment.md`.
+- Los sectores existentes `hsk1`–`hsk3` se construyeron con listas históricas de **HSK 2.0**.
+  No describirlos como niveles actuales HSK 3.0 completos ni afirmar certificación.
+- `old-1.json`–`old-4.json`, `official-hsk.ts` y `coverage.test.ts` son referencias heredadas.
+  El test actual busca menciones en el corpus mediante subcadena; no demuestra que un headword
+  esté definido, practicado como entrada o aprendido. No usarlo para declarar alineación actual.
+- Antes de crear un nivel o sector con etiqueta HSK 3.0, contrastar vocabulario, gramática,
+  caracteres y tareas comunicativas con la fuente CTI vigente. `old-4.json` no representa el HSK 4
+  actual.
+
+## Sectores históricos HSK 2.0 (v3.0.0 — terminados como corpus, no como certificación)
 
 La numeración DEFINITIVA de sectores (40 en total, se pegó al hueco de los refuerzos):
 
@@ -572,10 +586,11 @@ La numeración DEFINITIVA de sectores (40 en total, se pegó al hueco de los ref
 
 Reglas nuevas que surgieron en esta iteración (ya aplicadas, no romperlas):
 
-1. **COBERTURA OFICIAL**: `src/content/official-hsk.ts` (generado de la fuente MIT
-   `scripts/hsk-data/old-{1,2,3}.json`) alimenta `src/content/coverage.test.ts` — TODAS las
-   palabras oficiales HSK 1-3 deben aparecer en el corpus (fichas, builds, ejemplos o diálogos).
-   Al añadir palabras: `npx tsx scripts/hsk-coverage.ts` dice qué faltan.
+1. **REFERENCIA LÉXICA LEGACY**: `src/content/official-hsk.ts` (generado de la fuente MIT
+   `scripts/hsk-data/old-{1,2,3}.json`) alimenta `src/content/coverage.test.ts`. La prueba busca
+   subcadenas en el corpus HSK 2.0 y no demuestra que un término sea una ficha enseñada ni que se
+   domine. No usarla como cobertura HSK 3.0. `npx tsx scripts/hsk-coverage.ts` informa sobre esa
+   referencia histórica.
 2. **Referencias de sector en prosa**: al renumerar, los apuntes citan "S-XX" — si se mueve un
    módulo, actualizar las citas (busca `S-1\d` en el contenido).
 3. **Ids homófonos**: cuando dos palabras comparten pinyin, el id se desambigua con sufijo
@@ -584,10 +599,10 @@ Reglas nuevas que surgieron en esta iteración (ya aplicadas, no romperlas):
    homófonos perfectos compartirían MP3.
 4. **Renumeración/archivos con hanzi**: NUNCA `Set-Content -Encoding UTF8` de PowerShell 5.1
    (mojibake doble). Usar Node/tsx (`scripts/renumber-sectors.ts` como patrón) o el edit tool.
-5. Los sectores HSK 3 restantes m24-m31 están pautados en `scripts/check-hsk3-buckets.ts`
-   (reparto palabra↔sector verificado contra la lista oficial).
+5. La distribución histórica de m24-m31 está pautada en `scripts/check-hsk3-buckets.ts`;
+   sus listas son las del antiguo HSK 2.0 y no certifican cobertura del syllabus CTI vigente.
 
-## Radio del Refugio 📻 y HSK 2 (v2.0.0)
+## Radio del Refugio 📻 y curso histórico HSK 2.0 (v2.0.0)
 
 - **Radio** (`lib/radio.ts` + `pages/RadioPage.tsx`, ruta `/radio`, NavBar 6 pestañas):
   programas generados desde el contenido COMPLETADO (nunca suena algo no visto):
@@ -609,29 +624,37 @@ Reglas nuevas que surgieron en esta iteración (ya aplicadas, no romperlas):
   más de una traducción y el hash las separa) = 1.389 MP3 españoles; además 875 combinados `rv-*`.
   Se generan en CI, no se commitean y el SW los cachea on-demand. `clean-audio.ts` ignora
   `es-*`/`rv-*` (si no, borraría cientos de archivos).
-- **HSK 2** (`content/hsk2/m11..m20.ts`, sectores S-11 a S-20, ~130 palabras nuevas):
+- **HSK 2.0 histórico** (`content/hsk2/m11..m20.ts`, sectores S-13 a S-27):
   la gramática va EXPLICADA con profundidad ("el error número uno…", contrastes ✗/✓,
   "Tip del Overseer"): 了 como CAMBIO (no "pasado"), 正在, V+到 (resultado logrado),
   V+来/V+去 (deixis), 比, 有点儿, 因为...所以, 还是, 太...了, 越来越, V+过 (experiencia).
-  El sector m20 cierra con la "auditoría final HSK 2" y el certificado del Overseer.
-- `VaultModule.hsk` ahora es `0 | 1 | 2`: para HSK 3 ampliar el union y el test de integridad.
+  El sector m20 cierra la ruta histórica HSK 2.0; el hito no es una certificación oficial.
+- `VaultModule.hsk` usa `0 | 1 | 2 | 3` como etiquetas internas de la secuencia heredada; no deben
+  confundirse con niveles verificados del syllabus HSK 3.0 vigente.
 
 ## Roadmap (siguientes sesiones)
 
-**HSK 1 COMPLETO** (S-00 → S-12, las 150 palabras oficiales, 40 lecciones).
-**HSK 2 COMPLETO** (S-13 → S-27, TODAS las palabras oficiales del nivel, 62 lecciones).
-**HSK 3 COMPLETO** (S-28 → S-38, las 298 palabras oficiales, ~60 lecciones) — verificado por
-`coverage.test.ts` contra la lista oficial HSK 2.0: ninguna palabra de los niveles 1-3 puede
-quedarse fuera del curso.
+Curso histórico construido alrededor de los vocabularios HSK 2.0 (S-00 a S-38); es una base útil,
+pero no una afirmación de que los niveles actuales HSK 3.0 estén completos.
 
-Hecho en v3.0.0: refuerzos HSK1 (ciudad, preguntas) y HSK2 (familia ampliada, cifras, salud,
-viajes, modales) que cierran las listas oficiales; HSK 3 completo con 把, complementos de
-resultado, 被, 得/地, conectores (虽然/如果/又/一边), clasificadores finos y las ideas abstractas.
+Siguientes prioridades pedagógicas:
 
-Features candidatas: misión diaria de caravana mejorada, tienda con más temas,
-exportar/importar progreso (JSON), HSK 4, modo escritura de caracteres (trazos),
-estadísticas con gráficas, PWA iOS pulida, **dictado de frases** y **SRS de frases**
-(examen puntuado).
+1. Mantener el syllabus CTI HSK 3.0 (edición 2025, implantada en 2026) como objetivo documentado.
+   Ver `docs/hsk-alignment.md`.
+2. Descargar/verificar el inventario oficial de vocabulario, gramática, caracteres y tareas; registrar
+   versión/procedencia y mapear cada entrada existente como enseñada, contextual, ausente o fuera de
+   alcance. La prueba legacy HSK 2.0 no es evidencia de dominio.
+3. Crear primero un puente con los huecos HSK 3.0 de niveles 1–3 necesarios para avanzar, y después
+   diseñar HSK 4 con objetivos por unidad, vocabulario reciclado, textos/diálogos más conectados y
+   producción guiada. No usar `old-4.json` como lista actual ni llamar “completo” al tramo legado.
+4. Auditar idioma con revisión competente en mandarín, ejecutar `npm run audio`, `npm run test`,
+   `npm run lint` y `npm run build`.
+
+Iteración futura de tarjetas reversibles (NO implementar con las correcciones actuales): decidir
+primero si viven en Archivo, Repaso o un modo de estudio; front aleatorio Hanzi/pinyin/ambos, back con
+traducción/audio/contexto y filtros todo/nivel HSK 3.0/sector/lección. Acordar expresamente antes si
+alimentan el SRS; no alterar intervalos ni progreso por defecto. Tamaño de sesión configurable y sin
+repetir hasta agotar la bolsa seleccionada.
 
 ## Notas de entorno conocidas
 

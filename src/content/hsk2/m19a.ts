@@ -50,7 +50,7 @@ export const m19a: VaultModule = {
       ],
       [
         grammar('n-xiong-di', '哥哥 y 弟弟: la edad manda en la familia', [
-          'El español despacha a todos los hijos de tus padres con UNA palabra: "hermano". El chino no deja lugar a la vaguedad: corta la hermandad POR EDAD. 哥哥 (gēge) = hermano MAYOR; 弟弟 (dìdi) = hermano MENOR. No existe "mi hermano" sin matiz: al presentar tu familia, declaras QUÉ hermano es. El registro del refugio quiere precisión de censo.',
+          'El chino suele especificar la edad relativa en la familia: 哥哥 (gēge) = hermano mayor; 弟弟 (dìdi) = hermano menor. 兄弟 también puede referirse a hermanos en general o a hermanos varones; el contexto decide si hace falta concretar.',
           'Con las hermanas, el mismo corte: 姐姐 (jiějie) = hermana mayor; 妹妹 (mèimei) = hermana menor. Donde el español archiva dos fichas, el chino archiva cuatro: cada hermano y cada hermana viaja con su edad a cuestas. Y ojo: la edad es RELATIVA A TI — tu 哥哥 puede ser el pequeño de su promoción; para ti sigue siendo 哥哥.',
           'Bonus de posesión: con la familia cercana, el 的 del S-02 se suele OMITIR. 我哥哥 ("mi hermano mayor") suena natural y de morador; 我的哥哥 no está mal, pero suena a expediente burocrático. Con lo que NO es familia, el 的 vuelve a su puesto: 我的狗 = "mi perro". La familia es tan cercana que hasta la gramática la trata de tú.',
           'Estas fichas también trabajan como TRATAMIENTO: en la superficie, un desconocido algo mayor que tú es 哥哥 o 姐姐 por pura cortesía. No hay parentesco: hay protocolo. Así se las gasta el yermo.',
@@ -99,12 +99,10 @@ export const m19a: VaultModule = {
         ...drill('w-jie-shao'),
         ...drill('w-sheng-ri'),
         ...drill('w-kuai-le'),
-        ...drill('w-shou-biao'),
-        ...drill('w-bao-zhi'),
         noteStep('n-shengri'),
         build('今天是我弟弟的生日。', 'jīntiān shì wǒ dìdi de shēngrì.', 'Hoy es el cumpleaños de mi hermano pequeño.'),
         build('弟弟，生日快乐！', 'dìdi, shēngrì kuàilè!', '¡Hermano pequeño, feliz cumpleaños!'),
-        build('我送哥哥一块手表。', 'wǒ sòng gēge yí kuài shǒubiǎo.', 'Le regalo un reloj a mi hermano mayor.'),
+        build('你姓什么？', 'nǐ xìng shénme?', '¿Cómo te apellidas?'),
       ],
       [
         grammar('n-shengri', '生日快乐 y el protocolo del apellido', [
@@ -118,6 +116,27 @@ export const m19a: VaultModule = {
           ['弟弟，生日快乐！', 'dìdi, shēngrì kuàilè!', '¡Hermano pequeño, feliz cumpleaños!'],
           ['你姓什么？', 'nǐ xìng shénme?', '¿Cómo te apellidas?'],
           ['我姓王。', 'wǒ xìng Wáng.', 'Me apellido Wang. (王 = un apellido muy común)'],
+        ]),
+      ],
+    ),
+    lesson(
+      'm19a-l3b',
+      'Relojes y periódicos',
+      'vocab',
+      [
+        ...drill('w-shou-biao'),
+        ...drill('w-bao-zhi'),
+        noteStep('n-shoubiao'),
+        build('我送哥哥一块手表。', 'wǒ sòng gēge yí kuài shǒubiǎo.', 'Le regalo un reloj a mi hermano mayor.'),
+        build('爸爸在看报纸。', 'bàba zài kàn bàozhǐ.', 'Papá está leyendo el periódico.'),
+      ],
+      [
+        grammar('n-shoubiao', '手表 y 报纸: objetos cotidianos', [
+          '手表 (shǒubiǎo) es un reloj de pulsera y 报纸 (bàozhǐ), un periódico. Para decir que alguien lo lee, usa 看: 爸爸在看报纸.',
+          'Los clasificadores dependen del objeto: 一块手表 (un reloj) y 一份报纸 (un ejemplar de periódico).',
+        ], [
+          ['我送哥哥一块手表。', 'wǒ sòng gēge yí kuài shǒubiǎo.', 'Le regalo un reloj a mi hermano mayor.'],
+          ['爸爸在看报纸。', 'bàba zài kàn bàozhǐ.', 'Papá está leyendo el periódico.'],
         ]),
       ],
     ),

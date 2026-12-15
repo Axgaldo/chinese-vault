@@ -45,7 +45,7 @@ export const m19: VaultModule = {
       [
         grammar('n-yinwei-suoyi', '因为...所以...: la lógica entre paréntesis', [
           'El español dice la causa con UNA palabra colgada al final: "no tomo té PORQUE estoy ocupado". El chino abre y cierra la lógica con DOS: 因为 (yīnwèi) marca la causa, 所以 (suǒyǐ) marca la consecuencia. 因为今天很忙，所以我不喝茶. Son los paréntesis del razonamiento: la chispa entra, el fuego sale.',
-          'El error número uno: invertir el molde → ✗所以今天很忙，因为我不喝茶. La consecuencia NUNCA abre la frase: 因为 enciende, 所以 responde. Causa y efecto siguen el orden del tiempo: primero la chispa, después el fuego.',
+          'El orden más claro para aprender el par completo es 因为 + causa, 所以 + consecuencia. Pero 所以 también puede abrir una conclusión o una respuesta cuando la causa ya se ha dicho: 今天很忙，所以我不喝茶. No intercambies las dos conjunciones dentro de una misma cláusula como si fueran sinónimos.',
           'En el habla casual puedes soltar cualquiera de las dos mitades: 因为今天很忙，我不喝茶 o 今天很忙，所以我不喝茶. Pero la forma completa es la estándar y la que firma el Overseer en sus informes: en chino formal, los paréntesis se cierran.',
           'El contraataque es 但是 (dànshì, "pero"): entra cuando la realidad no obedece al plan — 我想喝茶，但是没有茶 ("quería té, pero no hay"). 因为...所以 conecta causa y efecto; 但是 conecta deseo y obstáculo. Tres conectores, tres engranajes distintos.',
           'Tip del Overseer: construye primero el par completo 因为...所以... y luego decide qué mitad soltar. Los razonamientos completos se auditan mejor que los recortados.',
@@ -63,24 +63,46 @@ export const m19: VaultModule = {
       [
         ...drill('w-hai-shi'),
         ...drill('w-tai4'),
-        ...drill('w-zhen1'),
-        ...drill('w-zui4'),
-        ...drill('w-te-bie'),
         ...drill('w-ka-fei'),
         noteStep('n-haishi'),
         build('咖啡还是茶？', 'kāfēi háishì chá?', '¿Café o té?'),
         build('今天太热了！', 'jīntiān tài rè le!', '¡Hoy hace demasiado calor!'),
       ],
       [
-        grammar('n-haishi', '还是: la "o" que solo pregunta', [
-          '还是 (háishì) es la "o" de las preguntas de elección cerrada: presentas un menú y obligas a elegir — 咖啡还是茶？ = "¿café o té?". Quien responde escoge UNA casilla del menú, no las dos: 茶，谢谢.',
-          'La señal para no fallar: si puedes insertar "¿cuál?" en la frase → 还是. ¿Quieres tomar té o café? → 你想喝茶还是咖啡？ Si la frase NO espera respuesta, 还是 no es tu palabra: en frases afirmativas normales el "o" va por otro camino — lo verás a su tiempo. Usar 还是 en una frase normal suena a pregunta cuando no lo es: ✗我喝茶还是咖啡 (te oirán responder).',
+        grammar('n-haishi', '还是: elección y continuidad', [
+          'En preguntas de elección, 还是 (háishì) une opciones: 咖啡还是茶？ = "¿café o té?". La respuesta elige una: 茶，谢谢.',
+          '还是 también significa "todavía / seguir" en una afirmación: 我还是喜欢茶 = "todavía me gusta el té". Para unir alternativas en una afirmación suele usarse 或者: 我喝茶或者咖啡. El contexto y la estructura determinan la lectura.',
           'El menú puede crecer con verbos completos: 你去还是我去？ = "¿vas tú o voy yo?". Es la frase del que delega la misión, y en el refugio funciona igual que en la superficie.',
-          'Tip del Overseer: 还是 convierte cualquier lista en un menú. Si tu frase no espera respuesta, no es tu "o".',
+          'Tip del Overseer: reconoce la estructura: como conector de elección, 还是 suele aparecer en preguntas; como adverbio, puede significar "todavía".',
         ], [
           ['咖啡还是茶？', 'kāfēi háishì chá?', '¿Café o té?'],
           ['你想喝茶还是咖啡？', 'nǐ xiǎng hē chá háishì kāfēi?', '¿Quieres tomar té o café?'],
           ['你去还是我去？', 'nǐ qù háishì wǒ qù?', '¿Vas tú o voy yo?'],
+          ['我还是喜欢茶。', 'wǒ háishì xǐhuan chá.', 'Todavía me gusta el té.'],
+        ]),
+      ],
+    ),
+    lesson(
+      'm19-l2b',
+      'Intensidad y superlativos',
+      'grammar',
+      [
+        ...drill('w-zhen1'),
+        ...drill('w-zui4'),
+        ...drill('w-te-bie'),
+        noteStep('n-tai-le'),
+        build('我真喜欢咖啡。', 'wǒ zhēn xǐhuan kāfēi.', 'Me gusta mucho el café.'),
+        build('我最喜欢咖啡。', 'wǒ zuì xǐhuan kāfēi.', 'El café es lo que más me gusta.'),
+        build('这个特别好。', 'zhè ge tèbié hǎo.', 'Esto está especialmente bien.'),
+      ],
+      [
+        grammar('n-tai-le', '真, 最 y 特别: intensidad y grado', [
+          '真 (zhēn) intensifica una valoración positiva o negativa: 真漂亮 = "muy bonito/de verdad bonito"; 他真不高兴 = "está realmente descontento". 特别 (tèbié) puede significar "especialmente" o "muy", y también "especial/particular", según la frase.',
+          '最 (zuì) expresa el grado máximo dentro de un conjunto: 我最喜欢咖啡 = "el café es lo que más me gusta". Puede haber empate o varios elementos en el grado máximo.',
+        ], [
+          ['我真喜欢咖啡。', 'wǒ zhēn xǐhuan kāfēi.', 'Me gusta mucho el café.'],
+          ['我最喜欢咖啡。', 'wǒ zuì xǐhuan kāfēi.', 'El café es lo que más me gusta.'],
+          ['这个特别好。', 'zhè ge tèbié hǎo.', 'Esto está especialmente bien.'],
         ]),
       ],
     ),
@@ -92,21 +114,18 @@ export const m19: VaultModule = {
         ...drill('w-yi-qi'),
         ...drill('w-ba5'),
         ...drill('w-yue-lai-yue'),
-        noteStep('n-tai-le'),
+        noteStep('n-yuelaiyue'),
         build('太好了！我们一起去吧！', 'tài hǎo le! wǒmen yìqǐ qù ba!', '¡Genial! ¡Vamos juntos!'),
         build('中文越来越有意思。', 'zhōngwén yuèláiyuè yǒu yìsi.', 'El chino es cada vez más interesante.'),
       ],
       [
-        grammar('n-tai-le', '太...了, 真, 最 y 越来越: el laboratorio de extremos', [
-          '太 + adjetivo + 了 es la exclamación de exceso — y es TONO-CIEGA: la misma forma sirve para celebrar o quejarse. 太好了！ = "¡qué bien!" (sorpresa positiva); 今天太热了 = "hace demasiado calor" (queja). El molde dice "demasiado"; la cara del que habla decide si es drama o fiesta.',
-          '真 (zhēn) es el "de verdad" neutro-positivo: 真漂亮！ = "¡qué bonita de verdad!". Sube el volumen sin torcer la nariz. 特别 (tèbié) apunta con lupa a UN solo blanco: 特别好 = "especialmente bueno" — no enciende toda la casa, solo la bombilla que nombra.',
-          '最 (zuì) es el superlativo exclusivo: 我最喜欢咖啡 = "lo que MÁS me gusta es el café". Solo hay un número uno — 最 no admite compañía en la cima del podio.',
-          'Y la joya del sector: 越来越 (yuèláiyuè) es una PENDIENTE. 中文越来越有意思 = "el chino es cada vez más interesante". No compara dos cosas: trepa por el tiempo. El adjetivo no se intensifica una vez, sino continuamente — la subida está construida dentro de la gramática.',
-          'Tip del Overseer: ¿exclamación puntual? 太...了. ¿Intensidad honesta? 真. ¿Ranking? 最. ¿Evolución? 越来越. Cuatro llaves para la misma puerta: el grado.',
+        grammar('n-yuelaiyue', '越来越: un cambio que sigue creciendo', [
+          '越来越 (yuèláiyuè) expresa que algo se vuelve cada vez más… con el paso del tiempo: 中文越来越有意思 = "el chino es cada vez más interesante".',
+          'Se coloca antes de la cualidad o del verbo que cambia: 天气越来越冷 = "cada vez hace más frío". No compara necesariamente dos cosas; describe una evolución gradual.',
+          'Tip del Overseer: para comparar dos elementos usa 比; para describir un cambio progresivo en el tiempo, 越来越.',
         ], [
-          ['太好了！我们一起去吧！', 'tài hǎo le! wǒmen yìqǐ qù ba!', '¡Genial! ¡Vamos juntos!'],
           ['中文越来越有意思。', 'zhōngwén yuèláiyuè yǒu yìsi.', 'El chino es cada vez más interesante.'],
-          ['我最喜欢咖啡。', 'wǒ zuì xǐhuan kāfēi.', 'Lo que más me gusta es el café.'],
+          ['我越来越喜欢中文。', 'wǒ yuèláiyuè xǐhuan zhōngwén.', 'Cada vez me gusta más el chino.'],
         ]),
       ],
     ),

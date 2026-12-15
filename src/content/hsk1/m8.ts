@@ -55,11 +55,11 @@ export const m8: VaultModule = {
       [
         grammar('n-verbos', 'Los verbos no se conjugan', [
           'Los verbos chinos NO se conjugan: no existe "voy / iba / fui / iré". La misma sílaba 去 (qù) sirve para hoy, ayer y el año que viene. El verbo no envejece, morador.',
-          '¿De dónde sale el tiempo, entonces? Del contexto… o marcándolo con las palabras del Sector 7: 我今天去 = "hoy voy", 我明天去 = "mañana iré", 我昨天去 = "ayer fui". El reloj lo pone la frase, no el verbo.',
+          '¿De dónde sale el tiempo? Del contexto y de expresiones como 今天/明天/昨天. El verbo no se conjuga; para presentar una acción como realizada, puede aparecer 了: 我昨天去了学校 = "ayer fui a la escuela". Los usos de 了 se estudian con más detalle después.',
           '看 (kàn) funciona igual: 我看电视 = "veo la tele". Ayer fue "vi la tele" y mañana será "veré la tele"… con la misma forma. Memoria ahorrada para más vocabulario.',
         ], [
           ['我看电视。', 'wǒ kàn diànshì.', 'Veo la tele.'],
-          ['昨天他来我家。', 'zuótiān tā lái wǒ jiā.', 'Ayer vino a mi casa.'],
+          ['昨天他来我家了。', 'zuótiān tā lái wǒ jiā le.', 'Ayer vino a mi casa.'],
           ['明天我来你家。', 'míngtiān wǒ lái nǐ jiā.', 'Mañana vengo a tu casa.'],
         ]),
       ],
@@ -83,12 +83,12 @@ export const m8: VaultModule = {
       [
         grammar('n-hui-neng', '会 y 能: saber y poder', [
           '会 (huì) + verbo = SABER hacer algo, una habilidad APRENDIDA: 我会说中文 = "sé hablar chino". Vale para idiomas, cocinar, arreglar radios del refugio…',
-          '能 (néng) = PODER: capacidad del momento o permiso: 我很累，不能工作 = "estoy muy cansado, no puedo trabajar". Hoy no puedo; mañana, a ver.',
-          'Truco de bolsillo: 会 es lo que ya APRENDISTE (sabes nadar); 能 es lo que tu cuerpo —o el supervisor— te DEJA hacer ahora (puedes salir a explorar). 会 pregunta a la biblioteca; 能, al guardia.',
+          '能 (néng) expresa capacidad o posibilidad condicionada: 我很累，不能工作 = "estoy muy cansado, no puedo trabajar". Según el contexto también puede acercarse a "tener permiso"; 可以 es una forma frecuente de pedir o conceder permiso.',
+          'Truco de bolsillo: 会 suele expresar una habilidad aprendida (saber nadar); 能, capacidad o posibilidad en las circunstancias; 可以, permiso o factibilidad. El contexto decide el matiz.',
         ], [
           ['我会说中文。', 'wǒ huì shuō zhōngwén.', 'Sé hablar chino.'],
           ['我很累，不能工作。', 'wǒ hěn lèi, bù néng gōngzuò.', 'Estoy muy cansado, no puedo trabajar.'],
-          ['你能说中文吗？', 'nǐ néng shuō zhōngwén ma?', '¿Puedes hablar chino? (ahora mismo)'],
+          ['你能说中文吗？', 'nǐ néng shuō zhōngwén ma?', '¿Puedes hablar chino?'],
         ]),
       ],
     ),
@@ -107,17 +107,19 @@ export const m8: VaultModule = {
         build('我在学习。', 'wǒ zài xuéxí.', 'Estoy estudiando.'),
         build('我认识这个字。', 'wǒ rènshi zhè ge zì.', 'Reconozco este carácter.'),
         build('我们看电影。', 'wǒmen kàn diànyǐng.', 'Vemos una película.'),
+        build('我在学校学习。', 'wǒ zài xuéxiào xuéxí.', 'Estudio en la escuela.'),
       ],
       [
         grammar('n-zai-verb', '在 + verbo: acción en curso', [
           'En el Sector 5 usaste 在 + LUGAR = "estar en": 我在学校 = "estoy en la escuela". Esa 在 señala DÓNDE estás.',
           'Pero 在 delante de un VERBO marca la acción EN CURSO: 我在学习 = "estoy estudiando", ahora mismo. Es el equivalente del "estoy + -ando" español, sin tocar la forma del verbo.',
-          'El contexto decide: si detrás de 在 viene un sitio, es ubicación; si viene un verbo, es acción. 我在学校 = "estoy en la escuela"; 我在学习 = "estoy estudiando". Una sílaba, dos trabajos.',
+          'El contexto ayuda a distinguir usos: 我在学校 = "estoy en la escuela"; 我在学习 = "estoy estudiando". También puedes combinar lugar y acción: 我在学校学习 = "estudio en la escuela". Para subrayar que algo está ocurriendo ahora, existe 正在 + verbo.',
           'De propina: 认识 (rènshi) = "conocer" — a personas y a caracteres: 我认识这个字 = "reconozco este carácter". Cada 字 que entra en tu red es uno más que el refugio guarda.',
         ], [
           ['我在学习。', 'wǒ zài xuéxí.', 'Estoy estudiando.'],
           ['他在看电视。', 'tā zài kàn diànshì.', 'Está viendo la tele.'],
           ['我们在工作。', 'wǒmen zài gōngzuò.', 'Estamos trabajando.'],
+          ['我在学校学习。', 'wǒ zài xuéxiào xuéxí.', 'Estudio en la escuela.'],
         ]),
       ],
     ),

@@ -1,0 +1,47 @@
+# HSK alignment policy
+
+## Target standard
+
+Chinese Vault aims to align future course content as closely as practical with the **current CTI HSK 3.0 examination syllabus (2025 edition, implemented in 2026)**. The app is a pinyin-first learning resource that approaches the standard; it is **not** a complete exam-preparation course and must not claim certification or full syllabus coverage without a separate, verified audit.
+
+Primary references:
+
+- CTI HSK overview and current framework: <https://www.chinesetest.cn/hsk>
+- Current syllabus linked by CTI: <https://hsk.cn-bj.ufileos.com/3.0/%E6%96%B0%E7%89%88HSK%E8%80%83%E8%AF%95%E5%A4%A7%E7%BA%B21219.pdf>
+- CTI HSK 3.0 launch notice: <https://www.chinesetest.cn/news/51336883>
+
+The current framework describes learning outcomes through tasks, topics, vocabulary, grammar and Chinese characters. Future levels should therefore develop connected listening/reading and guided speaking/writing as well as vocabulary recognition. Keep pinyin-first as a product principle; do not treat it as a substitute for character literacy where the syllabus expects it.
+
+## Existing course and legacy data
+
+- The existing `hsk1`, `hsk2` and `hsk3` folders were authored against the **legacy HSK 2.0 vocabulary lists**. Their internal level labels describe that historical course sequence, not verified completion of the corresponding current HSK 3.0 levels.
+- `scripts/hsk-data/old-{1,2,3,4}.json`, `src/content/official-hsk.ts` and `src/content/coverage.test.ts` are legacy references. The coverage test checks whether a headword occurs somewhere in the corpus; it does not prove that the word is a standalone entry, taught, retained or mastered.
+- `old-4.json` is not a source for the current HSK 3.0 Level 4 syllabus. Do not use it to label a future module “HSK 4” without an explicit legacy designation.
+- Existing sectors remain useful as foundations and bridge material. Avoid retroactively describing them as complete current HSK levels.
+
+## Rules for new content
+
+1. Use the current CTI syllabus as the source of truth. Record the syllabus edition and keep source files or mappings with generated data; do not substitute a third-party list without documenting its provenance.
+2. Plan each sector against several outcomes: useful vocabulary, grammar in context, a communicative task, and progressively richer connected input. Add character work and output opportunities without abandoning the pinyin-first default.
+3. Keep lessons manageable. Introduce a small set of new headwords, recycle them in meaningful sentences and dialogues, and review them after a delay.
+4. Treat vocabulary coverage as “taught” only when the item has a deliberate learning/retrieval activity. A substring in a sentence, dialogue or another word is not sufficient evidence.
+5. Label the product honestly: “aligned toward HSK 3.0” is appropriate while mapping and skill coverage are incomplete; “complete” or “exam preparation” requires a separate, syllabus-based audit.
+
+## Next steps: bridge and HSK 4
+
+1. **Create a verified syllabus inventory.** Retrieve the vocabulary, grammar, character and task data from the CTI source above; record the exact edition, publication date and provenance. Do not copy the legacy `old-4.json` list into a current HSK 4 module.
+2. **Map the existing course.** Compare canonical entries and taught grammar against that inventory. Classify each item as taught, present only in context, missing or intentionally out of scope. Replace the current legacy substring smoke test with a separate exact-headword coverage check for the new standard; retain the old test under its HSK 2.0 label.
+3. **Build the bridge before claiming HSK 4.** Prioritize high-frequency gaps from HSK 3.0 Levels 1–3 that are prerequisites for Level 4. Add short bridge units where necessary; do not relabel S-28–S-38 as current HSK 3.0 Level 3.
+4. **Pilot the Level 4 design against the official outcomes.** For each unit, state the vocabulary, grammar and communicative task; introduce no more than five new headwords at once, keep lessons near or below 30 steps, recycle new words in meaningful builds/dialogues, and increase connected reading/listening and guided speaking/writing. Maintain pinyin-first presentation while adding optional character recognition and writing.
+5. **Audit before publishing.** Have a Mandarin reviewer check pinyin, tone/sandhi, grammar, pragmatics and Spanish translations. Run integrity/build/audio checks. Describe the result as “aligned toward HSK 3.0 Level 4” until the mapping and skill outcomes have been verified.
+
+## Next iteration: reversible vocabulary cards
+
+The card mechanic is deliberately deferred until the current content corrections are settled.
+
+- **Placement is undecided:** choose Archive, Review or a dedicated study mode after a UX pass; do not duplicate or silently alter the existing SRS queue.
+- **Front:** randomly draw a learned vocabulary entry and show Hanzi, pinyin or both. Keep pinyin-first as the default, with a direct control to change the front-script mode.
+- **Back:** reveal Hanzi, pinyin, Spanish meaning, audio and—when available—one contextual sentence.
+- **Scope filters:** all learned content, a current HSK 3.0 level, selected sectors/modules, or selected lessons. The filter labels must use the documented standard, not imply that legacy sectors are current HSK levels.
+- **Open product decision before implementation:** decide whether cards are read-only retrieval practice or feed SRS/accuracy/progress. Do not change scheduling until that behavior is explicitly designed.
+- Randomize without repeating a card until the selected pool has been exhausted; let the morador choose session size and front script.

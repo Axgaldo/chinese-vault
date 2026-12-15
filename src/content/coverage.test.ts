@@ -1,9 +1,9 @@
 /* ─────────────────────────────────────────────────────────────────────────────
-   COBERTURA OFICIAL HSK — el curso debe contener TODAS las palabras de las
-   listas oficiales HSK 2.0 (niveles 1-3). "Contener" = el hanzi aparece en
-   fichas, builds, ejemplos de apuntes o diálogos (el corpus completo).
-   Este test es el guardián de COV-01: ninguna palabra oficial puede quedarse
-   fuera. Las listas viven en official-hsk.ts (regeneradas de la fuente MIT).
+   REFERENCIA DE CORPUS HSK 2.0 (LEGACY) — comprueba que las palabras de las
+   listas históricas aparecen en algún lugar del corpus. La coincidencia es por
+   subcadena: NO demuestra que sean fichas, que se enseñen ni que se dominen.
+   No mide la alineación con el syllabus HSK 3.0 vigente. Las listas viven en
+   official-hsk.ts y se regeneran desde la fuente MIT.
    ───────────────────────────────────────────────────────────────────────────── */
 
 import { describe, expect, it } from 'vitest'
@@ -28,22 +28,22 @@ function corpusText(): string {
   return text
 }
 
-describe('cobertura oficial HSK', () => {
+describe('referencia léxica legacy HSK 2.0', () => {
   const corpus = corpusText()
 
   function missingOf(list: string[]): string[] {
     return list.filter((w) => !corpus.includes(w))
   }
 
-  it('HSK 1: las 150 palabras oficiales están todas en el curso', () => {
+  it('legacy HSK 2.0 nivel 1: los headwords aparecen en algún lugar del corpus', () => {
     expect(missingOf(OFFICIAL_HSK1)).toEqual([])
   })
 
-  it('HSK 2: todas las palabras oficiales del nivel 2 están en el curso', () => {
+  it('legacy HSK 2.0 nivel 2: los headwords aparecen en algún lugar del corpus', () => {
     expect(missingOf(OFFICIAL_HSK2)).toEqual([])
   })
 
-  it('HSK 3: todas las palabras oficiales del nivel 3 están en el curso', () => {
+  it('legacy HSK 2.0 nivel 3: los headwords aparecen en algún lugar del corpus', () => {
     expect(missingOf(OFFICIAL_HSK3)).toEqual([])
   })
 

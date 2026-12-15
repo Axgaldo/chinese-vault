@@ -62,7 +62,7 @@ export const m27: VaultModule = {
       ],
       [
         grammar('n-ban-gong', 'El organigrama del refugio: oficina, jefes y colegas', [
-          '办公室 (bàngōngshì) se desarma sola: 办公 = "gestionar asuntos" + 室 = habitación (la de 洗手间, S-28). La habitación donde el refugio lleva sus papeles. Dentro, la jerarquía manda: 经理 es el jefe con cartera (el gerente) y 校长 — que cierra el sector — es el jefe con pizarra: el director de la 学校 (S-05). Mismo trono, reinos distintos.',
+          '办公室 (bàngōngshì) se desarma sola: 办公 = "gestionar asuntos" + 室 = habitación/sala. No confundas 室 con 间, el carácter de 洗手间 (S-28). Dentro, la jerarquía manda: 经理 es el jefe con cartera (el gerente) y 校长 — que cierra el sector — es el jefe con pizarra: el director de la 学校 (S-05). Mismo trono, reinos distintos.',
           'La pareja del "co-": 同事 (compañero de TRABAJO) y 同学 (compañero de CLASE, S-10). El prefijo 同 significa "juntos, lo mismo": comparten tiempo y trinchera. Los 同学 estudian contigo; los 同事 te cubren la espalda en las reuniones. En un refugio, ambos son familia elegida.',
           '会议 (huìyì) es la reunión OFICIAL: con orden del día, hora de 开始 (S-13) y acta. Si en la puerta cuelga un cartel, es 会议; si es un corrillo de pasillo, no. Y 司机 (sījī) es el conductor: el morador que se conoce las carreteras de la superficie — en la caravana, el cargo más valioso.',
           'El molde espacial ya lo usaste con el río (S-30): LUGAR + 里 + 有 + COSA. 办公室里有十个人 = "en la oficina hay diez personas" (十 de S-00, 个 de S-03, 人 de S-02). Primero el escenario, después lo que hay en él: el chino siempre señala con el dedo antes de mostrar la mano.',
@@ -76,31 +76,48 @@ export const m27: VaultModule = {
     ),
     lesson(
       'm27-l2',
-      'La vida del estudiante',
+      'Resultados y estudio',
       'vocab',
       [
         ...drill('w-cheng-ji'),
         ...drill('w-nian-ji'),
         ...drill('w-fu-xi'),
         ...drill('w-zuo-ye'),
-        ...drill('w-hei-ban'),
-        ...drill('w-shu-xue'),
-        ...drill('w-ti-yu'),
         noteStep('n-xue-xi2'),
         build('我做作业。', 'wǒ zuò zuòyè.', 'Hago los deberes.'),
-        build('明天有数学考试。', 'míngtiān yǒu shùxué kǎoshì.', 'Mañana hay examen de matemáticas.'),
+        build('他复习中文。', 'tā fùxí zhōngwén.', 'Repasa chino.'),
       ],
       [
         grammar('n-xue-xi2', 'El kit del estudiante', [
           '作业 (zuòyè) son los deberes — y como todo encargo del refugio, SE HACEN: 做作业, con el 做 de S-08. No se "estudian" los deberes: se ejecutan y se entregan. 我做作业 = "hago los deberes", la frase que abre todas las tardes del estudiante chino.',
           '复习 (fùxí) es REPASAR: volver sobre lo ya visto. 学习 (S-08) abre el libro por primera vez; 复习 lo reabre antes del 考试 (S-23). La secuencia oficial del refugio: 学习 → 复习 → 考试 → 成绩. La 成绩 es el veredicto numérico: la nota que baja del cielo del sistema.',
-          '年级 (niánjí) es el curso escolar: 三年级 = "tercer curso" (三 de S-00 + 年级). Y las asignaturas llegan en contraste: 数学 (matemáticas) y 体育 (educación física) — la tiza y la cancha. Sobre la 黑板 (pizarra) preside la lección: negra de 黑, dura de verdad.',
-          'Para anunciar exámenes, el 有 de la posesión marca el calendario: 明天有数学考试 = "mañana HAY examen de matemáticas" (明天 de S-07). El día posee su evento, igual que la oficina posee sus diez personas: día + 有 + lo que trae.',
-          'Tip del Overseer: el orden de la tarde es protocolo — primero 我做作业, después 复习, y solo entonces la Radio del Refugio. Un sector sin deberes hechos es un sector a oscuras.',
+          '年级 (niánjí) es el curso escolar: 三年级 = "tercer curso" (三 + 年级). 成绩 (chéngjì) es el resultado o las notas. El contexto permite hablar de un resultado bueno o malo.',
+          'Tip del Overseer: una rutina de estudio puede incluir 做作业 (hacer los deberes), 复习 (repasar) y luego revisar el 成绩 (resultado).',
         ], [
           ['我做作业。', 'wǒ zuò zuòyè.', 'Hago los deberes.'],
-          ['明天有数学考试。', 'míngtiān yǒu shùxué kǎoshì.', 'Mañana hay examen de matemáticas.'],
           ['他复习中文。', 'tā fùxí zhōngwén.', 'Repasa chino.'],
+        ]),
+      ],
+    ),
+    lesson(
+      'm27-l2b',
+      'Asignaturas y aula',
+      'vocab',
+      [
+        ...drill('w-hei-ban'),
+        ...drill('w-shu-xue'),
+        ...drill('w-ti-yu'),
+        noteStep('n-kecheng'),
+        build('明天有数学考试。', 'míngtiān yǒu shùxué kǎoshì.', 'Mañana hay examen de matemáticas.'),
+        build('我喜欢体育。', 'wǒ xǐhuan tǐyù.', 'Me gusta la educación física.'),
+      ],
+      [
+        grammar('n-kecheng', '数学, 体育 y 黑板', [
+          '数学 (shùxué) es matemáticas y 体育 (tǐyù), educación física/deporte. Para hablar de un examen puedes decir 明天有数学考试 = "mañana hay examen de matemáticas".',
+          '黑板 (hēibǎn) es la pizarra: literalmente, "tabla negra".',
+        ], [
+          ['明天有数学考试。', 'míngtiān yǒu shùxué kǎoshì.', 'Mañana hay examen de matemáticas.'],
+          ['我喜欢体育。', 'wǒ xǐhuan tǐyù.', 'Me gusta la educación física.'],
         ]),
       ],
     ),
@@ -119,10 +136,10 @@ export const m27: VaultModule = {
       [
         grammar('n-bei4', '被: la pasiva del que la sufre', [
           'El chino tiene pasiva, pero no la gasta como el español. El molde: SUJETO + 被 + AGENTE + VERBO. 我的蛋糕被弟弟吃了 = mi tarta (la víctima) 被 mi hermano pequeño (el autor) se la comió. El sujeto no actúa: le actúan. 被 coloca al culpable en el medio y deja el crimen para el final.',
-          'La clave: 被 es la pasiva de las MALAS NOTICIAS. En la lengua de cada día se reserva para desgracias — la tarta comida (蛋糕, S-15), el plan arruinado. Para lo bueno, el chino prefiere la voz activa: ✓弟弟吃了我的蛋糕 cuenta lo mismo, pero sin parte de daños. La pasiva con final feliz suena a teletipo, no a persona.',
+          'En conversación, 被 aparece a menudo cuando el sujeto resulta afectado y puede sugerir un desenlace desfavorable, pero no se limita a malas noticias. También es normal en registros neutros o formales: 他被老师表扬了 (tā bèi lǎoshī biǎoyáng le) = "el profesor lo elogió".',
           'Con uno mismo de agente, 被 se vuelve confesión juguetona: 苹果被我吃了 = "la manzana ha sido comida… por mí" (苹果, S-06). Es el tono del que alza la mano en el interrogatorio del refugio.',
           'Los males del sector: 迟到 (llegar tarde) viste 了 natural — 他迟到了 = "ha llegado tarde", el momento en que la tarde se hizo oficial. Y 差 (chà) es el adjetivo de la mala calidad: 成绩很差, "notas malas" — le toca fondo en la próxima lección.',
-          'Tip del Overseer: ¿nadie salió perjudicado? Entonces no necesitas 被. La pasiva china es el parte de bajas del refugio: úsala cuando a TI —o a tu tarta— le hicieron algo.',
+          'Tip del Overseer: usa 被 cuando quieras poner en primer plano a quien recibe la acción; el contexto y el registro deciden el matiz.',
         ], [
           ['我的蛋糕被弟弟吃了。', 'wǒ de dàngāo bèi dìdi chī le.', 'Mi tarta se la ha comido mi hermano pequeño.'],
           ['他迟到了。', 'tā chídào le.', 'Ha llegado tarde.'],
@@ -132,28 +149,50 @@ export const m27: VaultModule = {
     ),
     lesson(
       'm27-l4',
-      'Las palabras y el nivel',
+      'Palabras y cultura',
       'vocab',
       [
         ...drill('w-ci-yu'),
         ...drill('w-ju-zi'),
         ...drill('w-wen-hua'),
         ...drill('w-li-shi'),
+        noteStep('n-cultura'),
+        build('这个句子很长。', 'zhè ge jùzi hěn cháng.', 'Esta frase es muy larga.'),
+        build('我喜欢历史。', 'wǒ xǐhuan lìshǐ.', 'Me gusta la historia.'),
+        build('我学习词语。', 'wǒ xuéxí cíyǔ.', 'Estudio vocabulario.'),
+        build('我学习文化。', 'wǒ xuéxí wénhuà.', 'Estudio cultura.'),
+      ],
+      [
+        grammar('n-cultura', '词语, 句子, 文化 e 历史', [
+          '词语 (cíyǔ) es una palabra o expresión; 句子 (jùzi), una frase. Las frases se construyen con palabras.',
+          '文化 (wénhuà) significa cultura e 历史 (lìshǐ), historia. Son nombres de campos de conocimiento: 他学习历史 = "él estudia historia".',
+        ], [
+          ['这个句子很长。', 'zhè ge jùzi hěn cháng.', 'Esta frase es muy larga.'],
+          ['我喜欢历史。', 'wǒ xǐhuan lìshǐ.', 'Me gusta la historia.'],
+        ]),
+      ],
+    ),
+    lesson(
+      'm27-l4b',
+      'El nivel de chino',
+      'vocab',
+      [
         ...drill('w-pu-tong-hua'),
         ...drill('w-ti-gao'),
         ...drill('w-shui-ping'),
         noteStep('n-shui-ping2'),
         build('我要提高中文水平。', 'wǒ yào tígāo zhōngwén shuǐpíng.', 'Quiero mejorar mi nivel de chino.'),
         build('他的成绩很差。', 'tā de chéngjì hěn chà.', 'Sus notas son malas.'),
+        build('他讲普通话。', 'tā jiǎng pǔtōnghuà.', 'Habla mandarín estándar.'),
         ...practice('w-cha4'),
       ],
       [
         grammar('n-shui-ping2', '水平, 提高 y 差: el termómetro del refugio', [
           '水平 (shuǐpíng) es el NIVEL de una habilidad: 中文水平 = "nivel de chino". La etimología es de albañil: "agua plana" — la superficie del agua siempre queda perfectamente horizontal, como la burbuja del nivel de obra. Tu chino también tiene una marca en el vidrio; este sector trata de subirla.',
           '提高 (tígāo) = levantar hacia arriba: 提高 + lo que mejora — 提高中文水平 (mejorar el nivel de chino), 提高成绩 (mejorar las notas). Es el verbo del progreso: la dirección siempre es arriba. Y su reverso oscuro: 差 (chà), "malo" — el veredicto de la mala calidad. 成绩很差 = "las notas son malas". Dicho sin adornos, como manda el refugio.',
-          '词语 (cíyǔ) es la palabra, el vocablo; 句子 (jùzi) es la frase. Las piezas y el muro: con 词语 se levantan 句子. Ojo con la sílaba neutra: jùzi — la zi se desinfla, como en tàiyang o biérén.',
-          '普通话 (pǔtōnghuà) es el mandarín estándar: literalmente "habla común" (普通 = común, 话 = habla). Es el chino de la tele, la escuela y la Radio del Refugio — el que TÚ estudias. Y el paquete humanista del sector: 文化 (cultura) e 历史 (historia), el archivo de la superficie.',
-          'Tip del Overseer: el objetivo oficial del refugio cabe en una línea: 提高普通话水平. Cada lección terminada es una décima de grado en el termómetro. Sin prisa, pero sin pausa, morador.',
+          '普通话 (pǔtōnghuà) es el mandarín estándar: literalmente "habla común" (普通 = común, 话 = habla). Es una denominación habitual para el estándar oral que estudias.',
+          '提高 (tígāo) significa mejorar o elevar; 水平 (shuǐpíng), nivel. 提高中文水平 = "mejorar el nivel de chino". También se puede mejorar el 成绩 (resultado/notas), mientras 差 (chà) describe un resultado malo.',
+          'Tip del Overseer: el objetivo de este tramo cabe en una línea: 提高普通话水平 = "mejorar el nivel de mandarín estándar". Cada lección aporta práctica; el progreso se construye poco a poco.',
         ], [
           ['我要提高中文水平。', 'wǒ yào tígāo zhōngwén shuǐpíng.', 'Quiero mejorar mi nivel de chino.'],
           ['他的成绩很差。', 'tā de chéngjì hěn chà.', 'Sus notas son malas.'],

@@ -78,12 +78,12 @@ export const m9: VaultModule = {
       ],
       [
         grammar('n-duo-shao', '多 y 少: mucho y poco', [
-          '多 (duō) = "mucho" y 少 (shǎo) = "poco". Van ANTES del sustantivo, como cualquier adjetivo: 很多水 = "mucha agua".',
-          'Con 很 delante suben la intensidad: 很多 "muchísimo", 很少 "muy poco". 我的茶很少 = "me queda muy poco té".',
+          '很多 + sustantivo expresa una cantidad grande: 很多水 = "mucha agua", 很多人 = "mucha gente". No es la regla general de todos los adjetivos chinos.',
+          '很多 significa "mucho/a(s)"; para intensificar "muchísimo" puedes decir 非常多. 很少 puede significar "muy poco" o "muy pocos", según el nombre: 我家人很少 = "en mi familia somos pocos".',
           '¿Y juntos? 多少 (duōshao) = "¿cuánto?", la pregunta de precios del Sector 3. Dos cantidades que se convierten en pregunta: puro chino.',
         ], [
           ['我想喝很多水。', 'wǒ xiǎng hē hěn duō shuǐ.', 'Quiero beber mucha agua.'],
-          ['我的茶很少。', 'wǒ de chá hěn shǎo.', 'Me queda muy poco té.'],
+          ['我家人很少。', 'wǒ jiā rén hěn shǎo.', 'En mi familia somos pocos.'],
           ['你喝多少水？', 'nǐ hē duōshao shuǐ?', '¿Cuánta agua bebes?'],
         ]),
       ],
@@ -105,7 +105,7 @@ export const m9: VaultModule = {
       [
         grammar('n-xihuan-ai', '喜欢 y 爱: del gusto al amor', [
           '喜欢 (xǐhuan) + cosa o + verbo = "gustar": 我喜欢喝茶 = "me gusta tomar té", 我喜欢学习 = "me gusta estudiar". Sin conjugación, como siempre.',
-          '爱 (ài) es más fuerte que en español para las cosas: con personas y mascotas funciona igual, 我爱我的狗. Para objetos suena muy intenso: resérvalo para lo que de verdad amas.',
+          '爱 (ài) suele ser más intenso que 喜欢, pero también es común con actividades y temas: 我爱看电影 = "me encanta ver películas". Con personas y mascotas funciona igual: 我爱我的狗.',
           'Para precios llega 便宜 (piányi), con la segunda sílaba sin tono: 这个很便宜 = "esto es barato". ¿Lo contrario? 贵 (guì, "caro") llega en el Sector 18.',
         ], [
           ['我喜欢喝茶。', 'wǒ xǐhuan hē chá.', 'Me gusta tomar té.'],

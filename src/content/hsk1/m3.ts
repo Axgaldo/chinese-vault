@@ -73,7 +73,7 @@ export const m3: VaultModule = {
         grammar('n-numeros', 'Números compuestos: la aritmética de 十', [
           '十 shí = 10. A partir de ahí, todo se apila: 十一 shíyī = 10 + 1 = 11; 二十 èrshí = 2 × 10 = 20; 二十一 èrshíyī = 2 × 10 + 1 = 21.',
           'Multiplicas por 十 y sumas: sin formas irregulares ni sorpresas. Si sabes el 2 y el 10, ya sabes el 20 y el 21.',
-          'Y un alivio: en los números compuestos, 一 NO cambia de tono. Se queda yī: shíyī, èrshíyī. (El sandhi de 一 es plato de otro sector.)',
+          'En 十一 y 二十一, 一 conserva yī porque ocupa la posición de unidades. En otras combinaciones puede cambiar por sandhi: 一百 yìbǎi, 一千 yìqiān, 一万 yíwàn. La regla depende del contexto, no de que el número sea compuesto.',
         ], [
           ['十一', 'shíyī', 'once (10 + 1)'],
           ['二十', 'èrshí', 'veinte (2 × 10)'],
@@ -81,8 +81,8 @@ export const m3: VaultModule = {
         ]),
         grammar('n-liang', '二 (èr) vs 两 (liǎng)', [
           'Para matrículas, teléfonos y números sueltos: 二. Es el dos "de ficha", el que se lee en las cuentas.',
-          'Para contar cosas: 两 + clasificador. 两个 (liǎng gè) = "dos unidades de algo". Nunca 二个.',
-          'Regla de bolsillo del refugio: si lo cuentas con 个, es 两; si lo lees en una ficha, es 二.',
+          'Para contar cosas, 两 + clasificador es la forma habitual: 两个 (liǎng ge) = "dos unidades". 二个 no es la forma estándar que aprenderemos aquí.',
+          '二 también aparece en formas como 十二, 二十 y 第二. Usa 两 para "dos + clasificador" y aprende los demás contextos como parte de cada número o expresión.',
         ], [
           ['两个人。', 'liǎng gè rén.', 'Dos personas.'],
           ['十二', "shí'èr", 'Doce: dentro de un número compuesto, 二.'],
@@ -107,7 +107,7 @@ export const m3: VaultModule = {
       [
         grammar('n-jisui', 'La edad con 岁 (suì)', [
           'La edad no lleva verbo: SUJETO + NÚMERO + 岁. 我二十一岁 es literalmente "yo, veintiún años". Nunca digas "yo SOY veintiún años": el 是 sobra.',
-          'Preguntar la edad: TÚ + NÚMERO + 岁. A niños: 你几岁？ A adultos: 你多大？ ("¿qué tan grande eres?") — 多大 es la forma normal entre adultos; 几岁 con niños.',
+          'Para preguntar: 你几岁？ suele usarse con niños; 你多大？ es habitual entre adultos. Para responder: SUJETO + NÚMERO + 岁, por ejemplo 我二十一岁。',
           '岁 va siempre pegado a su número: 二十一岁, "veintiún años".',
         ], [
           ['我二十一岁。', 'wǒ èrshíyī suì.', 'Tengo veintiún años.'],

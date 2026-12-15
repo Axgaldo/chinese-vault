@@ -18,6 +18,7 @@ export const m14: VaultModule = {
   entries: [
     e('w-nan2', '男', 'nán', 'masculino, hombre', '🚹'),
     e('w-nv3', '女', 'nǚ', 'femenino, mujer', '🚺'),
+    e('w-nu-ren', '女人', 'nǚrén', 'mujer', '👩'),
     e('w-hai-zi', '孩子', 'háizi', 'niño, hijo', '🧒', 'la segunda sílaba va sin tono'),
     e('w-yi-sheng', '医生', 'yīshēng', 'médico, médica', '👨‍⚕️'),
     e('w-jing-cha', '警察', 'jǐngchá', 'policía', '👮'),
@@ -37,6 +38,7 @@ export const m14: VaultModule = {
       [
         ...drill('w-nan2'),
         ...drill('w-nv3'),
+        ...drill('w-nu-ren'),
         ...drill('w-hai-zi'),
         ...drill('w-lin-ju'),
         noteStep('n-nannü'),

@@ -72,17 +72,17 @@ export const m16: VaultModule = {
         ...drill('w-dai4'),
         ...drill('w-bang-zhu'),
         noteStep('n-jieguo'),
-        build('我找我的猫。', 'wǒ zhǎo wǒ de māo.', 'Estoy buscando a mi gato.'),
+        build('我找我的猫。', 'wǒ zhǎo wǒ de māo.', 'Busco a mi gato.'),
         build('我找到了我的猫。', 'wǒ zhǎodào le wǒ de māo.', 'He encontrado a mi gato.'),
       ],
       [
         grammar('n-jieguo', 'V + 到: el complemento de resultado', [
           '到 no solo significa "llegar a un lugar": pegado detrás de otro verbo, marca que el intento SE CUMPLIÓ. Es el "conseguí + verbo" del chino: 找到 (zhǎodào) = "encontrar-de-verdad", 听到 (tīngdào) = "oír-de-verdad", 买到 (mǎidào) = "conseguir-comprado", 学到 (xuédào) = "aprender-de-verdad".',
-          'El contraste que lo explica todo: 我找我的猫 = "estoy buscando a mi gato" — el verbo pelado es el INTENTO, drama en curso. 我找到了我的猫 = "he encontrado a mi gato" — con 到 la misión está cumplida y el gato está en tus brazos. El chino dice "conseguí" con un sufijo, no con un verbo auxiliar.',
-          'Como todo lo que se cumple, el resultado suele vestirse con 了 (S-11): 我找到了. Y en negación funciona igual: 没找到 = "no lo encontré (y sigo sin él)".',
+          'El contraste que lo explica todo: 我找我的猫 = "busco a mi gato"; el contexto puede presentar la búsqueda como actividad en curso. 我找到了我的猫 = "he encontrado a mi gato": con 到, el resultado se alcanzó.',
+          'Cuando el resultado ya se produjo, es frecuente añadir 了 (S-13): 我找到了. En negativo se usa 没 + V + 到: 没找到 = "no lo encontré".',
           'Tip del Overseer: si la misión salió bien, pega 到 al verbo. En el refugio no vale "lo intenté": 到 es la diferencia entre buscar y encontrar.',
         ], [
-          ['我找我的猫。', 'wǒ zhǎo wǒ de māo.', 'Estoy buscando a mi gato.'],
+          ['我找我的猫。', 'wǒ zhǎo wǒ de māo.', 'Busco a mi gato.'],
           ['我找到了我的猫。', 'wǒ zhǎodào le wǒ de māo.', 'He encontrado a mi gato.'],
           ['我听到了。', 'wǒ tīngdào le.', 'Lo he oído. (antes no, ahora sí)'],
         ]),

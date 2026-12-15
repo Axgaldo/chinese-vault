@@ -16,9 +16,9 @@ import type { VaultModule } from '../types/content'
 /** Cabeceras por nivel HSK (el mapa creció: 40 sectores necesitan mojones) */
 const LEVELS: Array<{ hsk: VaultModule['hsk']; name: string; desc: string }> = [
   { hsk: 0, name: 'PROTOCOLO DE INICIACIÓN', desc: 'tonos y fonética' },
-  { hsk: 1, name: 'HSK 1', desc: 'supervivencia básica' },
-  { hsk: 2, name: 'HSK 2', desc: 'conversación del morador' },
-  { hsk: 3, name: 'HSK 3', desc: 'independencia total' },
+  { hsk: 1, name: 'HSK 1', desc: 'fundamentos · lista histórica HSK 2.0' },
+  { hsk: 2, name: 'HSK 2', desc: 'ruta histórica HSK 2.0 · conversación y gramática' },
+  { hsk: 3, name: 'HSK 3', desc: 'tramo histórico HSK 2.0 · puente hacia HSK 3.0/4' },
 ]
 
 export function HomePage() {

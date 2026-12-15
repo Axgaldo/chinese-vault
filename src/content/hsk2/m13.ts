@@ -29,6 +29,7 @@ export const m13: VaultModule = {
     e('w-wei-dao', '味道', 'wèidao', 'sabor', '👅', 'la segunda sílaba va sin tono'),
     e('w-tian2', '甜', 'tián', 'dulce', '🍬'),
     e('w-suan1', '酸', 'suān', 'ácido', '🍋'),
+    e('w-hao-chi', '好吃', 'hǎochī', 'estar rico, sabroso', '😋'),
   ],
   lessons: [
     lesson(
@@ -40,23 +41,42 @@ export const m13: VaultModule = {
         ...drill('w-dan-gao'),
         ...drill('w-shu-cai'),
         ...drill('w-tang1'),
+        noteStep('n-dan'),
+        build('我吃鸡蛋。', 'wǒ chī jīdàn.', 'Como huevo.'),
+        build('我喜欢吃蔬菜。', 'wǒ xǐhuan chī shūcài.', 'Me gusta comer verduras.'),
+      ],
+      [
+        grammar('n-dan', '鸡蛋, 蛋糕, 蔬菜 y 汤', [
+          '鸡蛋 (jīdàn) es huevo; 蛋糕 (dàngāo), tarta/pastel. El carácter 蛋 aparece en las dos palabras, pero el compuesto completo determina su significado.',
+          '蔬菜 (shūcài) significa verduras y 汤 (tāng), sopa. Practica los alimentos junto al verbo: 吃鸡蛋, 吃蔬菜, 喝汤.',
+        ], [
+          ['我吃鸡蛋。', 'wǒ chī jīdàn.', 'Como huevo.'],
+          ['我喜欢吃蔬菜。', 'wǒ xǐhuan chī shūcài.', 'Me gusta comer verduras.'],
+          ['我喝汤。', 'wǒ hē tāng.', 'Bebo sopa.'],
+        ]),
+      ],
+    ),
+    lesson(
+      'm13-l1b',
+      'Carne y combinaciones',
+      'vocab',
+      [
+        ...practice('w-ji-rou'),
         ...drill('w-niu-rou'),
         ...drill('w-yang-rou'),
         noteStep('n-rou'),
-        build('我早饭吃鸡蛋。', 'wǒ zǎofàn chī jīdàn.', 'Desayuno huevos.'),
-        build('今天晚饭有羊肉。', 'jīntiān wǎnfàn yǒu yángròu.', 'Hoy hay cordero para cenar.'),
+        build('我不吃羊肉。', 'wǒ bù chī yángròu.', 'No como cordero.'),
+        build('牛肉很好吃。', 'niúròu hěn hǎochī.', 'La ternera está muy rica.'),
+        build('鸡肉和牛肉，我喜欢牛肉。', 'jīròu hé niúròu, wǒ xǐhuan niúròu.', 'Pollo y ternera: me gusta la ternera.'),
       ],
       [
-        grammar('n-rou', '牛 + 肉: la carne se compone por bloques', [
-          'El chino no tiene una palabra distinta para cada carne: tiene LADRILLOS. 牛 (niú, vaca) + 肉 (ròu, carne) = 牛肉, "carne de vaca". 羊 (yáng, cordero) + 肉 = 羊肉. 鸡 (jī, gallina) + 肉 = 鸡肉 (jīròu, "pollo"). El animal entra, la carne sale: apilar es cocinar.',
-          'A) EL MECANISMO YA TE SUENA: 电话 era "electricidad + habla" (teléfono). 图书馆 era "imágenes + libros + edificio" (biblioteca). El chino piensa por LEGO: cada carácter aporta su pieza y la palabra nueva se entiende ANTES de mirar la traducción. Los bloques no son casualidad: son el motor del idioma.',
-          'B) EL CONTRASTE CON EL ESPAÑOL: en "ternera" no ves al animal por ningún lado; en 牛肉, siempre asoma. La palabra española hay que memorizarla; la china se deduce. Por eso aprender un bloque (肉) te regala todas sus combinaciones futuras: 牛肉, 羊肉, 鸡肉... un solo peaje, carretera entera.',
-          'C) 蛋 ES OTRO BLOQUE ESTRELLA: 鸡蛋 es "huevo de gallina" (jī + dàn) y 蛋糕 es "pastel de huevo" (dàn + gāo: los primeros bizcochos chinos se hacían a base de huevo). Un carácter, dos palabras de tu sector: el sistema te paga por cada pieza que aprendes.',
-          'Tip del Overseer: ante una palabra nueva de dos caracteres, ADIVÍNALA por bloques antes de mirar la traducción. Es el truco número uno para leer chino sin diccionario: acertar sube el ánimo y fallar te enseña la pieza que te falta.',
+        grammar('n-rou', '肉: nombres de carnes', [
+          'Los nombres de algunas carnes combinan el animal con 肉 (ròu, carne): 牛肉 (niúròu) = carne de vaca/ternera; 羊肉 (yángròu) = carne de cordero; 鸡肉 (jīròu) = carne de pollo.',
+          'Los componentes ayudan a recordar el compuesto, pero no siempre permiten deducir por sí solos su significado exacto. Aprende cada palabra dentro de una frase y fíjate en el carácter compartido 肉.',
         ], [
           ['我不吃羊肉。', 'wǒ bù chī yángròu.', 'No como carne de cordero.'],
           ['牛肉很好吃。', 'niúròu hěn hǎochī.', 'La carne de vaca está muy buena.'],
-          ['鸡肉和牛肉，我喜欢牛肉。', 'jīròu hé niúròu, wǒ xǐhuan niúròu.', 'Pollo o vaca: prefiero la carne de vaca.'],
+          ['鸡肉和牛肉，我喜欢牛肉。', 'jīròu hé niúròu, wǒ xǐhuan niúròu.', 'Pollo y ternera: me gusta la ternera.'],
         ]),
       ],
     ),
@@ -95,6 +115,7 @@ export const m13: VaultModule = {
         ...drill('w-wei-dao'),
         ...drill('w-tian2'),
         ...drill('w-suan1'),
+        ...drill('w-hao-chi'),
         ...practice('w-ji-dan'),
         ...practice('w-tang1'),
         noteStep('n-wei'),
@@ -107,11 +128,12 @@ export const m13: VaultModule = {
           'A) EL ERROR NÚMERO UNO: meter 是. El español grita "ESTÁ dulce" y las manos escriben 是. Pero 是 solo une dos NOMBRES (A es B: 我是学生). Con un adjetivo, la frase queda rota: ✗这个蛋糕是甜 / ✓这个蛋糕很甜. Y el 很 no es decoración: un adjetivo pelado al final suena a comparación ("dulce... ¿respecto a qué?"), así que 很 va pegado por costumbre.',
           'B) 味道 ES EL PARAGUAS: 味道 (wèidao) es "el sabor" como concepto: 汤的味道很好 = "el sabor de la sopa es buenísimo" — literalmente "la sopa su-sabor es bueno", el mismo 的 posesivo de siempre. Pregunta por él y el cocinero del refugio responde con un adjetivo: 甜 (dulce), 酸 (ácido) o la palabra mágica 很好 ("rico").',
           'C) Y SI ES OPINIÓN, SE DECLARA: 觉得 (juéde, "me parece") marca que la frase es TU lectura del mundo: 我觉得汤有点儿酸 = "la sopa está un pelín ácida... para mí". 有点儿 (yǒudiǎnr, "un pelín") llega a fondo en el Sector 17; quédate con que la sopa ácida sale con cara de sospecha. El sabor es del plato; el juicio es tuyo.',
-          'Tip del Overseer: para elogiar comida en cualquier refugio de China: 味道很好 ("qué sabor más bueno"). Dos palabras, cero gramática y amistad instantánea con el cocinero.',
+          '好吃 (hǎochī) significa "estar rico/sabroso": 牛肉很好吃 = "la ternera está muy rica". Para elogiar la comida también puedes decir 味道很好 ("tiene muy buen sabor").',
         ], [
           ['这个蛋糕很甜。', 'zhè ge dàngāo hěn tián.', 'Esta tarta está muy dulce.'],
           ['我觉得汤有点儿酸。', 'wǒ juéde tāng yǒudiǎnr suān.', 'La sopa está un pelín ácida, me parece.'],
           ['汤的味道很好。', 'tāng de wèidao hěn hǎo.', 'La sopa tiene muy buen sabor.'],
+          ['牛肉很好吃。', 'niúròu hěn hǎochī.', 'La ternera está muy rica.'],
         ]),
       ],
     ),
@@ -120,7 +142,7 @@ export const m13: VaultModule = {
       'Auditoría del Sector 15',
       'review',
       [
-        match('w-ji-dan', 'w-dan-gao', 'w-niu-rou', 'w-yang-rou'),
+        match('w-ji-dan', 'w-dan-gao', 'w-ji-rou', 'w-niu-rou', 'w-yang-rou'),
         match('w-shu-cai', 'w-tang1', 'w-zao-fan', 'w-wan-fan'),
         { type: 'listen', entry: 'w-tian2' },
         { type: 'listen', entry: 'w-wei-dao' },

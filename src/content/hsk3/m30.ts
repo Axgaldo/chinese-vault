@@ -19,11 +19,12 @@ export const m30: VaultModule = {
   subtitle: 'De la fruta al pastel: comer bien y presentar a los tuyos',
   entries: [
     e('w-guo-zhi', '果汁', 'guǒzhī', 'zumo, jugo', '🧃'),
+    e('w-xi-gua', '西瓜', 'xīguā', 'sandía', '🍉'),
     e('w-pi-jiu', '啤酒', 'píjiǔ', 'cerveza', '🍺'),
     e('w-pu-tao', '葡萄', 'pútao', 'uvas', '🍇', 'tao neutra: pútao'),
     e('w-xiang-jiao', '香蕉', 'xiāngjiāo', 'plátano', '🍌'),
     e('w-mian-bao', '面包', 'miànbāo', 'pan', '🍞'),
-    e('w-mian-tiao', '面条', 'miàntiáo', 'fideos', '🍜', 'tiao neutra: miàntiáo'),
+    e('w-mian-tiao', '面条', 'miàntiáo', 'fideos', '🍜', '条 lleva segundo tono: tiáo'),
     e('w-tang2', '糖', 'táng', 'caramelo, azúcar', '🍬'),
     e('w-pan-zi', '盘子', 'pánzi', 'plato (llano)', '🍽️'),
     e('w-wan3', '碗', 'wǎn', 'cuenco, tazón', '🥣'),
@@ -44,31 +45,52 @@ export const m30: VaultModule = {
   lessons: [
     lesson(
       'm30-l1',
-      'La mesa puesta',
+      'Bebidas y fruta',
       'vocab',
       [
         ...drill('w-guo-zhi'),
+        ...drill('w-xi-gua'),
         ...drill('w-pi-jiu'),
         ...drill('w-pu-tao'),
         ...drill('w-xiang-jiao'),
+        noteStep('n-bebidas'),
+        build('我想喝果汁。', 'wǒ xiǎng hē guǒzhī.', 'Quiero beber zumo.'),
+        build('我喜欢吃香蕉。', 'wǒ xǐhuan chī xiāngjiāo.', 'Me gusta comer plátanos.'),
+        build('我喜欢吃西瓜。', 'wǒ xǐhuan chī xīguā.', 'Me gusta comer sandía.'),
+      ],
+      [
+        grammar('n-bebidas', 'Bebidas y fruta', [
+          '果汁 (guǒzhī) es zumo/jugo; 啤酒 (píjiǔ), cerveza. Para beber se usa 喝, no 吃: 喝果汁, 喝啤酒.',
+          '葡萄 (pútao) son uvas, 香蕉 (xiāngjiāo) plátanos y 西瓜 (xīguā) sandía. Practica el verbo con cada fruta: 吃香蕉 = comer plátanos.',
+        ], [
+          ['我想喝果汁。', 'wǒ xiǎng hē guǒzhī.', 'Quiero beber zumo.'],
+          ['我喜欢吃香蕉。', 'wǒ xǐhuan chī xiāngjiāo.', 'Me gusta comer plátanos.'],
+          ['我喜欢吃西瓜。', 'wǒ xǐhuan chī xīguā.', 'Me gusta comer sandía.'],
+          ['我喝啤酒。', 'wǒ hē píjiǔ.', 'Bebo cerveza.'],
+        ]),
+      ],
+    ),
+    lesson(
+      'm30-l1b',
+      'Pan, fideos y azúcar',
+      'vocab',
+      [
         ...drill('w-mian-bao'),
         ...drill('w-mian-tiao'),
         ...drill('w-tang2'),
         noteStep('n-can-zhuo'),
-        build('我想喝果汁。', 'wǒ xiǎng hē guǒzhī.', 'Quiero beber zumo.'),
         build('面包很好吃。', 'miànbāo hěn hǎochī.', 'El pan está muy rico. (好吃 hǎochī = "rico", del S-15)'),
+        build('我喜欢吃面条。', 'wǒ xǐhuan chī miàntiáo.', 'Me gusta comer fideos.'),
       ],
       [
-        grammar('n-can-zhuo', 'La mesa puesta: líquidos, trigo y el dulce', [
-          'El sector abre con el paquete de BEBER: 果汁 (guǒzhī, el zumo: 果 "fruta" + 汁 "jugo") y 啤酒 (píjiǔ, la cerveza). Los líquidos chinos se beben con 喝 (S-06), nunca con 吃: ✗吃啤酒 · ✓喝啤酒. Y como todo lo que se bebe, se cuenta en VASOS: 一杯果汁, 一杯啤酒 — el 杯 del 杯子 (S-18) presta su clasificador a cada ronda del refugio.',
-          'La pareja del trigo comparte raíz: 面包 (miànbāo, el pan) y 面条 (miàntiáo, los fideos) salen del mismo 面 — la harina de trigo. Ojo con la segunda sílaba de los fideos: tiao va en TONO NEUTRO, miàntiáo. La regla ya la conoces de péngyou y bàozi: la sílaba que se apoya en la anterior pierde la marca.',
-          'La fruta del banquete: 葡萄 (pútao, las uvas — tao también NEUTRA) y 香蕉 (xiāngjiāo, el plátano). Y el remate dulce: 糖 (táng), el caramelo Y el azúcar — el combustible de emergencia de todo morador que explora demasiado lejos. La frase de supervivencia de la mesa: 很好吃 ("¡qué rico!", S-15) — el elogio estándar antes de repetir ración.',
-          'Contraste de bolsillo: 想喝 es QUERER BEBER (el deseo, S-06); 喝了 con 了 (S-13) certifica que el vaso ya está vacío. 我想喝果汁 = "quiero beber zumo" (aún lo tengo delante); 我喝了一杯啤酒 = "me he bebido una cerveza" (misión cumplida).',
-          'Tip del Overseer: en la mesa china se bebe con 喝, se come con 吃 y se elogia con 很好吃. Tres sellos y el banquete está registrado. El que pide más con el vaso lleno, no ha entendido el protocolo.',
+        grammar('n-can-zhuo', 'Pan, fideos y azúcar', [
+          '面包 (miànbāo) es pan y 面条 (miàntiáo), fideos. Comparten el carácter 面; en 面条, 条 se pronuncia tiáo, con segundo tono.',
+          '糖 (táng) significa azúcar o caramelo, según el contexto. 好吃 (hǎochī, S-15) describe algo sabroso: 面包很好吃 = "el pan está muy rico".',
+          'Tip del Overseer: usa 吃 con pan, fideos y dulces. Con 面条, recuerda el segundo tono de 条: miàntiáo.',
         ], [
-          ['我想喝果汁。', 'wǒ xiǎng hē guǒzhī.', 'Quiero beber zumo.'],
-          ['我喝了一杯啤酒。', 'wǒ hē le yì bēi píjiǔ.', 'Me he bebido una cerveza. (杯 bēi = clasificador de vasos)'],
-          ['我喜欢吃香蕉。', 'wǒ xǐhuan chī xiāngjiāo.', 'Me gusta comer plátanos.'],
+          ['面包很好吃。', 'miànbāo hěn hǎochī.', 'El pan está muy rico.'],
+          ['我喜欢吃面条。', 'wǒ xǐhuan chī miàntiáo.', 'Me gusta comer fideos.'],
+          ['我想吃糖。', 'wǒ xiǎng chī táng.', 'Quiero comer algo dulce.'],
         ]),
       ],
     ),

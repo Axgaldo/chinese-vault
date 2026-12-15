@@ -26,7 +26,7 @@ export const m9c: VaultModule = {
     e('w-wei4', '喂', 'wèi', '¡oiga!, hola (por teléfono)', '📱'),
     e('w-mei-guan-xi', '没关系', 'méi guānxi', 'no pasa nada, no importa', '😌'),
     e('w-kan-jian', '看见', 'kànjiàn', 'ver (y lograr ver)', '👁️', 'kàn + jiàn: mirar hasta ver'),
-    e('w-xie1', '些', 'xiē', 'algunos, unos', '🔢', 'siempre con 这/那: 这些, 那些'),
+    e('w-xie1', '些', 'xiē', 'algunos, unos', '🔢', 'p. ej. 这些, 那些, 一些'),
     e('w-dou1', '都', 'dōu', 'todo, todos', '💯'),
   ],
   lessons: [
@@ -76,7 +76,7 @@ export const m9c: VaultModule = {
         grammar('n-zen-me', '怎么 y 怎么样: dos formas de preguntar "cómo"', [
           '怎么 (zěnme) pregunta el MODO, el "por medio de qué": 你怎么去学校？ = "¿cómo vas a la escuela?" (¿en taxi, en avión, andando?). Espera un medio, un método, una instrucción.',
           '怎么样 (zěnmeyàng) pide una VALORACIÓN: "¿qué tal?". 今天怎么样？ = "¿qué tal hoy?". No quieres saber el método del día: quieres saber qué NOTA le pones.',
-          'El truco para no confundirlas: 怎么 + VERBO detrás = modo. 怎么样 CERRANDO la frase, sin verbo a la vista = valoración. Además 怎么样 es literalmente "cómo-aspecto": pide el ASPECTO de algo.',
+          'El truco inicial: 怎么 + verbo suele preguntar por el modo (你怎么去？), mientras 怎么样 suele pedir una valoración (今天怎么样？). Son patrones frecuentes, no una regla absoluta: 怎么 también puede preguntar por qué, como en 你怎么不去？',
           'Tip del Overseer: 你怎么样？ es el salto que abre conversación en cualquier túnel: "¿tú qué tal?". Guárdalo junto a 你好吗 — mismo músculo, un pelo más curioso.',
         ], [
           ['你怎么去学校？', 'nǐ zěnme qù xuéxiào?', '¿Cómo vas a la escuela?'],
@@ -86,7 +86,7 @@ export const m9c: VaultModule = {
         grammar('n-dou1', '都 y 些: el todo y los algunos', [
           '都 (dōu) = "todo, todos". Su puesto en la formación es entre el sujeto y el verbo: S + 都 + V. 我们都去 = "todos vamos". Ni un paso más atrás, ni uno más adelante.',
           '都 siempre mira HACIA ATRÁS: abarca al grupo que tiene a su izquierda (我们都… = todos nosotros). Por eso antes de usarlo necesitas un grupo a la izquierda — con un solitario no hay nada que abarcar.',
-          '些 (xiē) = "algunos, unos": el medidor de multitudes vagas. Nunca camina solo: va agarrado de 这/那 → 这些 (zhèxiē, "estos") y 那些 (nàxiē, "esos"). 这些东西很好 = "estas cosas son buenas" — dos caracteres, dos sílabas, una sola palabra.',
+          '些 (xiē) = "algunos, unos". Aquí aparece con 这/那: 这些 (zhèxiē, "estos") y 那些 (nàxiē, "esos"); también se usa en 一些 (yìxiē, "algunos") y 哪些 (nǎxiē, "cuáles"). 这些东西很好 = "estas cosas son buenas".',
           'Tip del Overseer: el error de novato es colar 都 detrás del verbo (✗ 我们去都). El hueco correcto es ANTES: 我们都去北京. Y junto al 看见 del sector queda una frase de morador sólido: 我们都看见他.',
         ], [
           ['我们都去北京。', 'wǒmen dōu qù Běijīng.', 'Todos vamos a Pekín.'],
@@ -110,13 +110,12 @@ export const m9c: VaultModule = {
       ],
       [
         grammar('n-wei4', '喂 (wèi): el protocolo de la llamada', [
-          '喂 (wèi) es el "¿Diga?" chino: se dice AL DESCOLGAR, ni un segundo antes. Por teléfono es tu primera palabra y también la de quien llama. Cara a cara no sirve: en persona se saluda con 你好, y responder 喂 delante de alguien delata que llevas demasiados turnos de guardia con el auricular.',
-          'El ritual completo de una llamada del refugio: 喂 para abrir → la conversación → y si algo se tuerce (se corta, no se oye, falla la radio), 没关系 (méi guānxi) = "no pasa nada". Se cierra con 谢谢, como toda cortesía que se precie.',
-          '没关系 es literalmente "no tener relación": lo que pasó no te toca. Es también la respuesta estándar a 对不起 (duìbùqǐ): perdón → no pasa nada. La pareja de cortesía perfecta, sin rencor y sin expediente.',
-          '下雨 (xiàyǔ) = "caer-lluvia". El chino no necesita sujeto para la lluvia: el cielo (天) está sobreentendido y el verbo trabaja solo — 天下雨. Con el tiempo delante queda aún más claro: 今天下雨 = "hoy llueve", 今天中午下雨 = "hoy llueve al mediodía".',
+          '喂 (wèi) es el saludo típico al contestar o iniciar una llamada. Cara a cara, usarlo para llamar la atención puede sonar brusco; para saludar, lo normal es 你好.',
+          '没关系 (méi guānxi) suele responder a una disculpa: 对不起 → 没关系. Si no oyes algo por teléfono, puedes decir 请再说一遍 (qǐng zài shuō yí biàn, "por favor, repítelo") o 听不清 (tīng bu qīng, "no se oye con claridad").',
+          '下雨 (xiàyǔ) es una expresión verbal que significa "llover"; no necesita un sujeto explícito, como el español "llueve". Hoy llueve: 今天下雨; hoy llueve al mediodía: 今天中午下雨.',
           'Tip del Overseer: guarda la secuencia tal cual suena: 喂，你叫什么名字？ — abrir y preguntar en una sola línea. Así se estrena cualquier teléfono que encuentres en el yermo.',
         ], [
-          ['喂，你叫什么名字？', 'wèi, nǐ jiào shénme míngzi?', 'Diga, ¿cómo te llamas?'],
+          ['喂，您叫什么名字？', 'wèi, nín jiào shénme míngzi?', '¿Dígame? ¿Cómo se llama?'],
           ['今天下雨。', 'jīntiān xiàyǔ.', 'Hoy llueve.'],
           ['对不起。没关系。', 'duìbùqǐ. méi guānxi.', 'Perdón. — No pasa nada.'],
         ]),

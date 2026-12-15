@@ -49,9 +49,9 @@ export const m18: VaultModule = {
       [
         grammar('n-mei-tian', '每天 y las palabras del reloj: primero, siempre', [
           '每 (měi) = "cada": 每 + la unidad → 每天 (cada día), 每个人 (cada persona). Es el repartidor del refugio: toma algo y lo reparte entero, sin dejar migas.',
-          'La regla de oro del orden: las palabras de tiempo actúan como ADVERBIOS y se colocan justo después del sujeto, ANTES del verbo. 我每天跑步 = "yo, cada día, corro". El español las arrastra al final ("corro todos los días"); el chino las sube al pódium, junto a quien actúa.',
-          'El error número uno: colgar el tiempo al final por costumbre española → ✗我跑步每天. El oído chino lo busca delante: SUJETO + TIEMPO + ACCIÓN. Ya conocías el molde del S-11: 吃饭以后，我学习 — el ancla temporal abre el camino, la acción lo cierra.',
-          'Tip del Overseer: antes del verbo, la hora manda; después del verbo, ya nadie la escucha. La rutina del refugio se narra así: 我每天起床，我每天学习，我每天跑步.',
+          'Las expresiones de tiempo suelen ir al principio de la frase o después del sujeto, antes del verbo: 每天我跑步 / 我每天跑步 = "corro todos los días". También pueden abrir una cláusula: 起床以后，我喝茶 = "después de levantarme, tomo té".',
+          'Para esta lección, evita poner 每天 al final como si fuera el orden neutro: 我每天跑步 es el modelo más claro. El orden depende de qué información se destaca, así que no lo conviertas en una regla de posición única.',
+          'Tip del Overseer: coloca el marco temporal antes de la acción y practica las dos opciones más comunes: 每天我学习 / 我每天学习.',
         ], [
           ['我每天跑步。', 'wǒ měitiān pǎobù.', 'Corro todos los días.'],
           ['起床以后我喝茶。', 'qǐchuáng yǐhòu wǒ hē chá.', 'Después de levantarme, tomo té.'],
@@ -78,7 +78,7 @@ export const m18: VaultModule = {
           'En español, "ir" y "venir" solo miran UNA posición: la tuya en el momento de hablar. El chino pega una PARTÍCULA de dirección a cada verbo: V + 来 (lái) = el movimiento viene HACIA aquí; V + 去 (qù) = el movimiento se aleja DE mí. La brújula del chino eres tú, el hablante.',
           'Salir tiene dos versiones según el rumbo: 出去 (chūqù) = "salir alejándome de aquí" — yo dejo el refugio y me marcho. 出来 (chūlái) = "salir acercándose a donde estoy yo" — el camarero sale de la cocina HACIA mi mesa. Si llamas a alguien que está dentro: 出来！ = "¡sal (hacia mí)!"',
           'Lo mismo con volver: 回来 (huílái) = volver AQUÍ, a donde está el que habla — 你回来了！ es el saludo cuando alguien entra a donde tú estás. 回去 (huíqù) = regresar ALLÁ: tú estás en casa y él vuelve al refugio → 他回去了. Decide la posición del hablante, no la geografía del mapa.',
-          'Y como las partículas se pegan a CUALQUIER verbo, hasta el préstamo se orienta: 借出去 = prestarlo (sale de mi mano, S-16), 借回来 = traerlo prestado (llega a mi mano). El español dice "ir/venir"; el chino pregunta "¿hacia mí o lejos de mí?".',
+          'Y como las partículas se pegan a CUALQUIER verbo, hasta el préstamo se orienta: 借出去 = prestarlo (sale de mi mano, S-18), 借回来 = traerlo prestado (llega a mi mano). El español dice "ir/venir"; el chino pregunta "¿hacia mí o lejos de mí?".',
           'Tip del Overseer: antes de elegir 来 o 去, pregúntate ¿dónde estoy YO? Ese punto fijo decide la dirección de todo el sector.',
         ], [
           ['他出去了。', 'tā chūqù le.', 'Él ha salido. (se fue de aquí)'],
@@ -103,7 +103,7 @@ export const m18: VaultModule = {
       ],
       [
         grammar('n-fangxiang', 'La ruta de oro: 一直 → 拐 → 到', [
-          'Las direcciones chinas se recitan como una receta, sin preposiciones: 一直走 (yìzhí zǒu) = "todo recto", 左拐 (zuǒ guǎi) = "girar a la izquierda", 右拐 (yòu guǎi) = "girar a la derecha", y al final llega el momento estrella del S-16: 到. Verbos apilados: el mapa se anda, no se describe.',
+          'Las direcciones chinas se recitan como una receta, sin preposiciones: 一直走 (yìzhí zǒu) = "todo recto", 左拐 (zuǒ guǎi) = "girar a la izquierda", 右拐 (yòu guǎi) = "girar a la derecha", y al final llega el momento estrella del S-18: 到. Verbos apilados: el mapa se anda, no se describe.',
           '一直 (yìzhí) es literalmente "directo-siempre": por eso también intensifica el tiempo ("siempre"). En direcciones es tu primera línea recta: 一直走，然后左拐 = "sigue recto y luego gira a la izquierda" — 然后 (ránhòu) = "después/luego", la cadencia entre pasos.',
           '起来 (qǐlái) es el sufijo que apunta HACIA ARRIBA: 站 (zhàn) = "estar de pie" → 站起来 = "ponerse de pie"; 拿起来 = "cogerlo alzándolo". Compáralo con 起床 (qǐchuáng, "levantarse de la cama"): la sílaba 起 es la flecha ascendente de todo el sector.',
           'Tip del Overseer: una dirección china es una LISTA DE ACCIONES — recto, giro, llegada. Nada de "gire a su derecha en la segunda calle": el chino dice camina, gira y ya habrás llegado.',

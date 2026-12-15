@@ -1,9 +1,8 @@
 /* ─────────────────────────────────────────────────────────────────────────────
    SECTOR 27 · HSK 2 — EL IDIOMA Y LA AUDITORÍA FINAL (módulo 15/15)
 
-   El sector del meta-aprendizaje: por fin tienes NOMBRES para las piezas del
-   chino (声调, 拼音, 汉字, 语法), la partícula de la biografía 过 y la
-   AUDITORÍA FINAL HSK 2 con el certificado del Overseer.
+   El sector del meta-aprendizaje: vocabulario sobre el idioma, la partícula
+   de experiencia 过 y el cierre de la ruta histórica HSK 2.0.
    ───────────────────────────────────────────────────────────────────────────── */
 
 import type { VaultModule } from '../../types/content'
@@ -14,7 +13,7 @@ export const m20: VaultModule = {
   hsk: 2,
   code: 'S-27',
   title: 'El Idioma y la Auditoría Final',
-  subtitle: '声调, 拼音, 汉字: anatomía del chino + protocolo HSK 2 completo',
+    subtitle: '声调, 拼音, 汉字: anatomía del chino + cierre de la ruta HSK 2.0',
   entries: [
     e('w-han-yu', '汉语', 'hànyǔ', 'chino (idioma)', '🇨🇳'),
     e('w-sheng-diao', '声调', 'shēngdiào', 'tono (del chino)', '🎼'),
@@ -23,7 +22,7 @@ export const m20: VaultModule = {
     e('w-ke-wen', '课文', 'kèwén', 'texto (de la lección)', '📖'),
     e('w-lian-xi', '练习', 'liànxí', 'practicar, ejercicio', '✏️', 'xí = practicar, ya conocido de 学习'),
     e('w-yu-fa', '语法', 'yǔfǎ', 'gramática', '🧠'),
-    e('w-guo4', '过', 'guò', 'marcador de experiencia', '🏅', 'ir+过 = haber ido alguna vez'),
+    e('w-guo4', '过', 'guo', 'marcador de experiencia (tono neutro)', '🏅', 'V+过 = haber hecho algo alguna vez'),
   ],
   lessons: [
     lesson(
@@ -65,10 +64,10 @@ export const m20: VaultModule = {
       ],
       [
         grammar('n-yufa', '语法: las cinco piezas de LEGO del HSK 2', [
-          'La gramática (语法) no es una lista de prohibiciones: es el MANUAL DE MONTAJE. Todo el HSK 2 se construye con cinco piezas, y ya las tienes en la mano. Repasémoslas una a una, sector por sector:',
-          '1) 了 = CAMBIO (S-11): 我吃了 = "ya he comido" — algo se completó o cambió de estado. No es "pasado": es una frontera. 2) 比 = COMPARACIÓN (S-15): 他比我忙 = "está más ocupado que yo" — el primer término compite contra el segundo y el adjetivo sentencia.',
-          '3) 正在 = EN DIRECTO (S-11): 我正在喝茶 = la acción pasa ahora mismo, cámara de vídeo. 4) V+过 = EXPERIENCIA (S-20, la siguiente lección): 我吃过羊肉 = "alguna vez en mi vida probé el cordero" — tu biografía entera en un sufijo.',
-          '5) V+到 = RESULTADO (S-16): 我找到了 = "lo encontré de verdad" — el intento se cumplió. Y las piezas se enchufan entre sí: 我正在找 = "estoy justo ahora buscando" (en directo + intento en curso).',
+          'La gramática (语法) no es una lista de prohibiciones: es el MANUAL DE MONTAJE. Aquí repasamos cinco patrones importantes del curso; no son un inventario completo del HSK 2 ni del HSK 3.0.',
+          '1) 了: marca un cambio o una situación nueva (S-13): 我吃了 = "ya he comido" en un contexto adecuado. 2) 比: comparación (S-17): 他比我忙 = "está más ocupado que yo".',
+          '3) 正在: acción en curso (S-13): 我正在喝茶 = "estoy bebiendo té ahora". 4) V+过: experiencia alguna vez (S-27): 我吃过羊肉 = "he probado cordero alguna vez".',
+          '5) V+到: resultado alcanzado (S-18): 我找到了 = "lo encontré". Los patrones se combinan: 我正在找猫 = "estoy buscando al gato".',
           'Tip del Overseer: cuando una frase te suene rara, desmóntala y nombra sus piezas. En el refugio nadie repara a ciegas: primero el plano, luego la llave.',
         ], [
           ['我吃了。', 'wǒ chī le.', 'Ya he comido. (了: cambio/completado)'],
@@ -91,10 +90,10 @@ export const m20: VaultModule = {
       ],
       [
         grammar('n-guo', '过: la partícula de la biografía', [
-          '过 (guò) pegado detrás de un verbo abre tu EXPEDIENTE: V+过 = "lo viví ALGUNA VEZ, en algún momento de mi vida". 我吃过羊肉 = "he probado el cordero" — no importa cuándo ni dónde: la experiencia YA figura en tu hoja de servicios.',
+          '过 (guo, tono neutro en este uso) pegado detrás de un verbo abre tu EXPEDIENTE: V+过 = "lo viví ALGUNA VEZ, en algún momento de mi vida". 我吃过羊肉 = "he probado el cordero" — no importa cuándo ni dónde: la experiencia YA figura en tu hoja de servicios.',
           'La negación borra la entrada entera: 没 + V + 过. 我没学过日语 = "nunca he estudiado japonés (en toda mi vida)". Y la pregunta clásica del pequeño comercio del refugio: 你吃过羊肉吗？ = "¿has probado el cordero alguna vez?".',
-          'El contraste que lo aclara todo — 过 vs 了 (S-11): 我吃了 = "comí" (UNA vez concreta, recién sucedida: foto del momento). 我吃过 = "alguna vez" (entrada del expediente: biografía). 了 cierra un evento; 过 certifica una experiencia.',
-          'Ojo: 过 también es verbo propio ("cruzar/pasar"), pero como sufijo va tras el verbo y se dice ligero, casi sin tono: 吃过, 学过, 去过 (qùguo, "haber ido alguna vez" — el literal de la entrada del banco).',
+          'El contraste que lo aclara todo — 过 vs 了 (S-13): 我吃了 puede presentar una comida ya realizada en un contexto concreto; 我吃过 expresa la experiencia de haberlo probado alguna vez. 了 y 过 no son equivalentes.',
+          '过 también es un verbo con tono 4 ("cruzar/pasar"). Como partícula de experiencia suele llevar tono neutro: 吃过, 学过, 去过 (qùguo, "haber ido alguna vez").',
           'Tip del Overseer: para hablar de TU vida, 过 es tu sello de "ya estuve allí". El refugio sella expedientes, no fotos.',
         ], [
           ['我吃过羊肉。', 'wǒ chīguo yángròu.', 'He probado el cordero (alguna vez).'],
@@ -105,7 +104,7 @@ export const m20: VaultModule = {
     ),
     lesson(
       'm20-l4',
-      'AUDITORÍA FINAL HSK 2',
+        'Cierre de la ruta HSK 2.0',
       'review',
       [
         match('w-han-yu', 'w-sheng-diao', 'w-pin-yin', 'w-han-zi', 'w-yu-fa'),
@@ -119,11 +118,11 @@ export const m20: VaultModule = {
         noteStep('n-finale-hsk2'),
       ],
       [
-        grammar('n-finale-hsk2', 'CERTIFICADO DEL OVERSEER: protocolo HSK 2 completo', [
-          'Auditoría final superada, morador. Has sellado los sectores S-13 a S-27: TODAS las palabras oficiales del HSK 2 en el registro del refugio (las ~130 de los sectores fundacionales más las de refuerzo de la segunda pasada) y — lo que de verdad importa — la CAJA DE HERRAMIENTAS completa. La partícula 了 ya no te asusta (cambio, no pasado), comparas con 比, cuentas experiencias con 过, piensas con 因为...所以..., eliges con 还是 y exclamas con 太...了.',
-          'Los últimos cinco sectores en una línea: S-16 te enseñó a dar (给, persona primero) y a lograr (V+到, misión cumplida); S-17 a navegar la era digital (上网, 发短信); S-18 a moverte sin perderte (来/去, 一直走, 左拐); S-19 a opinar como el Overseer (但是, 最, 越来越); S-20 a nombrar el propio idioma (声调, 拼音, 汉字, 语法).',
+        grammar('n-finale-hsk2', 'CIERRE DE LA RUTA HSK 2.0', [
+          'Auditoría del sector superada, morador. Has completado los sectores S-13 a S-27 de la ruta histórica HSK 2.0. Este hito registra el trabajo realizado aquí; no certifica que hayas cubierto el syllabus vigente HSK 3.0 ni que domines todas sus palabras. En estos sectores has practicado 了, 比, 过, 因为…所以…, 还是 y 太…了, entre otros patrones.',
+          'Un repaso de sectores: S-18 trabaja 给 y V+到; S-19, herramientas y vida digital; S-20, direcciones y V+来/V+去; S-21, opiniones y conectores; S-22 a S-26, vocabulario de refuerzo; S-27, vocabulario del idioma y experiencia con 过.',
           'Consejo de despedida: la memoria es un músculo de refugio — los repasos del SRS y la Radio del Refugio mantienen las compuertas abiertas. Cinco minutos al día valen más que una hora al mes: 我每天练习, dice el cartel de tu propio sector.',
-          'La siguiente puerta lleva a HSK 3: más conectores, más matices y las primeras historias largas. El Overseer firma aquí tu certificado, de su puño y letra: ACCESO CONCEDIDO.',
+          'La siguiente etapa es el tramo heredado HSK 2.0 de sectores S-28 a S-38, que sirve como puente hacia el syllabus HSK 3.0. ACCESO CONCEDIDO: continúa aprendiendo, morador.',
         ], [
           ['我的汉语越来越好了。', 'wǒ de hànyǔ yuèláiyuè hǎo le.', 'Mi chino mejora cada día.'],
           ['太好了！', 'tài hǎo le!', '¡Qué bien!'],

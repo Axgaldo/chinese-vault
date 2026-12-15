@@ -67,7 +67,7 @@ export const hsk0: VaultModule = {
           'El chino es un idioma tonal: la misma sílaba significa cosas distintas según la "melodía" con la que la pronuncies. El tono afecta a toda la sílaba.',
           'Mira el cuarteto clásico con la sílaba "ma":',
           '1 (alto y plano)   mā  妈  mamá\n2 (ascendente)      má  麻  cáñamo\n3 (baja y sube)     mǎ  马  caballo\n4 (descendente)     mà  骂  regañar',
-          'Tip de morador: el tono 3 en solitario suele pronunciarse bajo, sin subir demasiado. ¡Practica cantando cada tono!',
+          'Aislado, el tono 3 suele describirse como bajo y ascendente; en el habla conectada a menudo se queda bajo. Delante de otro tono 3 cambia su pronunciación a tono 2: 你好 se escribe nǐ hǎo, pero se pronuncia aproximadamente ní hǎo. El pinyin suele conservar aquí los tonos léxicos.',
         ], [
           ['妈', 'mā', 'mamá (tono 1)'],
           ['马', 'mǎ', 'caballo (tono 3)'],
@@ -98,7 +98,7 @@ export const hsk0: VaultModule = {
       [
         grammar('n-sonidos', 'Sonidos que no existen en español', [
           'El pinyin se lee casi como en español, pero hay trampas. Estas son las del refugio:',
-          '• b/p, d/t, g/k: la b, d y g chinas NO son como las españolas. Suena parecido, pero la p, t y k chinas van con un soplo fuerte de aire (aspiración).',
+          '• b/p, d/t, g/k: en mandarín, b/d/g son oclusivas sordas sin aspiración (no son las consonantes sonoras españolas); p/t/k son sordas con una aspiración marcada. Prueba con una tira de papel: pā la mueve más que bā.',
           '• j/q/x: familia "palatal". j = una "ch" SIN soplo (jiā), q = la misma "ch" CON soplo fuerte (qǐ), x = una "sh" suave y adelantada (xī). Van seguidas SIEMPRE de i/ü: qi, ju, xu.',
           '• zh/ch/sh: parecidas a "ch/sh" españolas pero con la lengua más atrás (zhōng, shí).',
           '• z/c/s: más adelantadas y "silbantes" (sì).',
@@ -127,7 +127,8 @@ export const hsk0: VaultModule = {
       ],
       [
         grammar('n-pinyin', 'Leer pinyin sin miedo', [
-          'El pinyin es tu mapa sonoro del chino. Cada sílaba = inicial + final + tono.',
+          'El pinyin es tu mapa sonoro del chino. Una sílaba suele tener inicial, final y tono; algunas no llevan inicial.',
+          'El pinyin escrito suele conservar los tonos léxicos aunque la pronunciación cambie por sandhi. Con dos terceros tonos seguidos, el primero se pronuncia como segundo: 你好 se escribe nǐ hǎo y se pronuncia aproximadamente ní hǎo.',
           'Ejemplo: nǐ = n (inicial) + i (final) + tono 3. hǎo = h + ao + tono 3.',
           'Dos reglas de oro del refugio:',
           "• El apóstrofo separa sílabas ambiguas: Xī'ān (dos sílabas: xī-ān).",

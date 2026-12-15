@@ -21,8 +21,8 @@ export const m1: VaultModule = {
     e('w-ni3', '你', 'nǐ', 'tú', '👉'),
     e('w-wo3', '我', 'wǒ', 'yo', '👤'),
     e('w-ni-men', '你们', 'nǐmen', 'vosotros, vosotras', '👥'),
-    e('w-hen3', '很', 'hěn', 'muy', '⭐'),
-    e('w-shi4', '是', 'shì', 'ser, estar', '✅'),
+    e('w-hen3', '很', 'hěn', 'muy', '⭐', 'ante adjetivos también puede funcionar como marcador de predicado'),
+    e('w-shi4', '是', 'shì', 'ser, estar', '✅', 'identifica o clasifica; no se usa para ubicación ni con adjetivos'),
     e('w-bu4', '不', 'bù', 'no', '❌', 'bú delante de tono 4: bú shì'),
     e('w-ma5', '吗', 'ma', 'partícula de pregunta', '❓', 'se escribe sin tono'),
     e('w-qing3', '请', 'qǐng', 'por favor', '🙇'),
@@ -58,11 +58,11 @@ export const m1: VaultModule = {
       ],
       [
         grammar('n-dai-ci', '我你他她: la caja de los pronombres', [
-          'El chino tiene una caja de pronombres más pequeña que la española: solo CUATRO en singular, y el género vive en el ESCRITO, no en el sonido:',
+          'En este tramo empezamos con cuatro pronombres personales básicos. En tercera persona singular, 他 y 她 se pronuncian igual (tā), pero se escriben distinto:',
           '我 (wǒ) = yo · 你 (nǐ) = tú · 他 (tā) = él · 她 (tā) = ella',
-          '他 y 她 suenan EXACTAMENTE igual (tā): el oído nunca distingue el género — solo el ojo. Más adelante veremos que también existe 您 (nín, usted): la caja tiene un estante de cortesía.',
+          '他 y 她 suenan igual (tā): el oído no distingue el género; el carácter sí. También existen formas como 它 (cosas/animales en la escritura) y 您 (nín, tratamiento cortés).',
           '¿Y los plurales? 们 (men) convierte PERSONAS en plural, como un sello que se estampa detrás: 你 → 你们 (nǐmen, vosotros). Aprende el sello 们 una sola vez y te servirá para siempre: 我们 (wǒmen, nosotros) y 他们 (tāmen, ellos) llegan en el Sector 4, pero el mecanismo ya es tuyo.',
-          'Tip del Overseer: 很 (hěn, "muy") es el pegamento entre pronombre y estado: 我很好 = "yo muy-bien". Sin 很, 我好 suena raro o a exclamación. Guárdalo junto a los pronombres: van siempre juntos.',
+          'Tip del Overseer: 很 suele aparecer delante de un adjetivo predicativo: 我很好 puede significar "estoy bien" o, con énfasis, "estoy muy bien". No siempre equivale a "muy", y los adjetivos también pueden aparecer sin 很 según el contexto.',
           'Coloquial del día: 呢 (ne) — la partícula del ¿y tú/¿y eso?: 你呢？ = "¿y tú?", 你妈妈呢？ = "¿y tu madre?". No tiene tono propio y no cuenta como palabra nueva: es un eco que devuelve la pregunta.',
         ], [
           ['你们好！', 'nǐmen hǎo!', '¡Hola (a varios)!'],
@@ -97,6 +97,7 @@ export const m1: VaultModule = {
           'El chino no cambia el orden de la frase para preguntar: añades 吗 al final y ya tienes pregunta.',
           '你好 → 你好吗. En español sería como decir "¿tú bueno?" sin cambiar nada más.',
           ' 吗 siempre se escribe SIN marca de tono: es la partícula neutral por excelencia.',
+          '是 (shì) identifica o clasifica: 我是学生 = "soy estudiante". Para ubicación se usa 在 (我在学校) y para cualidades, 很 + adjetivo (我很好); no traduzcas 是 automáticamente como el "estar" español.',
         ], [
           ['你好吗？', 'nǐ hǎo ma?', '¿Cómo estás?'],
           ['你是学生吗？', 'nǐ shì xuésheng ma?', '¿Eres estudiante?'],

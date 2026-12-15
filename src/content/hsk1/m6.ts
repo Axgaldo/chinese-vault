@@ -22,7 +22,7 @@ export const m6: VaultModule = {
     e('w-cha2', '茶', 'chá', 'té', '🍵'),
     e('w-mi-fan', '米饭', 'mǐfàn', 'arroz (cocinado)', '🍚'),
     e('w-ping-guo', '苹果', 'píngguǒ', 'manzana', '🍎'),
-    e('w-ji-rou', '鸡肉', 'jīrōu', 'pollo (carne)', '🍗'),
+    e('w-ji-rou', '鸡肉', 'jīròu', 'pollo (carne)', '🍗'),
     e('w-niu-nai', '牛奶', 'niúnǎi', 'leche', '🥛'),
     e('w-shui-guo', '水果', 'shuǐguǒ', 'fruta', '🍉'),
     e('w-cai4', '菜', 'cài', 'plato, comida, verdura', '🥬'),
