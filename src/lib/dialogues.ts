@@ -1047,6 +1047,22 @@ export const DIALOGUES: Dialogue[] = [
       { who: 'B', hanzi: '谢谢！', pinyin: 'xièxie!', es: '¡Gracias!' },
     ],
   },
+
+  /* ── S-45 Naturaleza y medio ambiente (HSK 4) ─────────────────────── */
+  {
+    id: 'dlg-medioambiente-1',
+    sector: 'm38',
+    topic: 'Naturaleza',
+    title: 'El aire de la superficie',
+    lines: [
+      { who: 'A', hanzi: '你觉得这里的空气怎么样？', pinyin: 'nǐ juéde zhèlǐ de kōngqì zěnmeyàng?', es: '¿Qué te parece el aire de aquí?' },
+      { who: 'B', hanzi: '不太好，污染很严重。', pinyin: 'bú tài hǎo, wūrǎn hěn yánzhòng.', es: 'No es muy bueno; la contaminación es grave.' },
+      { who: 'A', hanzi: '我们应该保护环境。', pinyin: 'wǒmen yīnggāi bǎohù huánjìng.', es: 'Deberíamos proteger el medio ambiente.' },
+      { who: 'B', hanzi: '对，还要节约能源。', pinyin: 'duì, hái yào jiéyuē néngyuán.', es: 'Sí, y también ahorrar energía.' },
+      { who: 'A', hanzi: '我们可以坐地铁，少开车。', pinyin: 'wǒmen kěyǐ zuò dìtiě, shǎo kāi chē.', es: 'Podemos tomar el metro y conducir menos.' },
+      { who: 'B', hanzi: '好主意！为了地球。', pinyin: 'hǎo zhǔyì! wèile dìqiú.', es: '¡Buena idea! Por la Tierra.' },
+    ],
+  },
 ]
 
 /** Diálogos desbloqueados: los del sector completado (todas sus lecciones) */
