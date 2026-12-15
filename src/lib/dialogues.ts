@@ -1191,6 +1191,22 @@ export const DIALOGUES: Dialogue[] = [
       { who: 'B', hanzi: '一定来！我要坚持锻炼。', pinyin: 'yídìng lái! wǒ yào jiānchí duànliàn.', es: '¡Seguro que vengo! Quiero mantener el entrenamiento.' },
     ],
   },
+
+  /* ── S-54 Lengua y aprendizaje (HSK 4) ────────────────────────────── */
+  {
+    id: 'dlg-idiomas-1',
+    sector: 'm47',
+    topic: 'Estudios',
+    title: 'Métodos de estudio',
+    lines: [
+      { who: 'A', hanzi: '你学汉语多久了？', pinyin: 'nǐ xué hànyǔ duō jiǔ le?', es: '¿Cuánto tiempo llevas estudiando chino?' },
+      { who: 'B', hanzi: '一年了，但是口语还不好。', pinyin: 'yì nián le, dànshì kǒuyǔ hái bù hǎo.', es: 'Un año, pero mi expresión oral aún no es buena.' },
+      { who: 'A', hanzi: '你每天阅读吗？', pinyin: 'nǐ měitiān yuèdú ma?', es: '¿Lees todos los días?' },
+      { who: 'B', hanzi: '读，我的词汇进步很大。', pinyin: 'dú, wǒ de cíhuì jìnbù hěn dà.', es: 'Sí, mi vocabulario ha mejorado mucho.' },
+      { who: 'A', hanzi: '遇到生词要查词典。', pinyin: 'yùdào shēngcí yào chá cídiǎn.', es: 'Cuando encuentres palabras nuevas, consulta el diccionario.' },
+      { who: 'B', hanzi: '好，谢谢你！', pinyin: 'hǎo, xièxie nǐ!', es: 'Vale, ¡gracias!' },
+    ],
+  },
 ]
 
 /** Diálogos desbloqueados: los del sector completado (todas sus lecciones) */
