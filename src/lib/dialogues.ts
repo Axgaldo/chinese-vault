@@ -1431,6 +1431,22 @@ export const DIALOGUES: Dialogue[] = [
       { who: 'B', hanzi: '好，一起想办法。', pinyin: 'hǎo, yìqǐ xiǎng bànfǎ.', es: 'Vale, pensemos juntos una solución.' },
     ],
   },
+
+  /* ── S-69 Agricultura y campo (HSK 4) ─────────────────────────────── */
+  {
+    id: 'dlg-campo-1',
+    sector: 'm62',
+    topic: 'Campo',
+    title: 'La granja del refugio',
+    lines: [
+      { who: 'A', hanzi: '这片土地种什么？', pinyin: 'zhè piàn tǔdì zhòng shénme?', es: '¿Qué se cultiva en esta tierra?' },
+      { who: 'B', hanzi: '种水稻和蔬菜。', pinyin: 'zhòng shuǐdào hé shūcài.', es: 'Arroz y verduras.' },
+      { who: 'A', hanzi: '需要灌溉吗？', pinyin: 'xūyào guàngài ma?', es: '¿Hace falta irrigación?' },
+      { who: 'B', hanzi: '需要，水不够。', pinyin: 'xūyào, shuǐ bú gòu.', es: 'Sí, no hay bastante agua.' },
+      { who: 'A', hanzi: '农民们辛苦了。', pinyin: 'nóngmínmen xīnkǔ le.', es: 'Los campesinos se han esforzado mucho.' },
+      { who: 'B', hanzi: '秋天一定有好收获。', pinyin: 'qiūtiān yídìng yǒu hǎo shōuhuò.', es: 'En otoño seguro que habrá una buena cosecha.' },
+    ],
+  },
 ]
 
 /** Diálogos desbloqueados: los del sector completado (todas sus lecciones) */
