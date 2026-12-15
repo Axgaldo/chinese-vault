@@ -1175,6 +1175,22 @@ export const DIALOGUES: Dialogue[] = [
       { who: 'B', hanzi: '太好了，我买票。', pinyin: 'tài hǎo le, wǒ mǎi piào.', es: '¡Genial! Compro las entradas.' },
     ],
   },
+
+  /* ── S-53 Deporte y vida sana (HSK 4) ─────────────────────────────── */
+  {
+    id: 'dlg-deporte-1',
+    sector: 'm46',
+    topic: 'Deporte',
+    title: 'El partido del mes',
+    lines: [
+      { who: 'A', hanzi: '你喜欢什么运动？', pinyin: 'nǐ xǐhuan shénme yùndòng?', es: '¿Qué deporte te gusta?' },
+      { who: 'B', hanzi: '我喜欢踢足球。', pinyin: 'wǒ xǐhuan tī zúqiú.', es: 'Me gusta jugar al fútbol.' },
+      { who: 'A', hanzi: '你们球队有教练吗？', pinyin: 'nǐmen qiúduì yǒu jiàoliàn ma?', es: '¿Vuestro equipo tiene entrenador?' },
+      { who: 'B', hanzi: '有，他很严格。', pinyin: 'yǒu, tā hěn yángé.', es: 'Sí, es muy estricto.' },
+      { who: 'A', hanzi: '下个月有比赛，你来吗？', pinyin: 'xià ge yuè yǒu bǐsài, nǐ lái ma?', es: 'El mes que viene hay partido, ¿vienes?' },
+      { who: 'B', hanzi: '一定来！我要坚持锻炼。', pinyin: 'yídìng lái! wǒ yào jiānchí duànliàn.', es: '¡Seguro que vengo! Quiero mantener el entrenamiento.' },
+    ],
+  },
 ]
 
 /** Diálogos desbloqueados: los del sector completado (todas sus lecciones) */
