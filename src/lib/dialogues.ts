@@ -1495,6 +1495,22 @@ export const DIALOGUES: Dialogue[] = [
       { who: 'B', hanzi: '好，我也去看看心理医生。', pinyin: 'hǎo, wǒ yě qù kànkan xīnlǐ yīshēng.', es: 'Vale, también iré a ver al psicólogo.' },
     ],
   },
+
+  /* ── S-73 Auditoría de la oleada 2 (HSK 4) ────────────────────────── */
+  {
+    id: 'dlg-oleada2-1',
+    sector: 'm66',
+    topic: 'Balance',
+    title: 'Revisión de la oleada',
+    lines: [
+      { who: 'A', hanzi: '这一段时间你学了什么？', pinyin: 'zhè yí duàn shíjiān nǐ xué le shénme?', es: '¿Qué has aprendido en este tiempo?' },
+      { who: 'B', hanzi: '很多实用的词，比如理财和急救。', pinyin: 'hěn duō shíyòng de cí, bǐrú lǐcái hé jíjiù.', es: 'Muchas palabras prácticas, como finanzas y primeros auxilios.' },
+      { who: 'A', hanzi: '哪个最难？', pinyin: 'nǎ ge zuì nán?', es: '¿Cuál es el más difícil?' },
+      { who: 'B', hanzi: '金融方面的词。', pinyin: 'jīnróng fāngmiàn de cí.', es: 'Las palabras de finanzas.' },
+      { who: 'A', hanzi: '多复习就好了。', pinyin: 'duō fùxí jiù hǎo le.', es: 'Con repasar más basta.' },
+      { who: 'B', hanzi: '对，坚持就是胜利。', pinyin: 'duì, jiānchí jiù shì shènglì.', es: 'Sí, la constancia es la victoria.' },
+    ],
+  },
 ]
 
 /** Diálogos desbloqueados: los del sector completado (todas sus lecciones) */
