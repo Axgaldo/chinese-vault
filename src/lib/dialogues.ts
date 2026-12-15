@@ -1079,6 +1079,22 @@ export const DIALOGUES: Dialogue[] = [
       { who: 'B', hanzi: '好主意！', pinyin: 'hǎo zhǔyì!', es: '¡Buena idea!' },
     ],
   },
+
+  /* ── S-47 Amor y relaciones (HSK 4) ───────────────────────────────── */
+  {
+    id: 'dlg-amor-1',
+    sector: 'm40',
+    topic: 'Relaciones',
+    title: 'La pareja del refugio',
+    lines: [
+      { who: 'A', hanzi: '你觉得他们感情怎么样？', pinyin: 'nǐ juéde tāmen gǎnqíng zěnmeyàng?', es: '¿Qué te parece su relación?' },
+      { who: 'B', hanzi: '很好，他们很浪漫。', pinyin: 'hěn hǎo, tāmen hěn làngmàn.', es: 'Muy buena; son muy románticos.' },
+      { who: 'A', hanzi: '但是有时候也吵架。', pinyin: 'dànshì yǒushíhou yě chǎojià.', es: 'Pero a veces también discuten.' },
+      { who: 'B', hanzi: '吵架没关系，重要的是理解和尊重。', pinyin: 'chǎojià méi guānxi, zhòngyào de shì lǐjiě hé zūnzhòng.', es: 'Discutir no importa; lo importante es comprender y respetar.' },
+      { who: 'A', hanzi: '对，还有信任。', pinyin: 'duì, hái yǒu xìnrèn.', es: 'Sí, y también confianza.' },
+      { who: 'B', hanzi: '他们很快就会和好的。', pinyin: 'tāmen hěn kuài jiù huì héhǎo de.', es: 'Pronto harán las paces.' },
+    ],
+  },
 ]
 
 /** Diálogos desbloqueados: los del sector completado (todas sus lecciones) */
