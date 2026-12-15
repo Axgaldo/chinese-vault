@@ -1223,6 +1223,22 @@ export const DIALOGUES: Dialogue[] = [
       { who: 'B', hanzi: '对，尊重最重要。', pinyin: 'duì, zūnzhòng zuì zhòngyào.', es: 'Sí, el respeto es lo más importante.' },
     ],
   },
+
+  /* ── S-56 Ley y derechos (HSK 4) ──────────────────────────────────── */
+  {
+    id: 'dlg-ley-1',
+    sector: 'm49',
+    topic: 'Sociedad',
+    title: 'Normas de la superficie',
+    lines: [
+      { who: 'A', hanzi: '你知道这里的法律吗？', pinyin: 'nǐ zhīdào zhèlǐ de fǎlǜ ma?', es: '¿Conoces las leyes de aquí?' },
+      { who: 'B', hanzi: '知道一点，规则很严格。', pinyin: 'zhīdào yìdiǎn, guīzé hěn yángé.', es: 'Un poco; las normas son muy estrictas.' },
+      { who: 'A', hanzi: '在公共场所不能吸烟。', pinyin: 'zài gōnggòng chǎngsuǒ bù néng xīyān.', es: 'No se puede fumar en lugares públicos.' },
+      { who: 'B', hanzi: '这是法律还是规则？', pinyin: 'zhè shì fǎlǜ háishì guīzé?', es: '¿Es una ley o una norma?' },
+      { who: 'A', hanzi: '是法律，违法要罚款。', pinyin: 'shì fǎlǜ, wéifǎ yào fákuǎn.', es: 'Es una ley; si la infringes, hay multa.' },
+      { who: 'B', hanzi: '明白了，安全第一。', pinyin: 'míngbai le, ānquán dì yī.', es: 'Entendido: la seguridad es lo primero.' },
+    ],
+  },
 ]
 
 /** Diálogos desbloqueados: los del sector completado (todas sus lecciones) */
