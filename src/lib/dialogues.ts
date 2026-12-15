@@ -1367,6 +1367,22 @@ export const DIALOGUES: Dialogue[] = [
       { who: 'B', hanzi: '只要利息不高，没问题。', pinyin: 'zhǐyào lìxī bù gāo, méi wèntí.', es: 'Mientras el interés no sea alto, no hay problema.' },
     ],
   },
+
+  /* ── S-65 Construcción y oficios (HSK 4) ──────────────────────────── */
+  {
+    id: 'dlg-obra-1',
+    sector: 'm58',
+    topic: 'Trabajo',
+    title: 'Presupuesto de reforma',
+    lines: [
+      { who: 'A', hanzi: '我想装修厨房。', pinyin: 'wǒ xiǎng zhuāngxiū chúfáng.', es: 'Quiero reformar la cocina.' },
+      { who: 'B', hanzi: '这个工程要多少钱？', pinyin: 'zhège gōngchéng yào duōshao qián?', es: '¿Cuánto cuesta esta obra?' },
+      { who: 'A', hanzi: '先要设计，还要买材料。', pinyin: 'xiān yào shèjì, hái yào mǎi cáiliào.', es: 'Primero hace falta el diseño y también comprar los materiales.' },
+      { who: 'B', hanzi: '工人什么时候来？', pinyin: 'gōngrén shénme shíhou lái?', es: '¿Cuándo vienen los obreros?' },
+      { who: 'A', hanzi: '下周一。水管和电都要安装。', pinyin: 'xià zhōu yī. shuǐguǎn hé diàn dōu yào ānzhuāng.', es: 'El lunes que viene. Hay que instalar tuberías y electricidad.' },
+      { who: 'B', hanzi: '需要我帮你修理门吗？', pinyin: 'xūyào wǒ bāng nǐ xiūlǐ mén ma?', es: '¿Quieres que te arregle la puerta?' },
+    ],
+  },
 ]
 
 /** Diálogos desbloqueados: los del sector completado (todas sus lecciones) */
