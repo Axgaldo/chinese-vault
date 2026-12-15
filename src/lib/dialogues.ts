@@ -1239,6 +1239,22 @@ export const DIALOGUES: Dialogue[] = [
       { who: 'B', hanzi: '明白了，安全第一。', pinyin: 'míngbai le, ānquán dì yī.', es: 'Entendido: la seguridad es lo primero.' },
     ],
   },
+
+  /* ── S-57 Política y sociedad (HSK 4) ─────────────────────────────── */
+  {
+    id: 'dlg-politica-1',
+    sector: 'm50',
+    topic: 'Sociedad',
+    title: 'Día de elecciones',
+    lines: [
+      { who: 'A', hanzi: '你关心政治吗？', pinyin: 'nǐ guānxīn zhèngzhì ma?', es: '¿Te interesa la política?' },
+      { who: 'B', hanzi: '关心一点，经济最重要。', pinyin: 'guānxīn yìdiǎn, jīngjì zuì zhòngyào.', es: 'Un poco; la economía es lo más importante.' },
+      { who: 'A', hanzi: '这次选举你会投票吗？', pinyin: 'zhè cì xuǎnjǔ nǐ huì tóupiào ma?', es: '¿Vas a votar en estas elecciones?' },
+      { who: 'B', hanzi: '会，每个公民都应该投票。', pinyin: 'huì, měi ge gōngmín dōu yīnggāi tóupiào.', es: 'Sí, todo ciudadano debería votar.' },
+      { who: 'A', hanzi: '你觉得新政策怎么样？', pinyin: 'nǐ juéde xīn zhèngcè zěnmeyàng?', es: '¿Qué te parece la nueva política?' },
+      { who: 'B', hanzi: '对农村很好。', pinyin: 'duì nóngcūn hěn hǎo.', es: 'Es muy buena para el campo.' },
+    ],
+  },
 ]
 
 /** Diálogos desbloqueados: los del sector completado (todas sus lecciones) */
