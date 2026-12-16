@@ -53,30 +53,31 @@ The current framework describes learning outcomes through tasks, topics, vocabul
 ## Verified inventory check: pilot vs official Level 4 (2026-12-16)
 
 Run `npm run hsk3:coverage` (add `--details` through `npx tsx scripts/hsk3-coverage.ts --details`)
-for the current numbers and lists. Snapshot for the 36-module HSK 4 pilot (340 entries; S-74 is the
-first module authored from the verified inventory):
+for the current numbers and lists. Snapshot for the 51-module HSK 4 pilot (490 entries; S-74 and the
+S-75..S-89 batch are authored from the verified inventory):
 
 | Classification of the 1000 official Level 4 headwords | Rows | Share |
 | --- | ---: | ---: |
-| Taught as HSK 4 pilot entry (exact headword) | 126 | 12.6% |
+| Taught as HSK 4 pilot entry (exact headword) | 276 | 27.6% |
 | Defined only in legacy earlier modules | 31 | 3.1% |
-| Contextual only in HSK 4 (substring in build/example/dialogue) | 123 | 12.3% |
-| Missing from the HSK 4 pilot | 720 | 72.0% |
+| Contextual only in HSK 4 (substring in build/example/dialogue) | 115 | 11.5% |
+| Missing from the HSK 4 pilot | 578 | 57.8% |
 
-Progress log: S-74 (`m67`, “La casa y el alquiler”, 2026-12-16) adds ten official missing headwords
-— 房东, 房租, 出租, 租, 家具, 客厅, 镜子, 窗, 挂, 擦 — taking official taught coverage from 116 to 126.
-Continue with small 10-headword modules taken from `npm run hsk3:coverage -- --details` (or the JSON),
-always checking ids/hanzi against existing entries. Next pending mappings: grammar, tasks, topics and
-character production.
+Progress log: S-74 (`m67`, 10 official words) plus accelerated batch 1 (`src/content/hsk4/batch1.ts`,
+m68–m82 / S-75–S-89, 150 official words generated from `scripts/hsk4-batches/batch1.json` via
+`scripts/generate-hsk4-batch.ts`). The batch has entries, drills and audits; bespoke grammar notes,
+builds and dialogues are pending enrichment. Continue taking official gaps from
+`npm run hsk3:coverage -- --details` and update this log. Next pending mappings: grammar, tasks, topics
+and character production.
 
-- **214 of the 340 HSK 4 pilot entries are not in the official Level 4 vocabulary list.** Decision
+- **214 of the 490 HSK 4 pilot entries are not in the official Level 4 vocabulary list.** Decision
   (2026-12-16): **keep them, do not delete content**; they remain as **ampliación** (pilot extension)
   in the coverage audit and do not count as official Level 4 coverage. A one-off cross-check against
   the full official vocabulary showed 122 are official Level 5 words, 36 are Level 6, 21 are Level 3,
   17 are Level 7–9, 5 are Level 2, 1 is marked Level 5/7–9, and 12 are not listed as headwords (e.g.
   入职, 点菜, 省钱, 取款, 科学家). Treat the pilot as trial material, not as a current Level 4
   vocabulary set.
-- **Characters:** 155 of the 441 official Level 4 reading characters (35.1%) occur in HSK 4 entry
+- **Characters:** 214 of the 441 official Level 4 reading characters (48.5%) occur in HSK 4 entry
   headwords. Grammar, tasks and topics have not yet been mapped item by item.
 - The existing `hsk: 4` label remains a provisional pilot tag. New content should target the
   verified inventory first (official Level 4 gaps + official tasks/topics/grammar), not open new
@@ -84,7 +85,7 @@ character production.
   way in `npm run hsk3:coverage`; no content is removed, but they are not counted as official Level 4
   coverage.
 
-## Pilot status: S-39 to S-74
+## Pilot status: S-39 to S-89
 
 - `src/content/hsk4/m32.ts` (S-39, “Trabajo y entrevistas”) opened the HSK 4 pilot: ten high-frequency headwords in two five-word lessons plus a review audit, with builds and one Radio dialogue.
 - S-40 to S-58 follow the same small pattern (ten headwords, two lessons, one audit, one dialogue) across work, city life, studies, health, personality, nature, food, relationships, money, travel, family, technology, art, sport, language, culture, law, politics and media.
@@ -92,6 +93,7 @@ character production.
 - A second wave (S-60 to S-72, `m53`–`m65`) extends the pilot with emergencies, digital life, diet, errands, banking, construction, neighborhood services, recycling, community, agriculture, cinema, business and wellbeing, using the same lesson/audit/dialogue shape.
 - `src/content/hsk4/m66.ts` (S-73, “Auditoría de la oleada 2”) closes the second wave with three mixed review lessons and no new vocabulary.
 - `src/content/hsk4/m67.ts` (S-74, “La casa y el alquiler”) opens the inventory-driven phase: ten official Level 4 missing headwords, two lessons, audit and dialogue.
+- `src/content/hsk4/batch1.ts` (m68–m82, S-75–S-89) adds 150 official Level 4 missing headwords in 15 modules with drills and audits, generated from `scripts/hsk4-batches/batch1.json`; grammar notes/builds/dialogues for these modules remain pending.
 - Its `hsk: 4` label means “pilot material intended for Level 4”, not verified coverage of the current CTI syllabus. The lesson and module copy state this provisional status.
 - Next units should stay small (≤5 new headwords per lesson), recycle these words, and extend the same scenario before moving to a new topic.
 
