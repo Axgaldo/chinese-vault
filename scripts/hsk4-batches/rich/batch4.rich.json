@@ -1,0 +1,272 @@
+{
+  "m113": {
+    "note": {
+      "id": "n-b4-m113",
+      "title": "安检, 按 y 背: seguridad y carácter",
+      "body": [
+        "En este sector repasas acciones cotidianas: 安检 es la inspección de seguridad, 按 significa pulsar (un botón) y 背 (bēi) es cargar algo a la espalda. 表 es el reloj de pulsera o muñeca, y 北部 indica la zona norte de un lugar.",
+        "Tip del Overseer: 并 (y, además) une verbos o ideas, mientras que 笨 describe a alguien torpe o poco hábil. 棒 es justo lo contrario: estupendo, excelente. Para decir que algo resulta cómodo o útil usa 便于."
+      ],
+      "examples": [
+        ["请在这里过安检。", "qǐng zài zhèlǐ guò ānjiǎn.", "Pase por el control de seguridad aquí, por favor."],
+        ["他背着一个大包。", "tā bēi zhe yí gè dà bāo.", "Lleva un bolso grande a la espalda."]
+      ]
+    },
+    "builds": [
+      ["这块表很漂亮。", "zhè kuài biǎo hěn piàoliang.", "Este reloj es muy bonito."],
+      ["北部有很多山。", "běibù yǒu hěn duō shān.", "En el norte hay muchas montañas."]
+    ]
+  },
+  "m114": {
+    "note": {
+      "id": "n-b4-m114",
+      "title": "Conectores: 不仅, 不过 y 不得不",
+      "body": [
+        "Este sector reúne conectores que dan matiz a tus frases: 不仅 (no solo) y 不光 (no solo... sino también) abren una idea que luego se completa con 并且 (además). 不过 (pero, sin embargo) marca un contraste suave.",
+        "Tip del Overseer: 不得不 significa 'no tener más remedio que' y va seguido de un verbo: 我不得不去. 不管 y 不论 son casi sinónimos y se combinan con 都: 不管多忙, 他都学习. No confundas 部 (parte, departamento) con 步 (paso)."
+      ],
+      "examples": [
+        ["我想去，不过我没时间。", "wǒ xiǎng qù, búguò wǒ méi shíjiān.", "Quiero ir, pero no tengo tiempo."],
+        ["她不仅聪明，并且很努力。", "tā bùjǐn cōngming, bìngqiě hěn nǔlì.", "No solo es inteligente, sino que además es muy trabajadora."]
+      ]
+    },
+    "builds": [
+      ["我不得不回家。", "wǒ bùdébù huí jiā.", "No tengo más remedio que volver a casa."],
+      ["请你再走一步。", "qǐng nǐ zài zǒu yí bù.", "Da un paso más, por favor."]
+    ]
+  },
+  "m115": {
+    "note": {
+      "id": "n-b4-m115",
+      "title": "此, 从来 y 乘: ciudad y tiempo",
+      "body": [
+        "Aquí aprendes palabras para hablar de la ciudad y del tiempo: 城 es ciudad (también muralla), 厂 es fábrica y 场 es el clasificador de eventos deportivos o culturales, como en 一场比赛.",
+        "Tip del Overseer: 从来 se usa casi siempre con negación (从来没去过 = nunca he ido). 此外 añade información (además), 此次 significa 'esta vez' y 从中 indica 'de ahí, de entre ellos'. 乘 es montar en un medio de transporte: 乘火车, 乘飞机."
+      ],
+      "examples": [
+        ["我们乘火车去北京。", "wǒmen chéng huǒchē qù Běijīng.", "Vamos a Pekín en tren."],
+        ["我从来没去过上海。", "wǒ cónglái méi qùguo Shànghǎi.", "Nunca he ido a Shanghái."]
+      ]
+    },
+    "builds": [
+      ["这座城市很大。", "zhè zuò chéngshì hěn dà.", "Esta ciudad es muy grande."],
+      ["此次会议很重要。", "cǐ cì huìyì hěn zhòngyào.", "Esta reunión es muy importante."]
+    ]
+  },
+  "m116": {
+    "note": {
+      "id": "n-b4-m116",
+      "title": "打印, 打扰 y 打工: acciones diarias",
+      "body": [
+        "Este sector agrupa verbos de la vida diaria: 打印 es imprimir (con la 打印机, impresora), 答 es responder y 打扰 es molestar o interrumpir, muy útil para pedir perdón: 打扰一下.",
+        "Tip del Overseer: 打工 significa trabajar por cuenta ajena, normalmente en un empleo temporal. 打败 es derrotar a un rival u oponente, y 存 es guardar o depositar (dinero, archivos). 粗 describe algo grueso o tosco; 村 es aldea, pueblo pequeño."
+      ],
+      "examples": [
+        ["这台打印机坏了。", "zhè tái dǎyìnjī huài le.", "Esta impresora está averiada."],
+        ["对不起，打扰你了。", "duìbuqǐ, dǎrǎo nǐ le.", "Perdón por molestarte."]
+      ]
+    },
+    "builds": [
+      ["请帮我打印文件。", "qǐng bāng wǒ dǎyìn wénjiàn.", "Ayúdame a imprimir el documento, por favor."],
+      ["他周末在打工。", "tā zhōumò zài dǎgōng.", "Él trabaja los fines de semana."]
+    ]
+  },
+  "m117": {
+    "note": {
+      "id": "n-b4-m117",
+      "title": "待, 当 y 到底: lugares y caminos",
+      "body": [
+        "En este sector repasas palabras para hablar de lugares y recorridos: 道 es camino o vía (también clasificador de platos: 一道菜), 底 es el fondo o la base, y 待 (dāi) significa quedarse en un sitio.",
+        "Tip del Overseer: 当 (dāng) se usa para 'cuando' o 'actuar como': 当老师. 到底 refuerza preguntas (¿al final...?), mientras que 倒 (dào) es caer o derramar, y 掉 también es caer o perder. Ojo: 道 y 倒 suenan parecido, fíjate en el tono."
+      ],
+      "examples": [
+        ["这道菜很好吃。", "zhè dào cài hěn hǎochī.", "Este plato está buenísimo."],
+        ["他到底想说什么？", "tā dàodǐ xiǎng shuō shénme?", "¿Qué quiere decir al final?"]
+      ]
+    },
+    "builds": [
+      ["他在家待了三天。", "tā zài jiā dāi le sān tiān.", "Se quedó en casa tres días."],
+      ["小心别让杯子掉下来。", "xiǎoxīn bié ràng bēizi diào xiàlái.", "Cuidado, no dejes que se caiga el vaso."]
+    ]
+  },
+  "m118": {
+    "note": {
+      "id": "n-b4-m118",
+      "title": "订, 动车 y 对于: reservas y grupos",
+      "body": [
+        "Este sector te da herramientas para reservar y hablar de grupos: 订 es reservar o encargar (订票, 订酒店), 定 es fijar o decidir (定时间), y 队 es equipo o fila (一队人).",
+        "Tip del Overseer: 对于 significa 'en cuanto a' y suele abrir la frase: 对于这件事, 我有想法. 而 es un conector que une o contrasta ideas. 东部 es la zona este, y 动车 abrevia el tren rápido. 法 es ley o método; 烦 es sentirse molesto o fastidiado."
+      ],
+      "examples": [
+        ["我已经订了动车票。", "wǒ yǐjīng dìng le dòngchē piào.", "Ya he reservado el billete del tren rápido."],
+        ["我对于这件事很烦。", "wǒ duìyú zhè jiàn shì hěn fán.", "Estoy muy fastidiado por este asunto."]
+      ]
+    },
+    "builds": [
+      ["我想订一张车票。", "wǒ xiǎng dìng yì zhāng chēpiào.", "Quiero reservar un billete de tren."],
+      ["东部的城市很漂亮。", "dōngbù de chéngshì hěn piàoliang.", "Las ciudades del este son muy bonitas."]
+    ]
+  },
+  "m119": {
+    "note": {
+      "id": "n-b4-m119",
+      "title": "付, 费 y 父女: familia y gasto",
+      "body": [
+        "Aquí practicas el vocabulario del gasto y la familia: 付 es pagar (付钱), 费 es gasto o coste (学费, 车费) y 份 es el clasificador de porciones o documentos (一份报纸).",
+        "Tip del Overseer: 父女 es padre e hija, y 父子 es padre e hijo; con madre se dice 母女 y 母子. 分为 significa dividirse en (分为三部分). 改 es cambiar o corregir, 干 (gān) es seco, y 赶 es darse prisa: 赶时间."
+      ],
+      "examples": [
+        ["这对父女长得很像。", "zhè duì fùnǚ zhǎng de hěn xiàng.", "Este padre y su hija se parecen mucho."],
+        ["请在这里付钱。", "qǐng zài zhèlǐ fù qián.", "Pague aquí, por favor."]
+      ]
+    },
+    "builds": [
+      ["这本书分为三部分。", "zhè běn shū fēnwéi sān bùfen.", "Este libro se divide en tres partes."],
+      ["我们得赶去火车站。", "wǒmen děi gǎn qù huǒchēzhàn.", "Tenemos que darnos prisa para ir a la estación de tren."]
+    ]
+  },
+  "m120": {
+    "note": {
+      "id": "n-b4-m120",
+      "title": "高于, 各 y 管理: comparar y gestionar",
+      "body": [
+        "Este sector compara y organiza: 高于 significa 'superior a' y se usa en comparaciones formales (气温高于三十度). 各 y 各个 indican 'cada uno' y 各地, 'por todas partes' o 'diversos lugares'.",
+        "Tip del Overseer: 共 significa 'en total' o 'compartir' (共有). 管理 es administrar o gestionar, y 管 también es encargarse de algo. 光 es luz o 'solo' en registro coloquial, mientras que 广播 es la radio o radiodifusión y 观看 es contemplar un espectáculo o programa."
+      ],
+      "examples": [
+        ["今天的气温高于昨天。", "jīntiān de qìwēn gāoyú zuótiān.", "La temperatura de hoy es superior a la de ayer."],
+        ["大家都在观看比赛。", "dàjiā dōu zài guānkàn bǐsài.", "Todos están viendo la competición."]
+      ]
+    },
+    "builds": [
+      ["他管理这家公司。", "tā guǎnlǐ zhè jiā gōngsī.", "Él dirige esta empresa."],
+      ["我们班共有三十人。", "wǒmen bān gòng yǒu sānshí rén.", "En nuestra clase hay treinta personas en total."]
+    ]
+  },
+  "m121": {
+    "note": {
+      "id": "n-b4-m121",
+      "title": "寒假, 寒冷 y 逛: viajes y clima",
+      "body": [
+        "Este sector mezcla viajes y clima: 寒假 son las vacaciones de invierno, 寒冷 significa frío o gélido, y 汗 es el sudor. 逛 es pasear o recorrer tiendas sin prisa (逛街).",
+        "Tip del Overseer: 规定 es tanto estipular como normativa (按规定 = según las normas). 国籍 es la nacionalidad, 过程 el proceso o transcurso de algo, y 好处 una ventaja o beneficio. 喊 es gritar o llamar a alguien en voz alta."
+      ],
+      "examples": [
+        ["寒假我们去了海边。", "hánjià wǒmen qù le hǎibiān.", "En las vacaciones de invierno fuimos a la costa."],
+        ["这里的冬天非常寒冷。", "zhèlǐ de dōngtiān fēicháng hánlěng.", "El invierno aquí es muy frío."]
+      ]
+    },
+    "builds": [
+      ["规定不能在这里停车。", "guīdìng bù néng zài zhèlǐ tíngchē.", "La normativa dice que no se puede aparcar aquí."],
+      ["周末我想去逛街。", "zhōumò wǒ xiǎng qù guàng jiē.", "Este fin de semana quiero ir de compras."]
+    ]
+  },
+  "m122": {
+    "note": {
+      "id": "n-b4-m122",
+      "title": "忽然, 互相 y 好好: objetos y reacciones",
+      "body": [
+        "Este sector reúne objetos y reacciones: 盒子 es caja o estuche, 红包 es el sobre rojo con dinero que se regala en fiestas, y 厚 describe algo grueso (un libro grueso).",
+        "Tip del Overseer: 忽然 significa 'de repente' y suele ir antes del verbo: 他忽然走了. 互相 es 'mutuamente': 互相帮助. 好好 va delante del verbo para decir 'hacer algo bien o en serio': 好好学习. 后悔 es arrepentirse, 合格 es apto o conforme a lo exigido, y 互联网 es internet."
+      ],
+      "examples": [
+        ["他忽然笑了起来。", "tā hūrán xiào le qǐlái.", "De repente se echó a reír."],
+        ["我们要互相帮助。", "wǒmen yào hùxiāng bāngzhù.", "Debemos ayudarnos unos a otros."]
+      ]
+    },
+    "builds": [
+      ["这本书非常厚。", "zhè běn shū fēicháng hòu.", "Este libro es muy grueso."],
+      ["这个盒子很漂亮。", "zhè ge hézi hěn piàoliang.", "Esta caja es muy bonita."]
+    ]
+  },
+  "m123": {
+    "note": {
+      "id": "n-b4-m123",
+      "title": "既然, 即使 y 回信: cartas y actividades",
+      "body": [
+        "Este sector trae vocabulario de actividades y conectores de causa: 活动 es actividad o evento, 火 es fuego, 货 es mercancía y 活 es vivir o estar vivo.",
+        "Tip del Overseer: 既然 (ya que, puesto que) introduce una causa conocida. 即使 (incluso si, aunque) presenta una hipótesis: 即使下雨, 我也去. 既...又... equivale a 'tanto... como...'. 回信 es responder una carta, 获取 es obtener algo y 基本上 significa 'básicamente'."
+      ],
+      "examples": [
+        ["既然你累了，就休息吧。", "jìrán nǐ lèi le, jiù xiūxi ba.", "Ya que estás cansado, descansa."],
+        ["即使下雨我也要去。", "jíshǐ xiàyǔ wǒ yě yào qù.", "Aunque llueva, iré de todos modos."]
+      ]
+    },
+    "builds": [
+      ["他每天给朋友回信。", "tā měitiān gěi péngyou huíxìn.", "Él responde a su amigo todos los días."],
+      ["这个活动很有意思。", "zhè ge huódòng hěn yǒu yìsi.", "Esta actividad es muy interesante."]
+    ]
+  },
+  "m124": {
+    "note": {
+      "id": "n-b4-m124",
+      "title": "将要, 加上 y 加油站: premios y transporte",
+      "body": [
+        "Aquí aprendes palabras de transporte y premios: 加油站 es la gasolinera, 江 es un río grande (el Yangtsé, por ejemplo) y 奖 es premio o premiar (得奖).",
+        "Tip del Overseer: 将要 significa 'estar a punto de' o 'ir a' en lenguaje más formal. 加上 añade un dato (además, sumando a). 减 es restar o reducir, y 降 es bajar de nivel o de precio. 交 es entregar (交作业) o hacer amigos (交朋友). Ojo: 假 en 寒假 es vacaciones, pero 假 (jiǎ) también es falso."
+      ],
+      "examples": [
+        ["火车将要开了。", "huǒchē jiāngyào kāi le.", "El tren está a punto de salir."],
+        ["我们一起去加油站。", "wǒmen yìqǐ qù jiāyóuzhàn.", "Vamos juntos a la gasolinera."]
+      ]
+    },
+    "builds": [
+      ["他得到了一个大奖。", "tā dédào le yí ge dà jiǎng.", "Recibió un gran premio."],
+      ["请把作业交给老师。", "qǐng bǎ zuòyè jiāo gěi lǎoshī.", "Entrega los deberes al profesor, por favor."]
+    ]
+  },
+  "m125": {
+    "note": {
+      "id": "n-b4-m125",
+      "title": "俩, 连 y 尽管: cantidad y familia",
+      "body": [
+        "Este sector mezcla cantidad y expresiones cultas: 俩 (liǎ) significa 'los dos' de forma coloquial y no lleva clasificador: 我们俩. 克 es el gramo, unidad de peso, y 空 (kòng) es vacío o tiempo libre.",
+        "Tip del Overseer: 尽管 significa 'aunque' o 'a pesar de'; 即使 es 'incluso si'. 仅 es 'solamente' (仅需). 连...都... sirve para enfatizar: 他连饭都没吃. 叫作 es llamarse o denominarse, 聚 es reunirse, 举 es levantar o poner un ejemplo (举例), y 就是 refuerza: 'es precisamente'."
+      ],
+      "examples": [
+        ["请给我二百克糖。", "qǐng gěi wǒ èrbǎi kè táng.", "Deme doscientos gramos de azúcar, por favor."],
+        ["我们俩一起去了公园。", "wǒmen liǎ yìqǐ qù le gōngyuán.", "Los dos fuimos juntos al parque."]
+      ]
+    },
+    "builds": [
+      ["这个地方叫作南山。", "zhè ge dìfang jiàozuò Nánshān.", "Este lugar se llama Nanshan."],
+      ["周末我们聚一聚。", "zhōumò wǒmen jù yi jù.", "Este fin de semana nos reunimos un rato."]
+    ]
+  },
+  "m126": {
+    "note": {
+      "id": "n-b4-m126",
+      "title": "量, 另 y 母亲: medir y belleza",
+      "body": [
+        "Este sector te enseña a medir y describir: 量 (liáng) es medir (量身高), 列 es fila o alinear (一列火车), y 另 significa 'otro' (另一个).",
+        "Tip del Overseer: 母亲 es una forma respetuosa de decir 'madre'; 母女 es madre e hija y 母子, madre e hijo. 美 significa bello o hermoso, 流 es fluir o corriente, y 落 es caer, como las hojas en otoño. 末 indica el final o extremo (周末, 月末)."
+      ],
+      "examples": [
+        ["妈妈在量我的身高。", "māma zài liáng wǒ de shēngāo.", "Mamá me está midiendo la altura."],
+        ["这对母女笑得很美。", "zhè duì mǔnǚ xiào de hěn měi.", "Esta madre y su hija sonríen de forma muy hermosa."]
+      ]
+    },
+    "builds": [
+      ["我想买另一个包。", "wǒ xiǎng mǎi lìng yí ge bāo.", "Quiero comprar otro bolso."],
+      ["他的母亲是医生。", "tā de mǔqīn shì yīshēng.", "Su madre es médica."]
+    ]
+  },
+  "m127": {
+    "note": {
+      "id": "n-b4-m127",
+      "title": "抬头, 偶尔 y 能否: cuerpo y verbos",
+      "body": [
+        "Este sector agrupa verbos del cuerpo y del día a día: 抬 es levantar o alzar, 抬头 es levantar la cabeza y 弹 es tocar un instrumento de cuerda o tecla (弹钢琴) o rebotar.",
+        "Tip del Overseer: 内 significa 'interior, dentro' (室内, 内心). 气 es aire, pero también 'enfadarse' (生气). 偶尔 es 'de vez en cuando' y 起到 va seguido de 作用 para decir 'surtir efecto' o 'desempeñar un papel'. 感 es sensación o sufijo de sentimiento (感到, 感谢). 能否 equivale a 'si se puede o no'."
+      ],
+      "examples": [
+        ["他抬头看天空。", "tā táitóu kàn tiānkōng.", "Levantó la cabeza para mirar el cielo."],
+        ["我偶尔去弹钢琴。", "wǒ ǒu'ěr qù tán gāngqín.", "De vez en cuando voy a tocar el piano."]
+      ]
+    },
+    "builds": [
+      ["他把箱子抬起来。", "tā bǎ xiāngzi tái qǐlái.", "Él levantó la caja."],
+      ["室内不能抽烟。", "shìnèi bù néng chōuyān.", "No se puede fumar en el interior."]
+    ]
+  }
+}

@@ -29,8 +29,9 @@ ABRIENDO LA PUERTA DEL REFUGIO 101..
   **las 1000 palabras oficiales del nivel 4 están ya definidas en el curso** (969 como entradas
   del piloto y 31 en módulos legacy anteriores); además, 214 entradas del piloto están fuera de la
   lista oficial y se quedan etiquetadas como **ampliación** (no se borra contenido). Los seis
-  lotes acelerados S-75..S-158 añaden 840 palabras oficiales con ejercicios y auditorías; apuntes,
-  frases, diálogos de los lotes 4–6 y la producción de caracteres están pendientes de enriquecer.
+  lotes acelerados S-75..S-158 añaden 840 palabras oficiales con ejercicios, auditorías, apuntes,
+  builds y diálogos propios; quedan pendientes el mapeo fino de gramática, tareas, temas y
+  caracteres y la revisión de mandarín.
 - **Criterio para contenido nuevo:** acercarnos al syllabus vigente del CTI HSK 3.0 (edición 2025,
   implantada en 2026), ampliando progresivamente tareas, input conectado, caracteres y producción.
   Ver [política de alineación HSK](docs/hsk-alignment.md) y `npm run hsk3:coverage`.

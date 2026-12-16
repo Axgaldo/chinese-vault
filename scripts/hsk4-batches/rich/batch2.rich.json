@@ -1,0 +1,272 @@
+{
+  "m83": {
+    "note": {
+      "id": "n-b2-m83",
+      "title": "Opinar sobre teatro: 怀疑, 坏处 y 获奖",
+      "body": [
+        "Para hablar de una obra de teatro (话剧) o de una película, estas palabras te ayudan a dar tu opinión: 怀疑 (dudar, sospechar) y 坏处 (desventaja, perjuicio). También sirven para comentar el viaje: 换乘 (transbordar), 回复 (responder) y 回忆 (recuerdo, recordar).",
+        "Tip del Overseer: 怀疑 se usa con personas o ideas (我怀疑他, 不怀疑); 获得 (obtener) suena más formal que 得到, y 获奖 (ganar un premio) se usa sin objeto: 他获奖了. Recuerda que 会员 es socio y 活泼 describe a una persona vivaz."
+      ],
+      "examples": [
+        ["我不怀疑他说的话。", "wǒ bù huái yí tā shuō de huà", "No dudo de lo que dice."],
+        ["这部话剧很有意思。", "zhè bù huà jù hěn yǒu yì si", "Esta obra de teatro es muy interesante."]
+      ]
+    },
+    "builds": [
+      ["我很喜欢看话剧。", "wǒ hěn xǐ huan kàn huà jù", "Me gusta mucho ver obras de teatro."],
+      ["他演的话剧获奖了。", "tā yǎn de huà jù huò jiǎng le", "La obra de teatro que interpretó ganó un premio."]
+    ]
+  },
+  "m84": {
+    "note": {
+      "id": "n-b2-m84",
+      "title": "Planes y constancia: 计划, 积累 y 及时",
+      "body": [
+        "Para hablar de estudiar o trabajar con constancia: 计划 (plan; planear), 积累 (acumular), 基础 (base) y 基本 (básico). 积极 (activo, positivo) describe a quien participa, 及时 (a tiempo) indica que algo llega cuando toca y 激动 (emocionado) describe cómo te sientes.",
+        "Tip del Overseer: 计划 puede ser sustantivo (一个计划) o verbo (计划去中国); 继续 y 加快 van delante del verbo (继续学习, 加快建设) y 加强 (reforzar) se usa mucho con abstractos: 加强练习, 加强联系."
+      ],
+      "examples": [
+        ["我们计划明年去中国。", "wǒ men jì huà míng nián qù zhōng guó", "Planeamos ir a China el año que viene."],
+        ["他每天都积极学习汉语。", "tā měi tiān dōu jī jí xué xí hàn yǔ", "Todos los días estudia chino con entusiasmo."]
+      ]
+    },
+    "builds": [
+      ["我们要继续努力学习。", "wǒ men yào jì xù nǔ lì xué xí", "Debemos seguir estudiando con esfuerzo."],
+      ["他及时完成了计划。", "tā jí shí wán chéng le jì huà", "Terminó el plan a tiempo."]
+    ]
+  },
+  "m85": {
+    "note": {
+      "id": "n-b2-m85",
+      "title": "Familia y precios: 家庭, 价格 y 价钱",
+      "body": [
+        "Para hablar de la familia: 家庭 (hogar, familia), 家乡 (tierra natal), 家长 (padre/madre, tutor) y 加入 (unirse). 加油 se usa para animar (¡ánimo!) o para repostar; 减轻 y 减少 significan reducir algo (peso, gastos, estrés) y 假日 es el día festivo.",
+        "Tip del Overseer: 价格 es el precio en sentido general o de tienda (价格很高); 价钱 es más coloquial y se oye al regatear (这个价钱太贵了). No confundas 家长 (los padres o tutores) con 家乡 (el pueblo de origen)."
+      ],
+      "examples": [
+        ["这个价格太贵了吧？", "zhè ge jià gé tài guì le ba", "¿No es demasiado caro este precio?"],
+        ["家长们都很关心孩子。", "jiā zhǎng men dōu hěn guān xīn hái zi", "Los padres se preocupan mucho por sus hijos."]
+      ]
+    },
+    "builds": [
+      ["大家都在为他加油。", "dà jiā dōu zài wèi tā jiā yóu", "Todos lo están animando."],
+      ["我想加入足球队。", "wǒ xiǎng jiā rù zú qiú duì", "Quiero unirme al equipo de fútbol."]
+    ]
+  },
+  "m86": {
+    "note": {
+      "id": "n-b2-m86",
+      "title": "Avisos y cambios: 建议, 降价 y 降温",
+      "body": [
+        "Estas palabras describen cambios y consejos: 建议 (sugerir, sugerencia), 降低 (bajar, reducir) y 降价 (rebajar el precio). 降温 significa que baja la temperatura, 降落 es aterrizar (un avión) y 健身 es ponerse en forma. 将来 es el futuro, 奖金 el bonus y 交警 el policía de tráfico de la 郊区.",
+        "Tip del Overseer: 建议 funciona como sustantivo (一个建议) o como verbo con otro verbo detrás (我建议你去). Fíjate en la diferencia: 降价 baja EL PRECIO y 降温 baja LA TEMPERATURA; 降低 sirve para casi cualquier cosa (降低成本, 降低温度)."
+      ],
+      "examples": [
+        ["医生建议我多运动。", "yī shēng jiàn yì wǒ duō yùn dòng", "El médico me aconseja hacer más ejercicio."],
+        ["今天降温了，多穿点吧。", "jīn tiān jiàng wēn le duō chuān diǎn ba", "Hoy ha bajado la temperatura; abrígate un poco más."]
+      ]
+    },
+    "builds": [
+      ["我建议你多去健身。", "wǒ jiàn yì nǐ duō qù jiàn shēn", "Te sugiero que vayas más a ponerte en forma."],
+      ["这家店的衣服降价了。", "zhè jiā diàn de yī fu jiàng jià le", "La ropa de esta tienda ha bajado de precio."]
+    ]
+  },
+  "m87": {
+    "note": {
+      "id": "n-b2-m87",
+      "title": "Aula y restaurante: 接受, 接着 y 结账",
+      "body": [
+        "En la escuela y en el restaurante: 教师 (docente), 教授 (catedrático), 教学 (enseñanza), 接受 (aceptar) y 解释 (explicar). Al pedir la cuenta dices 结账; 接着 (a continuación) y 今后 (de ahora en adelante) ordenan el discurso, y 节假日 son los días festivos.",
+        "Tip del Overseer: 接着 se coloca delante del verbo (接着说, 接着做) y suele ir tras una pausa; 结果 (resultado; al final) introduce lo que pasó al final de una historia. 今后 mira hacia adelante: 今后我要更加努力."
+      ],
+      "examples": [
+        ["老师解释了这个问题。", "lǎo shī jiě shì le zhè ge wèn tí", "El profesor explicó este problema."],
+        ["节假日商店里人很多。", "jié jià rì shāng diàn lǐ rén hěn duō", "En los días festivos hay mucha gente en las tiendas."]
+      ]
+    },
+    "builds": [
+      ["我先吃饭，接着做作业。", "wǒ xiān chī fàn jiē zhe zuò zuò yè", "Primero ceno y a continuación hago los deberes."],
+      ["我们去结账吧。", "wǒ men qù jié zhàng ba", "Vamos a pagar la cuenta."]
+    ]
+  },
+  "m88": {
+    "note": {
+      "id": "n-b2-m88",
+      "title": "Sorpresa y espectáculo: 竟然, 究竟 y 精彩",
+      "body": [
+        "Para hablar de espectáculos y viajes: 京剧 (ópera de Pekín), 精彩 (espléndido), 景区 (zona turística), 景色 (paisaje) y 经历 (experiencia; vivir). 进行 significa realizar (una actividad) y 禁止 es prohibido; 竟然 expresa sorpresa («nada menos que…»).",
+        "Tip del Overseer: 竟然 va delante del verbo y marca algo inesperado (他竟然来了); 究竟 se usa sobre todo en preguntas (你究竟去哪儿？). 禁止 aparece en carteles: 禁止吸烟, 禁止拍照, y 进入 es entrar."
+      ],
+      "examples": [
+        ["这里的景色非常漂亮。", "zhè lǐ de jǐng sè fēi cháng piào liang", "El paisaje de aquí es precioso."],
+        ["他竟然没看过京剧。", "tā jìng rán méi kàn guò jīng jù", "Ni siquiera ha visto la ópera de Pekín."]
+      ]
+    },
+    "builds": [
+      ["这里禁止吸烟。", "zhè lǐ jìn zhǐ xī yān", "Está prohibido fumar aquí."],
+      ["昨天的京剧非常精彩。", "zuó tiān de jīng jù fēi cháng jīng cǎi", "La ópera de Pekín de ayer fue espléndida."]
+    ]
+  },
+  "m89": {
+    "note": {
+      "id": "n-b2-m89",
+      "title": "Opiniones y planes: 看法, 考虑 y 拒绝",
+      "body": [
+        "Para dar tu opinión y hablar de planes sociales: 看法 (opinión), 考虑 (considerar), 拒绝 (rechazar), 举办 (celebrar, organizar), 聚会 (reunión) y 聚餐 (comer juntos). 举例 significa poner un ejemplo y 剧院 es el teatro.",
+        "Tip del Overseer: 看法 es «punto de vista» (我的看法是…); 考虑 suele ir con 一下 o con una pregunta indirecta (我考虑一下, 考虑去不去). Ojo: 烤 (asar) y 考虑 (kǎolǜ) se parecen en pinyin pero no tienen nada que ver; 考生 es el examinando."
+      ],
+      "examples": [
+        ["你同意我的看法吗？", "nǐ tóng yì wǒ de kàn fǎ ma", "¿Estás de acuerdo con mi opinión?"],
+        ["周末我们在家烤鱼。", "zhōu mò wǒ men zài jiā kǎo yú", "El fin de semana asamos pescado en casa."]
+      ]
+    },
+    "builds": [
+      ["我考虑一下再回复你。", "wǒ kǎo lǜ yí xià zài huí fù nǐ", "Lo pensaré y luego te respondo."],
+      ["我们周末去剧院看话剧。", "wǒ men zhōu mò qù jù yuàn kàn huà jù", "El fin de semana vamos al teatro a ver una obra."]
+    ]
+  },
+  "m90": {
+    "note": {
+      "id": "n-b2-m90",
+      "title": "Clase y dudas: 课程, 客气 y 恐怕",
+      "body": [
+        "En la escuela: 课程 (curso, asignatura), 课堂 (aula, clase) y 科学 (ciencia). En la conversación diaria: 客气 (cortés), 可惜 (lástima), 肯定 (afirmar; seguro) y 恐怕 (me temo, quizá). 苦 significa amargo y, en sentido figurado, duro.",
+        "Tip del Overseer: 肯定 es «estar seguro» (我肯定他会来), mientras que 恐怕 añade duda o preocupación (恐怕来不及了). 棵 cuenta árboles (一棵树) y 咳 es toser. No confundas 棵 con 颗, que cuenta cosas pequeñas."
+      ],
+      "examples": [
+        ["这门课程很有意思吗？", "zhè mén kè chéng hěn yǒu yì si ma", "¿Es interesante esta asignatura?"],
+        ["院子里有一棵大树。", "yuàn zi lǐ yǒu yì kē dà shù", "En el patio hay un árbol grande."]
+      ]
+    },
+    "builds": [
+      ["课堂上要保持安静。", "kè táng shàng yào bǎo chí ān jìng", "En clase hay que mantener silencio."],
+      ["恐怕他今天不来了。", "kǒng pà tā jīn tiān bù lái le", "Me temo que hoy no viene."]
+    ]
+  },
+  "m91": {
+    "note": {
+      "id": "n-b2-m91",
+      "title": "Rutina y tiempo: 来得及, 来不及 y 困",
+      "body": [
+        "Para hablar de la vida diaria: 快餐 (comida rápida), 快速 (rápido), 困 (somnoliento), 困难 (dificultad; difícil), 懒 (perezoso), 拉 (tirar) y 老家 (pueblo natal). 来得及 es llegar a tiempo y 来不及, no llegar a tiempo; 老虎 es el tigre.",
+        "Tip del Overseer: la diferencia entre 来得及 y 来不及 está en 了/不: 来得及 (tiempo suficiente) frente a 来不及 (ya no llego). 拉 es tirar (拉门), y 老虎 lleva el mismo 老 que 老师: 老 no siempre significa «viejo»."
+      ],
+      "examples": [
+        ["现在去还来得及吗？", "xiàn zài qù hái lái de jí ma", "¿Todavía llegamos a tiempo si vamos ahora?"],
+        ["我今天很困。", "wǒ jīn tiān hěn kùn", "Hoy tengo mucho sueño."]
+      ]
+    },
+    "builds": [
+      ["别着急，还来得及。", "bié zháo jí hái lái de jí", "No te apures, todavía llegas a tiempo."],
+      ["他经常吃快餐。", "tā jīng cháng chī kuài cān", "Él come comida rápida a menudo."]
+    ]
+  },
+  "m92": {
+    "note": {
+      "id": "n-b2-m92",
+      "title": "Carácter y ejemplos: 例如, 例子 y 老是",
+      "body": [
+        "Para describir carácter y costumbres: 礼貌 (cortesía; educado), 冷静 (sereno), 厉害 (impresionante), 理想 (ideal, sueño), 力气 (fuerza física), 老年 (vejez) y 老是 (siempre, a cada rato). 例如 y 例子 sirven para dar ejemplos, y 联系 es contactar.",
+        "Tip del Overseer: 老是 + verbo expresa una costumbre que molesta (他老是迟到); 联系 es «ponerse en contacto» (联系我, 保持联系). Recuerda la diferencia: 例如 introduce el ejemplo y 例子 es el ejemplo como sustantivo (举个例子)."
+      ],
+      "examples": [
+        ["他对老人很有礼貌。", "tā duì lǎo rén hěn yǒu lǐ mào", "Trata a los mayores con mucha cortesía."],
+        ["他老是上课迟到。", "tā lǎo shì shàng kè chí dào", "Siempre llega tarde a clase."]
+      ]
+    },
+    "builds": [
+      ["请给我举个例子吧。", "qǐng gěi wǒ jǔ gè lì zi ba", "Por favor, ponme un ejemplo."],
+      ["遇到困难要冷静。", "yù dào kùn nan yào lěng jìng", "Cuando te enfrentes a dificultades, mantén la calma."]
+    ]
+  },
+  "m93": {
+    "note": {
+      "id": "n-b2-m93",
+      "title": "Dinero y moda: 零钱, 另外 y 流行",
+      "body": [
+        "Para hablar de dinero y de moda: 零花钱 (paga, dinero de bolsillo), 零钱 (cambio), 流行 (estar de moda), 流利 (fluido) y 另外 (además, otro). 凉 es fresco (temperatura) y 亮 es brillante o claro.",
+        "Tip del Overseer: 零钱 es el dinero suelto o el cambio; 零花钱 es la paga que recibes. 另外 añade un punto (另外，我还有一个问题) o va delante de un sustantivo (另外一本书); 路过 es pasar de camino y 留/留下 es quedarse o dejar algo."
+      ],
+      "examples": [
+        ["他说汉语说得很流利。", "tā shuō hàn yǔ shuō de hěn liú lì", "Habla chino con mucha soltura."],
+        ["这本书现在很流行。", "zhè běn shū xiàn zài hěn liú xíng", "Este libro está muy de moda ahora."]
+      ]
+    },
+    "builds": [
+      ["我没有零钱，你有吗？", "wǒ méi yǒu líng qián nǐ yǒu ma", "No tengo cambio; ¿tú tienes?"],
+      ["另外，我还想买一本书。", "lìng wài wǒ hái xiǎng mǎi yì běn shū", "Además, quiero comprar otro libro."]
+    ]
+  },
+  "m94": {
+    "note": {
+      "id": "n-b2-m94",
+      "title": "De viaje: 旅馆, 麻烦 y 美好",
+      "body": [
+        "De viaje: 旅行 (viajar, viaje), 旅馆 (hostal, hotel pequeño), 旅客 (viajero), 毛巾 (toalla), 毛衣 (jersey) y 馒头 (pan al vapor). 乱 significa desordenado, 满 lleno y 麻烦 molesto o molestia; 美好 (hermoso) suele acompañar a recuerdos y a días.",
+        "Tip del Overseer: 麻烦 es a la vez sustantivo y adjetivo (真麻烦), y muy útil para pedir algo con cortesía: 麻烦你帮我一下. 满 se usa con 了: 房间满了 = la habitación está llena; 旅客 es el pasajero del hotel o del viaje."
+      ],
+      "examples": [
+        ["这家旅馆的房间很干净。", "zhè jiā lǚ guǎn de fáng jiān hěn gān jìng", "La habitación de este hostal está muy limpia."],
+        ["旅客们都很累了。", "lǚ kè men dōu hěn lèi le", "Los viajeros están todos muy cansados."]
+      ]
+    },
+    "builds": [
+      ["麻烦你给我一条毛巾。", "má fan nǐ gěi wǒ yì tiáo máo jīn", "¿Me das una toalla, por favor?"],
+      ["这次旅行非常美好。", "zhè cì lǚ xíng fēi cháng měi hǎo", "Este viaje ha sido maravilloso."]
+    ]
+  },
+  "m95": {
+    "note": {
+      "id": "n-b2-m95",
+      "title": "Sueños y viajes: 梦想, 目的 y 免费",
+      "body": [
+        "Para hablar de metas y viajes: 梦想 (sueño, aspiración), 梦 (sueño; soñar), 目的 (propósito), 目的地 (destino), 美景 (bello paisaje), 美丽 (bella), 美食 (gastronomía) y 免费 (gratis). 面对 es enfrentarse a y 秒 es segundo.",
+        "Tip del Overseer: no confundas 目的 (mùdì, objetivo) con 目的地 (mùdìdì, destino). 梦想 puede ser sustantivo (我的梦想) o verbo (我梦想去中国); 面对 + sustantivo significa afrontar algo (面对困难, 面对现实)."
+      ],
+      "examples": [
+        ["我的梦想是当医生。", "wǒ de mèng xiǎng shì dāng yī shēng", "Mi sueño es ser médico."],
+        ["四川的美食非常有名。", "sì chuān de měi shí fēi cháng yǒu míng", "La gastronomía de Sichuan es muy famosa."]
+      ]
+    },
+    "builds": [
+      ["我们的目的地是北京。", "wǒ men de mù dì dì shì běi jīng", "Nuestro destino es Pekín."],
+      ["我们要勇敢面对困难。", "wǒ men yào yǒng gǎn miàn duì kùn nan", "Debemos afrontar las dificultades con valentía."]
+    ]
+  },
+  "m96": {
+    "note": {
+      "id": "n-b2-m96",
+      "title": "Preguntas y emoción: 难道, 目前 y 难忘",
+      "body": [
+        "Palabras para opinar y expresar sentimientos: 目前 (actualmente), 难道 (acaso, ¿es que…?), 难受 (sentirse mal), 难忘 (inolvidable), 内容 (contenido), 内心 (interior, corazón) y 能够 (poder, ser capaz). 南部 es la zona sur, y 男士 y 男性 se usan en avisos y formularios.",
+        "Tip del Overseer: 难道 encabeza preguntas retóricas: 难道你不知道吗？ = «¿Acaso no lo sabes?». 能够 es más formal que 能 y suele ir seguido de verbo (能够完成); 难受 describe malestar físico o anímico."
+      ],
+      "examples": [
+        ["难道你不知道这件事吗？", "nán dào nǐ bù zhī dào zhè jiàn shì ma", "¿Acaso no sabes esto?"],
+        ["我今天身体很难受。", "wǒ jīn tiān shēn tǐ hěn nán shòu", "Hoy me siento bastante mal."]
+      ]
+    },
+    "builds": [
+      ["这次旅行让我非常难忘。", "zhè cì lǚ xíng ràng wǒ fēi cháng nán wàng", "Este viaje me ha resultado inolvidable."],
+      ["目前我能够自己做饭。", "mù qián wǒ néng gòu zì jǐ zuò fàn", "Actualmente puedo cocinar yo mismo."]
+    ]
+  },
+  "m97": {
+    "note": {
+      "id": "n-b2-m97",
+      "title": "Habilidades y deporte: 能力, 仅仅 y 排球",
+      "body": [
+        "Para hablar de habilidades y deportes: 能力 (capacidad, habilidad), 年龄 (edad), 年底 (fin de año), 女性 (mujer, sexo femenino), 暖和 (cálido, templado), 排球 (voleibol), 拍 (fotografiar; aplaudir), 弄 (hacer, manejar), 仅仅 (solamente) y 排 (fila; ordenar).",
+        "Tip del Overseer: 仅仅 significa «solamente» y suele ir delante de una cantidad: 仅仅花了五分钟. 拍 se usa para fotos (拍照片) y para aplaudir; 弄 es muy coloquial (弄明白, 弄坏了). Ojo con 排: es fila, ordenar y clasificador de filas (一排)."
+      ],
+      "examples": [
+        ["春天来了，天气暖和了。", "chūn tiān lái le tiān qì nuǎn huo le", "Ha llegado la primavera y el tiempo se ha vuelto templado."],
+        ["他给我拍了很多照片。", "tā gěi wǒ pāi le hěn duō zhào piàn", "Me hizo muchas fotos."]
+      ]
+    },
+    "builds": [
+      ["我和朋友喜欢打排球。", "wǒ hé péng you xǐ huan dǎ pái qiú", "A mi amigo y a mí nos gusta jugar al voleibol."],
+      ["仅仅五分钟他就做完了。", "jǐn jǐn wǔ fēn zhōng tā jiù zuò wán le", "En solo cinco minutos lo terminó."]
+    ]
+  }
+}

@@ -1,0 +1,272 @@
+{
+  "m68": {
+    "note": {
+      "id": "n-b1-m68",
+      "title": "安排, 按时 y 按照: organizar con criterio",
+      "body": [
+        "Empezamos el sector con verbos de gestión: 安排 (organizar, planificar), 按时 (a tiempo, puntual) y 按照 (según, conforme a). Para trabajar en una oficina (办公) o hacer gestiones (办事), lo primero es ordenar bien las tareas.",
+        "Tip del Overseer: no confundas 按照 con 按时. 按照 va seguido de una norma o un plan (按照标准), mientras que 按时 indica puntualidad: 按时到, 按时完成. Y si vas a inscribirte en un examen, usa 报名; 报考 añade la idea de presentarse a un examen concreto."
+      ],
+      "examples": [
+        ["我按照计划安排工作。", "wǒ ànzhào jìhuà ānpái gōngzuò.", "Organizo el trabajo según el plan."],
+        ["他每天按时到办公室。", "tā měitiān ànshí dào bàngōngshì.", "Él llega a la oficina a tiempo todos los días."]
+      ]
+    },
+    "builds": [
+      ["我要报名参加考试。", "wǒ yào bàomíng cānjiā kǎoshì.", "Quiero inscribirme para hacer el examen."],
+      ["公司保证按时办理。", "gōngsī bǎozhèng ànshí bànlǐ.", "La empresa garantiza tramitarlo a tiempo."]
+    ]
+  },
+  "m69": {
+    "note": {
+      "id": "n-b1-m69",
+      "title": "本科, 笔试 y 表现: la vida en la universidad",
+      "body": [
+        "En la universidad hablamos de 本科 (grado universitario), 笔试 (examen escrito) y 表现 (comportamiento, rendimiento). Un 毕业生 es quien ya se ha graduado, y la 标准 es la norma o el criterio con el que se mide todo.",
+        "Tip del Overseer: 抱歉 sirve para disculparse en cualquier situación, mientras que 抱 significa 'abrazar, sostener en brazos' (抱着书). Y ojo con 倍: 'dos veces' se dice 两倍, no 二倍."
+      ],
+      "examples": [
+        ["他抱着背包走进教室。", "tā bàozhe bēibāo zǒujìn jiàoshì.", "Él entra al aula con la mochila en brazos."],
+        ["本来我想参加笔试。", "běnlái wǒ xiǎng cānjiā bǐshì.", "En principio quería presentarme al examen escrito."]
+      ]
+    },
+    "builds": [
+      ["抱歉，我来得太晚了。", "bàoqiàn, wǒ lái de tài wǎn le.", "Lo siento, llegué demasiado tarde."],
+      ["他的表现达到标准。", "tā de biǎoxiàn dádào biāozhǔn.", "Su rendimiento alcanza el estándar."]
+    ]
+  },
+  "m70": {
+    "note": {
+      "id": "n-b1-m70",
+      "title": "不必, 不够 y 不如: negaciones con matiz",
+      "body": [
+        "Este grupo reúne cuatro negaciones muy útiles: 不必 (no hace falta), 不够 (no llega, no es suficiente), 不满 (descontento) y 不如 (no es tan bueno como). También aparecen 表扬 (elogiar) y 播放 (emitir, reproducir).",
+        "Tip del Overseer: 不必 suaviza el imperativo: 你不必担心 suena mucho más amable que 你别担心. Y recuerda que 不如 compara: A 不如 B significa que A es peor que B; si ves 还是…吧, 不如 puede significar 'mejor'."
+      ],
+      "examples": [
+        ["老师表扬了他的进步。", "lǎoshī biǎoyáng le tā de jìnbù.", "El profesor elogió su progreso."],
+        ["他每天不断播放这首歌。", "tā měitiān búduàn bōfàng zhè shǒu gē.", "Él pone esta canción continuamente todos los días."]
+      ]
+    },
+    "builds": [
+      ["不必因为小事不满。", "búbì yīnwèi xiǎoshì bùmǎn.", "No hace falta disgustarse por cosas pequeñas."],
+      ["这杯茶不够热。", "zhè bēi chá búgòu rè.", "Esta taza de té no está lo bastante caliente."]
+    ]
+  },
+  "m71": {
+    "note": {
+      "id": "n-b1-m71",
+      "title": "参观, 查找 y 查看: mirar, buscar y revisar",
+      "body": [
+        "Para moverte por la ciudad y el campus te sirven 参观 (visitar un lugar), 餐厅 (restaurante), 操场 (campo deportivo) y 厕所 (aseo). En cambio, 查找 es buscar para localizar algo y 查看 es revisar o consultar lo que ya tienes delante.",
+        "Tip del Overseer: 参观 se usa con lugares que se recorren (参观博物馆, 参观工厂), no con personas; para personas ya conoces 看. Además, 产生 suele ir con ideas o sentimientos: 产生兴趣, 产生问题."
+      ],
+      "examples": [
+        ["我们先去参观博物馆。", "wǒmen xiān qù cānguān bówùguǎn.", "Primero vamos a visitar el museo."],
+        ["他在图书馆查找资料。", "tā zài túshūguǎn cházhǎo zīliào.", "Él busca materiales en la biblioteca."]
+      ]
+    },
+    "builds": [
+      ["这家餐厅的茶叶很香。", "zhè jiā cāntīng de cháyè hěn xiāng.", "Las hojas de té de este restaurante huelen muy bien."],
+      ["同学们在操场上参赛。", "tóngxuémen zài cāochǎng shàng cānsài.", "Los estudiantes compiten en el campo deportivo."]
+    ]
+  },
+  "m72": {
+    "note": {
+      "id": "n-b1-m72",
+      "title": "乘坐, 乘客 y 迟到: viajar sin sorpresas",
+      "body": [
+        "Al viajar, 乘坐 es el verbo formal para usar un transporte (乘坐地铁, 乘坐大巴), y quien viaja es el 乘客. En la carretera aparecen 车速 (velocidad del coche) y 车位 (plaza de aparcamiento); si algo es tardío, usas 迟.",
+        "Tip del Overseer: 吃惊 es quedarse sorprendido, y suele ir con 很: 我很吃惊. No confundas el adjetivo 迟 ('tarde') con 迟到 ('llegar tarde'); para llegar tarde usa siempre 迟到."
+      ],
+      "examples": [
+        ["乘客们乘坐地铁上班。", "chéngkèmen chéngzuò dìtiě shàngbān.", "Los pasajeros van al trabajo en metro."],
+        ["他从不迟到，很诚实。", "tā cóng bù chídào, hěn chéngshí.", "Nunca llega tarde; es muy honesto."]
+      ]
+    },
+    "builds": [
+      ["这里的车位不够。", "zhèlǐ de chēwèi búgòu.", "Aquí no hay suficientes plazas de aparcamiento."],
+      ["他的车速超过了我。", "tā de chēsù chāoguò le wǒ.", "Su velocidad superó la mía."]
+    ]
+  },
+  "m73": {
+    "note": {
+      "id": "n-b1-m73",
+      "title": "重新, 错过 y 答应: volver a intentarlo",
+      "body": [
+        "Cuando algo sale mal, 重新 indica 'otra vez desde el principio' (重新做), 错过 es dejar pasar una oportunidad o un tren, y 错误 es un error. Para viajar por trabajo se usa 出差, y 出行 engloba cualquier desplazamiento.",
+        "Tip del Overseer: 答应 se pronuncia dāying, con la segunda sílaba en tono neutro, y significa tanto 'aceptar' como 'prometer'. Fíjate también en 达到: se usa con metas y números (达到标准), no con personas."
+      ],
+      "examples": [
+        ["他答应重新做一次。", "tā dāying chóngxīn zuò yí cì.", "Prometió rehacerlo desde cero."],
+        ["这次错误是因为他太粗心。", "zhè cì cuòwù shì yīnwèi tā tài cūxīn.", "Este error fue porque es demasiado descuidado."]
+      ]
+    },
+    "builds": [
+      ["别错过这次好机会。", "bié cuòguò zhè cì hǎo jīhuì.", "No dejes pasar esta buena oportunidad."],
+      ["他明天要出差。", "tā míngtiān yào chūchāi.", "Mañana tiene que viajar por trabajo."]
+    ]
+  },
+  "m74": {
+    "note": {
+      "id": "n-b1-m74",
+      "title": "大约, 打折 y 大厅: de viaje y de compras",
+      "body": [
+        "En la estación o el hotel te moverás por el 大厅 (vestíbulo), quizá tras bajar de un 大巴 (autobús grande). Para comprar, 打折 significa hacer descuento; y 大约 se usa para cifras aproximadas: 大约十点.",
+        "Tip del Overseer: 大夫 se pronuncia dàifu y es una forma coloquial de decir 'médico'; en contextos formales verás 医生. Ojo con 打招呼: no es solo decir hola, también es saludar a alguien con la mano o la cabeza."
+      ],
+      "examples": [
+        ["他笑着跟我打招呼。", "tā xiàozhe gēn wǒ dǎ zhāohu.", "Él me saluda sonriendo."],
+        ["大巴大约十点到达。", "dàbā dàyuē shí diǎn dàodá.", "El autobús llega aproximadamente a las diez."]
+      ]
+    },
+    "builds": [
+      ["这个袋子里的苹果很甜。", "zhège dàizi lǐ de píngguǒ hěn tián.", "Las manzanas de esta bolsa están muy dulces."],
+      ["这家店周末经常打折。", "zhè jiā diàn zhōumò jīngcháng dǎzhé.", "Esta tienda hace descuento a menudo los fines de semana."]
+    ]
+  },
+  "m75": {
+    "note": {
+      "id": "n-b1-m75",
+      "title": "当时, 等到 y 道歉: tiempo y cortesía",
+      "body": [
+        "Este sector mezcla objetos y situaciones: 戴 es llevar puesto algo como gafas o un sombrero; 刀 es cuchillo; 登机 es embarcar en un avión. Para el tiempo, 当时 sitúa una acción en el pasado ('en aquel momento') y 等到 introduce 'hasta que'.",
+        "Tip del Overseer: no confundas 道歉 (disculparse, acción) con 抱歉 (lo siento). Se dice 向他道歉, no 道歉他. Y 戴 solo vale para lo que llevas puesto: la ropa se pone con 穿, pero las gafas, el sombrero o el reloj se llevan con 戴."
+      ],
+      "examples": [
+        ["他戴着眼镜向我道歉。", "tā dàizhe yǎnjìng xiàng wǒ dàoqiàn.", "Con gafas puestas, se disculpó conmigo."],
+        ["等到登机，天已经黑了。", "děngdào dēngjī, tiān yǐjīng hēi le.", "Cuando llegó la hora de embarcar, ya había oscurecido."]
+      ]
+    },
+    "builds": [
+      ["当时他在那个单位工作。", "dāngshí tā zài nàge dānwèi gōngzuò.", "En aquel momento él trabajaba en esa empresa."],
+      ["他用这把刀切苹果。", "tā yòng zhè bǎ dāo qiē píngguǒ.", "Él corta la manzana con este cuchillo."]
+    ]
+  },
+  "m76": {
+    "note": {
+      "id": "n-b1-m76",
+      "title": "低于, 底下 y 点名: comparar y ubicar",
+      "body": [
+        "Para comparar cantidades usa 低于 (inferior a): la temperatura baja es 低温. Para ubicar algo, 底下 significa debajo o al fondo: 桌子底下. En el aula, el profesor pasa lista con 点名 y los alumnos responden con un 点头.",
+        "Tip del Overseer: fíjate en el contraste 低/底. 低于 es una comparación abstracta (低于零度), mientras que 底下 es una posición física (床底下). Y 调查 es investigar o hacer una encuesta, no simplemente mirar."
+      ],
+      "examples": [
+        ["我看见桌子底下有只猫。", "wǒ kànjiàn zhuōzi dǐxia yǒu zhī māo.", "Veo un gato debajo de la mesa."],
+        ["今天的气温低于零度。", "jīntiān de qìwēn dīyú língdù.", "Hoy la temperatura es inferior a cero."]
+      ]
+    },
+    "builds": [
+      ["老师点名，他点头回答。", "lǎoshī diǎnmíng, tā diǎntóu huídá.", "El profesor pasa lista y él responde asintiendo."],
+      ["他每天骑电动车上班。", "tā měitiān qí diàndòngchē shàngbān.", "Él va al trabajo en bicicleta eléctrica todos los días."]
+    ]
+  },
+  "m77": {
+    "note": {
+      "id": "n-b1-m77",
+      "title": "对面, 对方 y 顿: personas y cantidades",
+      "body": [
+        "Para ubicar y comparar: 对面 es 'enfrente' (físicamente), mientras que 对方 es 'la otra parte' de una conversación o un trato. 多数 es 'la mayoría' y 顿 es el clasificador para comidas: 一顿饭. En el equipo manda el 队长.",
+        "Tip del Overseer: no mezcles 对面 y 对方. 银行对面 está enfrente del banco (lugar), pero 对方的声音 es la voz de la otra persona (persona o parte). Y recuerda que 烦恼 es preocupación o disgusto, no un simple enfado pasajero."
+      ],
+      "examples": [
+        ["学校对面有一家书店。", "xuéxiào duìmiàn yǒu yì jiā shūdiàn.", "Enfrente de la escuela hay una librería."],
+        ["多数儿童喜欢去海边度假。", "duōshù értóng xǐhuan qù hǎibiān dùjià.", "A la mayoría de los niños les gusta ir a la playa de vacaciones."]
+      ]
+    },
+    "builds": [
+      ["队长向对方发送了消息。", "duìzhǎng xiàng duìfāng fāsòng le xiāoxi.", "El capitán envió un mensaje a la otra parte."],
+      ["妈妈做了一顿好吃的饭。", "māma zuò le yí dùn hǎochī de fàn.", "Mamá preparó una comida deliciosa."]
+    ]
+  },
+  "m78": {
+    "note": {
+      "id": "n-b1-m78",
+      "title": "方面, 方式 y 反对: opinar y elegir",
+      "body": [
+        "Para expresar opinión y método: 反对 es 'estar en contra', 方面 es 'aspecto' (学习方面) y 方式 es 'manera de hacer algo' (生活方式). Si no cumples los requisitos, se dice 不符合, y 否则 introduce la consecuencia de no hacer algo.",
+        "Tip del Overseer: 方面 y 方式 suenan parecido pero no se intercambian. 方面 responde a '¿en qué aspecto?', 方式 responde a '¿de qué manera?'. Y 费用 es el gasto o coste total (费用很高), no el precio unitario."
+      ],
+      "examples": [
+        ["我反对这种解决方式。", "wǒ fǎnduì zhè zhǒng jiějué fāngshì.", "Me opongo a esta forma de resolverlo."],
+        ["这次旅行的费用太高。", "zhè cì lǚxíng de fèiyong tài gāo.", "El coste de este viaje es demasiado alto."]
+      ]
+    },
+    "builds": [
+      ["这个答案不符合标准。", "zhège dá àn bù fúhé biāozhǔn.", "Esta respuesta no cumple el estándar."],
+      ["快点，否则我们会迟到。", "kuài diǎn, fǒuzé wǒmen huì chídào.", "Date prisa; de lo contrario llegaremos tarde."]
+    ]
+  },
+  "m79": {
+    "note": {
+      "id": "n-b1-m79",
+      "title": "负责, 赶紧 y 感动: responsabilidad y emoción",
+      "body": [
+        "Familia y trabajo se cruzan aquí: 父亲 es 'padre' (más formal que 爸爸), y 负责 significa encargarse de algo o ser responsable; quien manda es el 负责人. Cuando hay prisa, 赶紧 y 赶快 funcionan casi igual: 赶紧走, 赶快来.",
+        "Tip del Overseer: 负责 puede ser verbo (我负责这个项目) o adjetivo (他很负责). En cambio 负责人 es siempre sustantivo: 'el responsable'. Y no olvides que 赶上 es alcanzar algo a tiempo: 赶上火车, 赶上机会."
+      ],
+      "examples": [
+        ["他父亲是公司的负责人。", "tā fùqīn shì gōngsī de fùzérén.", "Su padre es el responsable de la empresa."],
+        ["这部电影让我很感动。", "zhè bù diànyǐng ràng wǒ hěn gǎndòng.", "Esta película me conmueve mucho."]
+      ]
+    },
+    "builds": [
+      ["时间不早了，赶紧走吧。", "shíjiān bù zǎo le, gǎnjǐn zǒu ba.", "Se hizo tarde; vámonos ya."],
+      ["我们终于赶上了末班车。", "wǒmen zhōngyú gǎnshàng le mòbānchē.", "Por fin alcanzamos el último autobús."]
+    ]
+  },
+  "m80": {
+    "note": {
+      "id": "n-b1-m80",
+      "title": "感觉, 感受 y 感谢: expresar lo que sientes",
+      "body": [
+        "Aquí tienes varios verbos de emoción: 感觉 es 'sentir' o 'sensación' (我感觉很累), 感受 es 'experimentar' o 'vivir algo' (感受生活), 感动 es 'conmoverse', 感人 es 'que conmueve' y 感谢 es 'agradecer'.",
+        "Tip del Overseer: 感动 describe cómo te afecta algo, mientras que 感人 describe lo que provoca esa emoción: 这部电影很感人, 我很感动. Además, 高考 es el examen de acceso a la universidad y 高温 es la temperatura alta."
+      ],
+      "examples": [
+        ["非常感谢你的帮助。", "fēicháng gǎnxiè nǐ de bāngzhù.", "Muchas gracias por tu ayuda."],
+        ["这首钢琴曲听起来很感人。", "zhè shǒu gāngqínqǔ tīngqǐlái hěn gǎnrén.", "Esta pieza de piano suena muy conmovedora."]
+      ]
+    },
+    "builds": [
+      ["我感觉胳膊有点疼。", "wǒ gǎnjué gēbo yǒu diǎn téng.", "Siento un poco de dolor en el brazo."],
+      ["高温天气让人不舒服。", "gāowēn tiānqì ràng rén bù shūfu.", "El calor extremo hace que la gente se sienta incómoda."]
+    ]
+  },
+  "m81": {
+    "note": {
+      "id": "n-b1-m81",
+      "title": "各位, 各种 y 更加: generalizar y comparar",
+      "body": [
+        "Para hablar a un grupo se usa 各位 (各位同学, 各位朋友). 各种 significa 'toda clase de' y 更加 es 'aún más' (更加努力). Además tienes 功课 (deberes), 功夫 (esfuerzo o kung fu) y 歌手 (cantante), que se parecen en la pronunciación pero no en el significado.",
+        "Tip del Overseer: 功夫 tiene dos caras: 'tiempo y esfuerzo' (下功夫) y el arte marcial. Y fíjate en 公里 frente a 公路: 公里 mide distancia (十公里) y 公路 es la carretera por la que circulas."
+      ],
+      "examples": [
+        ["各位同学，请交今天的功课。", "gèwèi tóngxué, qǐng jiāo jīntiān de gōngkè.", "Estimados compañeros, entregad los deberes de hoy."],
+        ["这位歌手的歌声更加动人。", "zhè wèi gēshǒu de gēshēng gèngjiā dòngrén.", "La voz de esta cantante es aún más conmovedora."]
+      ]
+    },
+    "builds": [
+      ["这座新工厂离这里十公里。", "zhè zuò xīn gōngchǎng lí zhèlǐ shí gōnglǐ.", "Esta nueva fábrica está a diez kilómetros de aquí."],
+      ["这条公路直通海边。", "zhè tiáo gōnglù zhítōng hǎibiān.", "Esta carretera va directamente hasta la costa."]
+    ]
+  },
+  "m82": {
+    "note": {
+      "id": "n-b1-m82",
+      "title": "够, 估计 y 故意: matizar acciones",
+      "body": [
+        "Cerramos el lote con palabras de uso muy frecuente: 共同 (común, en conjunto), 购买 (comprar, más formal que 买), 购物 (hacer compras) y 顾客 (cliente). 够 indica que algo basta o es suficiente: 够了, 不够, 够用.",
+        "Tip del Overseer: 够 se coloca delante del adjetivo o verbo. Y no confundas 估计 (calcular, suponer) con 故意 (a propósito): 我估计他会来 frente a 他故意不来."
+      ],
+      "examples": [
+        ["这家商店的顾客非常多。", "zhè jiā shāngdiàn de gùkè fēicháng duō.", "Esta tienda tiene muchísimos clientes."],
+        ["姑娘们互相鼓励，继续努力。", "gūniangmen hùxiāng gǔlì, jìxù nǔlì.", "Las chicas se animan unas a otras y siguen esforzándose."]
+      ]
+    },
+    "builds": [
+      ["我估计这些钱不够。", "wǒ gūjì zhèxiē qián búgòu.", "Calculo que este dinero no es suficiente."],
+      ["他是故意不回答的。", "tā shì gùyì bù huídá de.", "Lo hizo a propósito para no responder."]
+    ]
+  }
+}

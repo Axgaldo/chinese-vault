@@ -589,7 +589,7 @@ service cloud.firestore {
   oficiales aparecen en hanzi del piloto (98.4 %). **214 entradas del piloto están fuera de la
   lista oficial L4** (se quedan como **ampliación**, no se borra contenido). S-74/m67 (10
   palabras) y los lotes acelerados batch1..6 (m68–m151, S-75–S-158, 840 palabras) cubren el
-  vocabulario y los seis lotes tienen diálogos; faltan apuntes/builds propios y el mapeo de gramática/tareas/temas.
+  vocabulario; todos los lotes tienen apuntes, ejemplos, builds y diálogos. Faltan el mapeo fino de gramática/tareas/temas/caracteres y la revisión de mandarín.
   Estado y progreso en `docs/hsk-alignment.md`; cobertura con `npm run hsk3:coverage`.
 
 ## Sectores históricos HSK 2.0 (v3.0.0 — terminados como corpus, no como certificación)
