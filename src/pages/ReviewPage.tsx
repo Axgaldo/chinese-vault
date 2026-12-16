@@ -41,6 +41,7 @@ const CARD_SIZES = [
 export function ReviewPage() {
   const navigate = useNavigate()
   const records = useProgress((s) => s.completed)
+  const adminMode = useProgress((s) => s.settings.adminMode)
   const srs = useProgress((s) => s.srs)
   const completed = useMemo(() => Object.keys(records), [records])
   const due = useMemo(() => dueCardIds(srs).filter((id) => entriesById.has(id)), [srs])
@@ -67,32 +68,40 @@ export function ReviewPage() {
     () => modules.filter((module) => module.lessons.some((lesson) => lesson.id in records)),
     [records],
   )
+  // El Modo Supervisor desbloquea todo también para las tarjetas de estudio.
+  const availableModules = adminMode ? modules : completedModules
   const levelModules = useMemo(
-    () => completedModules.filter((module) => hsk.length === 0 || hsk.includes(module.hsk)),
-    [completedModules, hsk],
+    () => availableModules.filter((module) => hsk.length === 0 || hsk.includes(module.hsk)),
+    [availableModules, hsk],
   )
   const sectorLessons = useMemo(
     () =>
       modules
         .filter((module) => sectors.includes(module.id))
-        .flatMap((module) => module.lessons.filter((lesson) => lesson.id in records)),
-    [sectors, records],
+        .flatMap((module) =>
+          module.lessons.filter((lesson) => adminMode || lesson.id in records),
+        ),
+    [sectors, records, adminMode],
   )
   const scopeLessonIds = useMemo(() => {
     if (lessons.length) return lessons
     if (sectors.length) return sectorLessons.map((lesson) => lesson.id)
     return levelModules.flatMap((module) =>
-      module.lessons.filter((lesson) => lesson.id in records).map((lesson) => lesson.id),
+      module.lessons
+        .filter((lesson) => adminMode || lesson.id in records)
+        .map((lesson) => lesson.id),
     )
-  }, [lessons, sectors, sectorLessons, levelModules, records])
+  }, [lessons, sectors, sectorLessons, levelModules, records, adminMode])
   const scopeEntries = useMemo(() => entriesForLessons(scopeLessonIds), [scopeLessonIds])
 
   const globalCardPool = useMemo(() => {
     const completedLessonIds = modules.flatMap((module) =>
-      module.lessons.filter((lesson) => lesson.id in records).map((lesson) => lesson.id),
+      module.lessons
+        .filter((lesson) => adminMode || lesson.id in records)
+        .map((lesson) => lesson.id),
     )
     return buildCardPool(completedLessonIds, records)
-  }, [records])
+  }, [records, adminMode])
   const scopeCardPool = useMemo(
     () => buildCardPool(scopeLessonIds, records),
     [scopeLessonIds, records],
@@ -185,7 +194,7 @@ export function ReviewPage() {
     )
   }
 
-  if (!completed.length && !due.length) {
+  if (!completed.length && !due.length && !adminMode) {
     return (
       <div className="flex flex-col items-center gap-4 p-4 pt-10 text-center">
         <Prompt>▓ COLA DE REPASO ▓</Prompt>

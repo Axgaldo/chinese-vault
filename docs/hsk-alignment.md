@@ -109,6 +109,7 @@ Implementadas en **Repaso** como modo separado de la cola SRS:
 
 - **Entrada:** panel `TARJETAS DE ESTUDIO` en `src/pages/ReviewPage.tsx`, con alcance global
   (`TODO`) o la selección actual de niveles HSK, sectores y lecciones; tamaño 10/20/50/todas.
+  Con Modo Supervisor se desbloquean todos los niveles, sectores y lecciones para las tarjetas.
 - **Lógica:** `src/lib/cards.ts` (`buildCardPool`, `buildCardQueue`). Peso por recencia
   `0.75^rank` según `playedAt` de las lecciones; extracción aleatoria ponderada **sin reemplazo**
   hasta agotar la bolsa.
