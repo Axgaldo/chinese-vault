@@ -24,13 +24,13 @@ ABRIENDO LA PUERTA DEL REFUGIO 101..
 - **Sectores 1–38:** curso existente organizado con la secuencia y listas léxicas del HSK 2.0.
   Es una base y material puente aprovechable; **no equivale a completar los niveles actuales del
   HSK 3.0 ni constituye preparación integral de examen**.
-- **Sectores 39–104:** pilotaje provisional (66 módulos, 640 entradas, diálogos y auditorías).
+- **Sectores 39–119:** pilotaje provisional (81 módulos, 790 entradas, diálogos y auditorías).
   El inventario oficial CTI HSK 3.0 (2025-11) está verificado en `scripts/hsk3-data/`:
-  de las 1000 palabras oficiales del nivel 4, 426 son entradas del piloto y 441 faltan; además,
+  de las 1000 palabras oficiales del nivel 4, 576 son entradas del piloto y 286 faltan; además,
   214 entradas del piloto están fuera de la lista oficial y se quedan etiquetadas como
-  **ampliación** (no se borra contenido). Los lotes acelerados S-75..S-89 y S-90..S-104 añaden
-  300 palabras oficiales con ejercicios y auditorías; sus apuntes, frases y diálogos están
-  pendientes de enriquecer.
+  **ampliación** (no se borra contenido). Los tres lotes acelerados S-75..S-119 añaden 450
+  palabras oficiales con ejercicios y auditorías; apuntes, frases y los diálogos del último lote
+  están pendientes de enriquecer.
 - **Criterio para contenido nuevo:** acercarnos al syllabus vigente del CTI HSK 3.0 (edición 2025,
   implantada en 2026), ampliando progresivamente tareas, input conectado, caracteres y producción.
   Ver [política de alineación HSK](docs/hsk-alignment.md) y `npm run hsk3:coverage`.
@@ -192,10 +192,11 @@ S-74      La casa y el alquiler        ── primer tramo desde el inventario o
 S-75..89  Lote oficial 1 (150 palabras) ── 15 módulos de vocabulario oficial con ejercicios y
                                      auditorías; apuntes, frases y diálogos pendientes
 S-90..104 Lote oficial 2 (150 palabras) ── otros 15 módulos con el mismo formato acelerado
+S-105..119 Lote oficial 3 (150 palabras) ── tercer lote acelerado; diálogos pendientes
 ```
 
 Cada sector termina con una **Auditoría** que consolida todo antes de abrir la siguiente puerta.
-Los 66 módulos de S-39 a S-104 forman un pilotaje provisional; el inventario CTI verificado
+Los 81 módulos de S-39 a S-119 forman un pilotaje provisional; el inventario CTI verificado
 muestra que buena parte del vocabulario antiguo pertenece a otros niveles o no está en la lista
 oficial del nivel 4, así que no es un nivel HSK 4 completo.
 La estructura pedagógica está inspirada en el curso básico de

@@ -583,14 +583,14 @@ service cloud.firestore {
   CTI 2025-11 (publicado) / 2026-07 (implementado): vocabulario L4 (1000 filas, #1001–#2000; 997
   formas únicas), 441 caracteres de lectura, temas, tareas y gramática; procedencia/SHA-256 en
   `scripts/hsk3-data/PROVENANCE.md`. `npm run hsk3:coverage` compara el piloto `hsk: 4`.
-- **Estado real del piloto HSK 4 (66 módulos, 640 entradas):** 426 headwords oficiales son
-  entradas del piloto (42.6 %); 31 están solo en módulos legacy anteriores; 102 son solo
-  contextuales; 441 faltan (44.1 %); 272/441 caracteres oficiales aparecen en sus hanzi.
+- **Estado real del piloto HSK 4 (81 módulos, 790 entradas):** 576 headwords oficiales son
+  entradas del piloto (57.6 %); 31 están solo en módulos legacy anteriores; 107 son solo
+  contextuales; 286 faltan (28.6 %); 333/441 caracteres oficiales aparecen en sus hanzi.
   **214 entradas del piloto están fuera de la lista oficial L4** (se quedan como **ampliación**,
-  no se borra contenido). S-74/m67 (10 palabras) y los lotes acelerados S-75..S-89 (batch1) y
-  S-90..S-104 (batch2) cubren 310 huecos; de los lotes faltan apuntes, builds y diálogos propios.
-  Estado y progreso detallados en `docs/hsk-alignment.md`; para seguir, sacar huecos con
-  `npm run hsk3:coverage -- --details`.
+  no se borra contenido). S-74/m67 (10 palabras) y los lotes acelerados S-75..S-119 (batch1/2/3,
+  450 huecos) cubren parte del inventario; batch1 y batch2 tienen diálogos, batch3 los tiene
+  pendientes, y faltan apuntes/builds propios en los lotes. Estado y progreso detallados en
+  `docs/hsk-alignment.md`; para seguir, sacar huecos con `npm run hsk3:coverage -- --details`.
 
 ## Sectores históricos HSK 2.0 (v3.0.0 — terminados como corpus, no como certificación)
 
@@ -613,6 +613,8 @@ La numeración DEFINITIVA de sectores (60 en total, se pegó al hueco de los ref
   `scripts/generate-hsk4-batch.ts` + `scripts/hsk4-batches/batch1.json`
 - **S-90..S-104** m83-m97 (`batch2.ts`): segundo lote acelerado de 150 palabras oficiales L4
   (`scripts/hsk4-batches/batch2.json`), mismo formato pendiente de enriquecer
+- **S-105..S-119** m98-m112 (`batch3.ts`): tercer lote acelerado de 150 palabras oficiales L4
+  (`scripts/hsk4-batches/batch3.json`); diálogos de este lote pendientes
 
 Reglas nuevas que surgieron en esta iteración (ya aplicadas, no romperlas):
 

@@ -53,34 +53,33 @@ The current framework describes learning outcomes through tasks, topics, vocabul
 ## Verified inventory check: pilot vs official Level 4 (2026-12-16)
 
 Run `npm run hsk3:coverage` (add `--details` through `npx tsx scripts/hsk3-coverage.ts --details`)
-for the current numbers and lists. Snapshot for the 66-module HSK 4 pilot (640 entries; S-74 and the
-S-75..S-104 batches are authored from the verified inventory):
+for the current numbers and lists. Snapshot for the 81-module HSK 4 pilot (790 entries; S-74 and the
+S-75..S-119 batches are authored from the verified inventory):
 
 | Classification of the 1000 official Level 4 headwords | Rows | Share |
 | --- | ---: | ---: |
-| Taught as HSK 4 pilot entry (exact headword) | 426 | 42.6% |
+| Taught as HSK 4 pilot entry (exact headword) | 576 | 57.6% |
 | Defined only in legacy earlier modules | 31 | 3.1% |
-| Contextual only in HSK 4 (substring in build/example/dialogue) | 102 | 10.2% |
-| Missing from the HSK 4 pilot | 441 | 44.1% |
+| Contextual only in HSK 4 (substring in build/example/dialogue) | 107 | 10.7% |
+| Missing from the HSK 4 pilot | 286 | 28.6% |
 
-Progress log: S-74 (`m67`, 10 official words), accelerated batch 1 (`src/content/hsk4/batch1.ts`,
-m68–m82 / S-75–S-89, 150 official words) and batch 2 (`src/content/hsk4/batch2.ts`, m83–m97 /
-S-90–S-104, 150 official words), generated from `scripts/hsk4-batches/batch{1,2}.json` via
-`scripts/generate-hsk4-batch.ts`. The batches have entries, drills and audits; bespoke grammar notes,
-builds are pending enrichment. Dialogues for both batches are in
-`src/lib/dialogues-batch1.ts` and `src/lib/dialogues-batch2.ts`; batch 1/2 grammar notes and builds
-remain pending. Continue taking official gaps from
+Progress log: S-74 (`m67`, 10 official words) and three accelerated batches: batch 1
+(`batch1.ts`, m68–m82 / S-75–S-89), batch 2 (`batch2.ts`, m83–m97 / S-90–S-104) and batch 3
+(`batch3.ts`, m98–m112 / S-105–S-119), 150 words each, generated from
+`scripts/hsk4-batches/batch{1,2,3}.json` via `scripts/generate-hsk4-batch.ts`. The batches have
+entries, drills and audits; dialogues exist for batches 1–2, while batch 3 dialogues and bespoke
+grammar notes/builds for all batches remain pending enrichment. Continue taking official gaps from
 `npm run hsk3:coverage -- --details` and update this log. Next pending mappings: grammar, tasks, topics
 and character production.
 
-- **214 of the 640 HSK 4 pilot entries are not in the official Level 4 vocabulary list.** Decision
+- **214 of the 790 HSK 4 pilot entries are not in the official Level 4 vocabulary list.** Decision
   (2026-12-16): **keep them, do not delete content**; they remain as **ampliación** (pilot extension)
   in the coverage audit and do not count as official Level 4 coverage. A one-off cross-check against
   the full official vocabulary showed 122 are official Level 5 words, 36 are Level 6, 21 are Level 3,
   17 are Level 7–9, 5 are Level 2, 1 is marked Level 5/7–9, and 12 are not listed as headwords (e.g.
   入职, 点菜, 省钱, 取款, 科学家). Treat the pilot as trial material, not as a current Level 4
   vocabulary set.
-- **Characters:** 272 of the 441 official Level 4 reading characters (61.7%) occur in HSK 4 entry
+- **Characters:** 333 of the 441 official Level 4 reading characters (75.5%) occur in HSK 4 entry
   headwords. Grammar, tasks and topics have not yet been mapped item by item.
 - The existing `hsk: 4` label remains a provisional pilot tag. New content should target the
   verified inventory first (official Level 4 gaps + official tasks/topics/grammar), not open new
@@ -88,7 +87,7 @@ and character production.
   way in `npm run hsk3:coverage`; no content is removed, but they are not counted as official Level 4
   coverage.
 
-## Pilot status: S-39 to S-104
+## Pilot status: S-39 to S-119
 
 - `src/content/hsk4/m32.ts` (S-39, “Trabajo y entrevistas”) opened the HSK 4 pilot: ten high-frequency headwords in two five-word lessons plus a review audit, with builds and one Radio dialogue.
 - S-40 to S-58 follow the same small pattern (ten headwords, two lessons, one audit, one dialogue) across work, city life, studies, health, personality, nature, food, relationships, money, travel, family, technology, art, sport, language, culture, law, politics and media.
@@ -98,6 +97,7 @@ and character production.
 - `src/content/hsk4/m67.ts` (S-74, “La casa y el alquiler”) opens the inventory-driven phase: ten official Level 4 missing headwords, two lessons, audit and dialogue.
 - `src/content/hsk4/batch1.ts` (m68–m82, S-75–S-89) adds 150 official Level 4 missing headwords in 15 modules with drills and audits, generated from `scripts/hsk4-batches/batch1.json`; grammar notes/builds/dialogues for these modules remain pending.
 - `src/content/hsk4/batch2.ts` (m83–m97, S-90–S-104) adds another 150 official Level 4 missing headwords with the same accelerated shape from `scripts/hsk4-batches/batch2.json`.
+- `src/content/hsk4/batch3.ts` (m98–m112, S-105–S-119) adds a third 150-word official batch (`batch3.json`); its dialogues remain pending.
 - Its `hsk: 4` label means “pilot material intended for Level 4”, not verified coverage of the current CTI syllabus. The lesson and module copy state this provisional status.
 - Next units should stay small (≤5 new headwords per lesson), recycle these words, and extend the same scenario before moving to a new topic.
 
