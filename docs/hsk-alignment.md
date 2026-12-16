@@ -67,7 +67,9 @@ Progress log: S-74 (`m67`, 10 official words), accelerated batch 1 (`src/content
 m68–m82 / S-75–S-89, 150 official words) and batch 2 (`src/content/hsk4/batch2.ts`, m83–m97 /
 S-90–S-104, 150 official words), generated from `scripts/hsk4-batches/batch{1,2}.json` via
 `scripts/generate-hsk4-batch.ts`. The batches have entries, drills and audits; bespoke grammar notes,
-builds and dialogues are pending enrichment. Continue taking official gaps from
+builds and dialogues are pending enrichment. Dialogues for batch 1 are in
+`src/lib/dialogues-batch1.ts`; batch 1 grammar notes/builds and batch 2 dialogues remain pending.
+Continue taking official gaps from
 `npm run hsk3:coverage -- --details` and update this log. Next pending mappings: grammar, tasks, topics
 and character production.
 

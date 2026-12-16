@@ -11,6 +11,7 @@
 
 import type { Dialogue } from '../types/content'
 import { modules } from '../content'
+import { BATCH1_DIALOGUES } from './dialogues-batch1'
 
 export const DIALOGUES: Dialogue[] = [
   /* ── S-01 Saludos ──────────────────────────────────────────────────── */
@@ -1527,6 +1528,7 @@ export const DIALOGUES: Dialogue[] = [
       { who: 'B', hanzi: '有，还有窗和镜子。', pinyin: 'yǒu, hái yǒu chuāng hé jìngzi.', es: 'Sí, y también ventana y espejo.' },
     ],
   },
+  ...BATCH1_DIALOGUES,
 ]
 
 /** Diálogos desbloqueados: los del sector completado (todas sus lecciones) */
