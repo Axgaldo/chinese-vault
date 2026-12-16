@@ -12,10 +12,12 @@ import {
   lastCompletedLessonIds,
   type ReviewItem,
 } from '../lib/review'
+import { buildCardPool, buildCardQueue, type CardPoolItem } from '../lib/cards'
 import { dueCardIds, nextDueIn } from '../lib/srs'
 import { useProgress } from '../stores/useProgress'
 import { Btn, Chip, Panel, Prompt } from '../components/ui'
 import { ReviewSession } from '../components/ReviewSession'
+import { CardSession } from '../components/CardSession'
 
 type HskLevel = 0 | 1 | 2 | 3 | 4
 
@@ -29,6 +31,12 @@ const HSK_LEVELS: Array<{ value: HskLevel; label: string }> = [
 
 const QUICK_SIZE = 20
 const LAST_SIZE = 15
+const CARD_SIZES = [
+  { value: 10, label: '10' },
+  { value: 20, label: '20' },
+  { value: 50, label: '50' },
+  { value: 0, label: 'TODAS' },
+] as const
 
 export function ReviewPage() {
   const navigate = useNavigate()
@@ -42,9 +50,15 @@ export function ReviewPage() {
   const [hsk, setHsk] = useState<HskLevel[]>([])
   const [sectors, setSectors] = useState<string[]>([])
   const [lessons, setLessons] = useState<string[]>([])
+  const [cardSize, setCardSize] = useState(20)
   const [message, setMessage] = useState<string | null>(null)
   const [session, setSession] = useState<{
     items: ReviewItem[]
+    label: string
+    key: number
+  } | null>(null)
+  const [cardSession, setCardSession] = useState<{
+    entryIds: string[]
     label: string
     key: number
   } | null>(null)
@@ -73,6 +87,17 @@ export function ReviewPage() {
   }, [lessons, sectors, sectorLessons, levelModules, records])
   const scopeEntries = useMemo(() => entriesForLessons(scopeLessonIds), [scopeLessonIds])
 
+  const globalCardPool = useMemo(() => {
+    const completedLessonIds = modules.flatMap((module) =>
+      module.lessons.filter((lesson) => lesson.id in records).map((lesson) => lesson.id),
+    )
+    return buildCardPool(completedLessonIds, records)
+  }, [records])
+  const scopeCardPool = useMemo(
+    () => buildCardPool(scopeLessonIds, records),
+    [scopeLessonIds, records],
+  )
+
   const start = (scope: Parameters<typeof buildReviewQueue>[0], label: string, size: number) => {
     const items = buildReviewQueue(scope, {
       srs,
@@ -85,7 +110,19 @@ export function ReviewPage() {
       return
     }
     setMessage(null)
+    setCardSession(null)
     setSession({ items, label, key: Date.now() })
+  }
+
+  const startCards = (pool: CardPoolItem[], label: string) => {
+    const entryIds = buildCardQueue(pool, cardSize)
+    if (!entryIds.length) {
+      setMessage('No hay tarjetas para ese alcance. Prueba con otra selección.')
+      return
+    }
+    setMessage(null)
+    setSession(null)
+    setCardSession({ entryIds, label, key: Date.now() })
   }
 
   const toggleHsk = (level: HskLevel) => {
@@ -125,6 +162,17 @@ export function ReviewPage() {
     setLessons([])
   }
   const toggleLesson = (id: string) => setLessons((previous) => toggleValue(previous, id))
+
+  if (cardSession) {
+    return (
+      <CardSession
+        key={cardSession.key}
+        entryIds={cardSession.entryIds}
+        scopeLabel={cardSession.label}
+        onExit={() => setCardSession(null)}
+      />
+    )
+  }
 
   if (session) {
     return (
@@ -290,6 +338,50 @@ export function ReviewPage() {
             ? `REPASAR ${Math.min(scopeEntries.length, QUICK_SIZE)} DE ${scopeEntries.length} PALABRAS ▸`
             : 'ELIGE UN SECTOR O LECCIÓN'}
         </Btn>
+      </Panel>
+
+      <Panel className="p-4">
+        <div>
+          <p className="font-display text-2xl text-vault-300">TARJETAS DE ESTUDIO</p>
+          <p className="mt-1 text-xs leading-relaxed text-vault-500">
+            Hanzi, pinyin o ambos al azar. Al revelar verás la traducción, un botón para escuchar
+            la palabra y una frase de contexto si existe. No da XP ni modifica el SRS.
+          </p>
+        </div>
+        <div className="mt-3 flex flex-wrap items-center gap-1.5">
+          <span className="text-xs text-vault-600">TAMAÑO:</span>
+          {CARD_SIZES.map((option) => (
+            <button
+              key={option.value}
+              type="button"
+              onClick={() => setCardSize(option.value)}
+              className={filterChip(cardSize === option.value)}
+            >
+              {option.label}
+            </button>
+          ))}
+        </div>
+        <div className="mt-3 flex flex-col gap-2">
+          <Btn
+            className="w-full"
+            disabled={!globalCardPool.length}
+            onClick={() => startCards(globalCardPool, 'TODO')}
+          >
+            {globalCardPool.length
+              ? `TARJETAS DE TODO (${globalCardPool.length}) ▸`
+              : 'SIN TARJETAS APRENDIDAS'}
+          </Btn>
+          <Btn
+            variant="amber"
+            className="w-full"
+            disabled={!scopeCardPool.length}
+            onClick={() => startCards(scopeCardPool, 'SELECCIÓN')}
+          >
+            {scopeCardPool.length
+              ? `TARJETAS DE LA SELECCIÓN (${scopeCardPool.length}) ▸`
+              : 'ELIGE UN SECTOR O LECCIÓN'}
+          </Btn>
+        </div>
       </Panel>
 
       {message && (

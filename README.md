@@ -219,10 +219,7 @@ apps como HelloChinese.
   del piloto fuera de la lista oficial no se borran: quedan como **ampliación**. No usar
   `old-4.json` como lista del HSK 4 vigente. Detalle en
   [docs/hsk-alignment.md](docs/hsk-alignment.md).
-- **Iteración futura de tarjetas reversibles:** elegir su ubicación (Repaso, Archivo o modo de
-  estudio), permitir Hanzi/pinyin/ambos por delante y filtros por todo/nivel/sector/lección; al
-  volver la tarjeta, revelar traducción, audio y contexto disponible. La integración con SRS se
-  decidirá antes de implementarla. No forma parte de esta iteración.
+- **Tarjetas de estudio (v3.63.0):** modalidad pasiva en Repaso (`components/CardSession.tsx` + `lib/cards.ts`), alcance global o por niveles/sectores/lecciones, frente aleatorio hanzi/pinyin/ambos, reverso con audio bajo demanda (nunca autoplay) y contexto; ponderación por recencia `0.75^rank` sin repetir. No toca SRS/XP/progreso. Tests en `lib/cards.test.ts`.
 
 ## Créditos
 

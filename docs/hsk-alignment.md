@@ -94,22 +94,27 @@ grammar, tasks, topics and character production, plus competent Mandarin review.
 - A second wave (S-60 to S-72, `m53`–`m65`) extends the pilot with emergencies, digital life, diet, errands, banking, construction, neighborhood services, recycling, community, agriculture, cinema, business and wellbeing, using the same lesson/audit/dialogue shape.
 - `src/content/hsk4/m66.ts` (S-73, “Auditoría de la oleada 2”) closes the second wave with three mixed review lessons and no new vocabulary.
 - `src/content/hsk4/m67.ts` (S-74, “La casa y el alquiler”) opens the inventory-driven phase: ten official Level 4 missing headwords, two lessons, audit and dialogue.
-- `src/content/hsk4/batch1.ts` (m68–m82, S-75–S-89) adds 150 official Level 4 missing headwords in 15 modules with drills and audits, generated from `scripts/hsk4-batches/batch1.json`; grammar notes/builds/dialogues for these modules remain pending.
-- `src/content/hsk4/batch2.ts` (m83–m97, S-90–S-104) adds another 150 official Level 4 missing headwords with the same accelerated shape from `scripts/hsk4-batches/batch2.json`.
-- `src/content/hsk4/batch3.ts` (m98–m112, S-105–S-119) adds a third 150-word official batch (`batch3.json`); its dialogues remain pending.
-- `src/content/hsk4/batch4.ts` (m113–m127, S-120–S-134) adds a fourth 150-word official batch (`batch4.json`); its dialogues remain pending.
-- `src/content/hsk4/batch5.ts` (m128–m142, S-135–S-149) adds 150 official words (`batch5.json`).
-- `src/content/hsk4/batch6.ts` (m143–m151, S-150–S-158) adds the final 90 official words (`batch6.json`), completing all 1000 official Level 4 vocabulary rows across the course.
+- `src/content/hsk4/batch1.ts` (m68–m82, S-75–S-89) adds 150 official Level 4 missing headwords in 15 modules with drills, audits, dialogue and (via `rich/`) grammar note, examples and 2 builds.
+- `src/content/hsk4/batch2.ts` (m83–m97, S-90–S-104) adds another 150 official Level 4 missing headwords with the same complete shape.
+- `src/content/hsk4/batch3.ts` (m98–m112, S-105–S-119) adds a third 150-word official batch with dialogue and enriched note/examples/builds.
+- `src/content/hsk4/batch4.ts` (m113–m127, S-120–S-134) adds a fourth 150-word official batch, enriched.
+- `src/content/hsk4/batch5.ts` (m128–m142, S-135–S-149) adds 150 official words, enriched.
+- `src/content/hsk4/batch6.ts` (m143–m151, S-150–S-158) adds the final 90 official words, completing all 1000 official Level 4 vocabulary rows across the course.
 - Its `hsk: 4` label means “pilot material intended for Level 4”, not verified coverage of the current CTI syllabus. The lesson and module copy state this provisional status.
 - Next units should stay small (≤5 new headwords per lesson), recycle these words, and extend the same scenario before moving to a new topic.
 
-## Next iteration: reversible vocabulary cards
+## Tarjetas de estudio (v3.63.0)
 
-The card mechanic is deliberately deferred until the current content corrections are settled.
+Implementadas en **Repaso** como modo separado de la cola SRS:
 
-- **Placement is undecided:** choose Archive, Review or a dedicated study mode after a UX pass; do not duplicate or silently alter the existing SRS queue.
-- **Front:** randomly draw a learned vocabulary entry and show Hanzi, pinyin or both. Keep pinyin-first as the default, with a direct control to change the front-script mode.
-- **Back:** reveal Hanzi, pinyin, Spanish meaning, audio and—when available—one contextual sentence.
-- **Scope filters:** all learned content, a current HSK 3.0 level, selected sectors/modules, or selected lessons. The filter labels must use the documented standard, not imply that legacy sectors are current HSK levels.
-- **Open product decision before implementation:** decide whether cards are read-only retrieval practice or feed SRS/accuracy/progress. Do not change scheduling until that behavior is explicitly designed.
-- Randomize without repeating a card until the selected pool has been exhausted; let the morador choose session size and front script.
+- **Entrada:** panel `TARJETAS DE ESTUDIO` en `src/pages/ReviewPage.tsx`, con alcance global
+  (`TODO`) o la selección actual de niveles HSK, sectores y lecciones; tamaño 10/20/50/todas.
+- **Lógica:** `src/lib/cards.ts` (`buildCardPool`, `buildCardQueue`). Peso por recencia
+  `0.75^rank` según `playedAt` de las lecciones; extracción aleatoria ponderada **sin reemplazo**
+  hasta agotar la bolsa.
+- **Sesión:** `src/components/CardSession.tsx`. Delante muestra hanzi, pinyin o ambos al azar;
+  al revelar, traducción, audio de la palabra bajo demanda (nunca autoplay) y una frase de
+  contexto si existe (con su propio botón de audio).
+- **Sin efectos en progreso:** no da XP, no toca SRS, racha, precisión ni logros.
+- **Seguridad de audio:** `stopAudio()` al cambiar de tarjeta, cerrar la sesión o desmontar.
+- Tests: `src/lib/cards.test.ts` (pesos, deduplicación, sin repetición, tamaños).

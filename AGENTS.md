@@ -691,11 +691,11 @@ Siguientes prioridades pedagógicas:
 4. Auditar idioma con revisión competente en mandarín, ejecutar `npm run audio`, `npm run test`,
    `npm run lint` y `npm run build`.
 
-Iteración futura de tarjetas reversibles (NO implementar con las correcciones actuales): decidir
-primero si viven en Archivo, Repaso o un modo de estudio; front aleatorio Hanzi/pinyin/ambos, back con
-traducción/audio/contexto y filtros todo/nivel HSK 3.0/sector/lección. Acordar expresamente antes si
-alimentan el SRS; no alterar intervalos ni progreso por defecto. Tamaño de sesión configurable y sin
-repetir hasta agotar la bolsa seleccionada.
+Tarjetas reversibles de vocabulario (v3.63.0): implementadas como modo pasivo en Repaso
+(`src/lib/cards.ts` + `src/components/CardSession.tsx`). Alcance global o por selección
+(HSK/sectores/lecciones), frente aleatorio hanzi/pinyin/ambos, reverso con audio bajo demanda
+(ningún autoplay) y contexto; peso `0.75^rank` por recencia de lección, sin repeticiones hasta
+agotar la bolsa. No tocan SRS, XP ni progreso.
 
 ## Notas de entorno conocidas
 
