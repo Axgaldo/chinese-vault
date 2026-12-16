@@ -86,6 +86,8 @@ const extras = hsk4Entries.filter(({ entry }) => !officialForms.has(entry.hanzi)
 const hsk4EntryText = hsk4Entries.map(({ entry }) => entry.hanzi).join('')
 const coveredChars = chars.filter((c) => hsk4EntryText.includes(c.char))
 const missingChars = chars.filter((c) => !hsk4EntryText.includes(c.char))
+const allEntryText = modules.flatMap((m) => m.entries.map((entry) => entry.hanzi)).join('')
+const coveredCharsAll = chars.filter((c) => allEntryText.includes(c.char))
 
 const pct = (n: number, total: number) => `${((n / total) * 100).toFixed(1)}%`
 
@@ -103,6 +105,9 @@ console.log(`  Missing from HSK 4 pilot: ${missing.length} (${pct(missing.length
 console.log(`  Also in HSK 4 pilot but outside official L4 list (ampliación): ${extras.length}`)
 console.log(
   `  Official Level 4 characters in HSK 4 entry headwords: ${coveredChars.length}/${chars.length} (${pct(coveredChars.length, chars.length)})`,
+)
+console.log(
+  `  Official Level 4 characters in all course entry headwords: ${coveredCharsAll.length}/${chars.length} (${pct(coveredCharsAll.length, chars.length)})`,
 )
 
 if (extras.length > 0) {

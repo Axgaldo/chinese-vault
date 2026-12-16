@@ -78,7 +78,8 @@ grammar, tasks, topics and character production, plus competent Mandarin review.
   入职, 点菜, 省钱, 取款, 科学家). Treat the pilot as trial material, not as a current Level 4
   vocabulary set.
 - **Characters:** 434 of the 441 official Level 4 reading characters (98.4%) occur in HSK 4 entry
-  headwords. Grammar, tasks and topics have not yet been mapped item by item.
+  headwords; all 441/441 occur across all course entry headwords. Grammar, tasks and topics have
+  not yet been mapped item by item (extracts are in `scripts/hsk3-data/`).
 - The existing `hsk: 4` label remains a provisional pilot tag. New content should target the
   verified inventory first (official Level 4 gaps + official tasks/topics/grammar), not open new
   off-list topics. Off-list pilot entries are **kept as ampliación (extension)** and are labeled that
