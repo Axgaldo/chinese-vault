@@ -583,13 +583,12 @@ service cloud.firestore {
   CTI 2025-11 (publicado) / 2026-07 (implementado): vocabulario L4 (1000 filas, #1001–#2000; 997
   formas únicas), 441 caracteres de lectura, temas, tareas y gramática; procedencia/SHA-256 en
   `scripts/hsk3-data/PROVENANCE.md`. `npm run hsk3:coverage` compara el piloto `hsk: 4`.
-- **Estado real del piloto HSK 4 (51 módulos, 490 entradas):** 276 headwords oficiales son
-  entradas del piloto (27.6 %); 31 están solo en módulos legacy anteriores; 115 son solo
-  contextuales; 578 faltan (57.8 %); 214/441 caracteres oficiales aparecen en sus hanzi.
+- **Estado real del piloto HSK 4 (66 módulos, 640 entradas):** 426 headwords oficiales son
+  entradas del piloto (42.6 %); 31 están solo en módulos legacy anteriores; 102 son solo
+  contextuales; 441 faltan (44.1 %); 272/441 caracteres oficiales aparecen en sus hanzi.
   **214 entradas del piloto están fuera de la lista oficial L4** (se quedan como **ampliación**,
-  no se borra contenido). S-74/m67 (10 palabras) y el lote acelerado S-75..S-89 (m68-m82, 150
-  palabras en `src/content/hsk4/batch1.ts`, generado desde `scripts/hsk4-batches/batch1.json`)
-  cubren parte de los huecos; del lote acelerado faltan apuntes, builds y diálogos propios.
+  no se borra contenido). S-74/m67 (10 palabras) y los lotes acelerados S-75..S-89 (batch1) y
+  S-90..S-104 (batch2) cubren 310 huecos; de los lotes faltan apuntes, builds y diálogos propios.
   Estado y progreso detallados en `docs/hsk-alignment.md`; para seguir, sacar huecos con
   `npm run hsk3:coverage -- --details`.
 
@@ -612,6 +611,8 @@ La numeración DEFINITIVA de sectores (60 en total, se pegó al hueco de los ref
 - **S-75..S-89** m68-m82 (`batch1.ts`): lote acelerado de 150 palabras oficiales L4 en 15 módulos
   (entries + drills + auditoría); pendiente enriquecer con apuntes, builds y diálogos. Generador:
   `scripts/generate-hsk4-batch.ts` + `scripts/hsk4-batches/batch1.json`
+- **S-90..S-104** m83-m97 (`batch2.ts`): segundo lote acelerado de 150 palabras oficiales L4
+  (`scripts/hsk4-batches/batch2.json`), mismo formato pendiente de enriquecer
 
 Reglas nuevas que surgieron en esta iteración (ya aplicadas, no romperlas):
 
