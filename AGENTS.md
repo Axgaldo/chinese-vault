@@ -583,14 +583,15 @@ service cloud.firestore {
   CTI 2025-11 (publicado) / 2026-07 (implementado): vocabulario L4 (1000 filas, #1001–#2000; 997
   formas únicas), 441 caracteres de lectura, temas, tareas y gramática; procedencia/SHA-256 en
   `scripts/hsk3-data/PROVENANCE.md`. `npm run hsk3:coverage` compara el piloto `hsk: 4`.
-- **Estado real del piloto HSK 4 (35 módulos, 330 entradas):** solo 116 headwords oficiales
-  (11.6 %) son entradas del piloto; 31 están solo en módulos legacy anteriores; 123 son solo
-  contextuales (subcadena en frases/ejemplos/diálogos); 730 faltan (73.0 %). **214 de las 330
-  entradas del piloto están fuera de la lista oficial L4** (sobre todo niveles 5/6). Decisión
-  (2026-12-16): **no se borra contenido**; se quedan como **ampliación** del piloto, etiquetadas en
-  `npm run hsk3:coverage`, y no cuentan como cobertura oficial del nivel 4. Para contenido nuevo,
-  usar el inventario oficial para cubrir los huecos reales y mapear gramática, tareas, temas y
-  caracteres; no abrir más temas al azar.
+- **Estado real del piloto HSK 4 (36 módulos, 340 entradas):** 126 headwords oficiales son
+  entradas del piloto (12.6 %); 31 están solo en módulos legacy anteriores; 123 son solo
+  contextuales (subcadena en frases/ejemplos/diálogos); 720 faltan (72.0 %); 155/441 caracteres
+  oficiales aparecen en sus hanzi. **214 entradas del piloto están fuera de la lista oficial L4**
+  (sobre todo niveles 5/6). Decisión (2026-12-16): **no se borra contenido**; se quedan como
+  **ampliación** del piloto, etiquetadas en `npm run hsk3:coverage`, y no cuentan como cobertura
+  oficial del nivel 4. Progreso: S-74/m67 añadió 10 headwords oficiales que faltaban. Para contenido
+  nuevo, usar el inventario oficial para cubrir huecos reales y mapear gramática, tareas, temas y
+  caracteres; no abrir temas al azar.
 
 ## Sectores históricos HSK 2.0 (v3.0.0 — terminados como corpus, no como certificación)
 
@@ -606,6 +607,8 @@ La numeración DEFINITIVA de sectores (60 en total, se pegó al hueco de los ref
 - **S-60..S-72** m53-m65 (segunda oleada piloto HSK 4: emergencias, vida digital, dieta, trámites,
   banca, construcción, servicios de barrio, reciclaje, comunidad, agricultura, cine, empresa y bienestar)
 - **S-73** m66 (auditoría de la oleada 2 · repaso mezclado sin vocabulario nuevo)
+- **S-74** m67 (primer sector construido desde el inventario oficial L4 verificado: casa y alquiler;
+  empieza la fase de cobertura oficial, 10 headwords nuevos que faltaban)
 
 Reglas nuevas que surgieron en esta iteración (ya aplicadas, no romperlas):
 

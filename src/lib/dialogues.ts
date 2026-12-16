@@ -1511,6 +1511,22 @@ export const DIALOGUES: Dialogue[] = [
       { who: 'B', hanzi: '对，坚持就是胜利。', pinyin: 'duì, jiānchí jiù shì shènglì.', es: 'Sí, la constancia es la victoria.' },
     ],
   },
+
+  /* ── S-74 La casa y el alquiler (HSK 3.0 L4 oficial) ──────────────── */
+  {
+    id: 'dlg-casa-1',
+    sector: 'm67',
+    topic: 'Vivienda',
+    title: 'Ver un piso en alquiler',
+    lines: [
+      { who: 'A', hanzi: '你想租什么样的房子？', pinyin: 'nǐ xiǎng zū shénme yàng de fángzi?', es: '¿Qué tipo de casa quieres alquilar?' },
+      { who: 'B', hanzi: '我想租客厅大的。', pinyin: 'wǒ xiǎng zū kètīng dà de.', es: 'Quiero alquilar una con un salón grande.' },
+      { who: 'A', hanzi: '房租贵吗？', pinyin: 'fángzū guì ma?', es: '¿El alquiler es caro?' },
+      { who: 'B', hanzi: '不贵，房东也很好。', pinyin: 'bú guì, fángdōng yě hěn hǎo.', es: 'No es caro, y el casero también es muy bueno.' },
+      { who: 'A', hanzi: '房子里有家具吗？', pinyin: 'fángzi li yǒu jiājù ma?', es: '¿La casa tiene muebles?' },
+      { who: 'B', hanzi: '有，还有窗和镜子。', pinyin: 'yǒu, hái yǒu chuāng hé jìngzi.', es: 'Sí, y también ventana y espejo.' },
+    ],
+  },
 ]
 
 /** Diálogos desbloqueados: los del sector completado (todas sus lecciones) */

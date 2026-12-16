@@ -24,10 +24,10 @@ ABRIENDO LA PUERTA DEL REFUGIO 101..
 - **Sectores 1–38:** curso existente organizado con la secuencia y listas léxicas del HSK 2.0.
   Es una base y material puente aprovechable; **no equivale a completar los niveles actuales del
   HSK 3.0 ni constituye preparación integral de examen**.
-- **Sectores 39–73:** piloto provisional de nivel 4 (35 módulos, 330 entradas, diálogos y auditorías).
-  El inventario oficial CTI HSK 3.0 (2025-11) ya está verificado en `scripts/hsk3-data/`:
-  de las 1000 palabras oficiales del nivel 4, solo 116 son entradas del piloto y 730 faltan; además,
-  214 de las 330 entradas del piloto están fuera de la lista oficial y se quedan etiquetadas como
+- **Sectores 39–74:** pilotaje provisional (36 módulos, 340 entradas, diálogos y auditorías).
+  El inventario oficial CTI HSK 3.0 (2025-11) está verificado en `scripts/hsk3-data/`:
+  de las 1000 palabras oficiales del nivel 4, 126 son entradas del piloto y 720 faltan; además,
+  214 entradas del piloto están fuera de la lista oficial y se quedan etiquetadas como
   **ampliación** (no se borra contenido). Es material de prueba, no un nivel 4 completo.
 - **Criterio para contenido nuevo:** acercarnos al syllabus vigente del CTI HSK 3.0 (edición 2025,
   implantada en 2026), ampliando progresivamente tareas, input conectado, caracteres y producción.
@@ -186,10 +186,11 @@ S-60..72  Piloto HSK 4 · oleada 2      ── 13 sectores: emergencias, vida di
                                      trámites, banca, construcción, barrio, reciclaje,
                                      comunidad, agricultura, cine, empresa y bienestar
 S-73      Auditoría de la oleada 2     ── repaso mezclado sin vocabulario nuevo
+S-74      La casa y el alquiler        ── primer tramo desde el inventario oficial L4
 ```
 
 Cada sector termina con una **Auditoría** que consolida todo antes de abrir la siguiente puerta.
-Los 35 módulos de S-39 a S-73 forman un pilotaje provisional de nivel 4; el inventario CTI verificado
+Los 36 módulos de S-39 a S-74 forman un pilotaje provisional; el inventario CTI verificado
 muestra que buena parte de su vocabulario pertenece a otros niveles o no está en la lista oficial
 del nivel 4, así que no es un nivel HSK 4 completo.
 La estructura pedagógica está inspirada en el curso básico de
