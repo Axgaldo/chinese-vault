@@ -588,8 +588,8 @@ service cloud.firestore {
   contextuales; 286 faltan (28.6 %); 333/441 caracteres oficiales aparecen en sus hanzi.
   **214 entradas del piloto están fuera de la lista oficial L4** (se quedan como **ampliación**,
   no se borra contenido). S-74/m67 (10 palabras) y los lotes acelerados S-75..S-119 (batch1/2/3,
-  450 huecos) cubren parte del inventario; batch1 y batch2 tienen diálogos, batch3 los tiene
-  pendientes, y faltan apuntes/builds propios en los lotes. Estado y progreso detallados en
+  450 huecos) cubren parte del inventario; los tres lotes tienen diálogos, pero faltan
+  apuntes/builds propios en los lotes. Estado y progreso detallados en
   `docs/hsk-alignment.md`; para seguir, sacar huecos con `npm run hsk3:coverage -- --details`.
 
 ## Sectores históricos HSK 2.0 (v3.0.0 — terminados como corpus, no como certificación)
@@ -614,7 +614,7 @@ La numeración DEFINITIVA de sectores (60 en total, se pegó al hueco de los ref
 - **S-90..S-104** m83-m97 (`batch2.ts`): segundo lote acelerado de 150 palabras oficiales L4
   (`scripts/hsk4-batches/batch2.json`), mismo formato pendiente de enriquecer
 - **S-105..S-119** m98-m112 (`batch3.ts`): tercer lote acelerado de 150 palabras oficiales L4
-  (`scripts/hsk4-batches/batch3.json`); diálogos de este lote pendientes
+  (`scripts/hsk4-batches/batch3.json`); diálogos propios ya añadidos en `dialogues-batch3.ts`
 
 Reglas nuevas que surgieron en esta iteración (ya aplicadas, no romperlas):
 
