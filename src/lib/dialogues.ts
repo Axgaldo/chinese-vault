@@ -12,6 +12,7 @@
 import type { Dialogue } from '../types/content'
 import { modules } from '../content'
 import { BATCH1_DIALOGUES } from './dialogues-batch1'
+import { BATCH2_DIALOGUES } from './dialogues-batch2'
 
 export const DIALOGUES: Dialogue[] = [
   /* ── S-01 Saludos ──────────────────────────────────────────────────── */
@@ -1529,6 +1530,7 @@ export const DIALOGUES: Dialogue[] = [
     ],
   },
   ...BATCH1_DIALOGUES,
+  ...BATCH2_DIALOGUES,
 ]
 
 /** Diálogos desbloqueados: los del sector completado (todas sus lecciones) */
