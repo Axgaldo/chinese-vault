@@ -24,9 +24,14 @@ ABRIENDO LA PUERTA DEL REFUGIO 101..
 - **Sectores 1–38:** curso existente organizado con la secuencia y listas léxicas del HSK 2.0.
   Es una base y material puente aprovechable; **no equivale a completar los niveles actuales del
   HSK 3.0 ni constituye preparación integral de examen**.
+- **Sectores 39–73:** piloto provisional de nivel 4 (35 módulos, 330 entradas, diálogos y auditorías).
+  El inventario oficial CTI HSK 3.0 (2025-11) ya está verificado en `scripts/hsk3-data/`:
+  de las 1000 palabras oficiales del nivel 4, solo 116 son entradas del piloto y 730 faltan; además,
+  214 de las 330 entradas del piloto están fuera de la lista oficial. Es material de prueba, no un
+  nivel 4 completo.
 - **Criterio para contenido nuevo:** acercarnos al syllabus vigente del CTI HSK 3.0 (edición 2025,
   implantada en 2026), ampliando progresivamente tareas, input conectado, caracteres y producción.
-  Ver [política de alineación HSK](docs/hsk-alignment.md).
+  Ver [política de alineación HSK](docs/hsk-alignment.md) y `npm run hsk3:coverage`.
 - **Gramática ya trabajada:** **了**, posiciones, comida, gente, comparaciones con **比**, dar/tomar
   con **V+到**, tecnología, direcciones con deixis **V+来/V+去**, conectores **因为...所以** y
   experiencia con **V+过**; los sectores de refuerzo amplían familia, tiempo, salud y viajes.
@@ -172,12 +177,21 @@ S-22..26  Refuerzos HSK 2.0        ── familia, cifras, salud, viajes y modal
 S-27      Cierre HSK 2.0           ── idioma y experiencia con 过 (sin certificación)
 S-28..38  Tramo heredado HSK 2.0   ── resultados, cuerpo, ciudad, conectores y temas
                                      abstractos; material puente hacia HSK 3.0
-S-39      Piloto HSK 4 (provisional) ── trabajo, entrevista, salario y presión
+S-39..58  Piloto HSK 4 (provisional) ── 20 sectores: trabajo, ciudad, estudios, salud,
+                                     carácter, naturaleza, cocina, amor, dinero, viajes,
+                                     familia, tecnología, arte, deporte, lengua, culturas,
+                                     ley, política y medios
+S-59      Auditoría del nivel 4        ── repaso mezclado sin vocabulario nuevo
+S-60..72  Piloto HSK 4 · oleada 2      ── 13 sectores: emergencias, vida digital, dieta,
+                                     trámites, banca, construcción, barrio, reciclaje,
+                                     comunidad, agricultura, cine, empresa y bienestar
+S-73      Auditoría de la oleada 2     ── repaso mezclado sin vocabulario nuevo
 ```
 
 Cada sector termina con una **Auditoría** que consolida todo antes de abrir la siguiente puerta.
-El S-39 es el primer tramo de un pilotaje del nivel 4: el vocabulario es de alta frecuencia, pero
-la alineación con el syllabus CTI vigente sigue siendo provisional hasta verificar el inventario.
+Los 35 módulos de S-39 a S-73 forman un pilotaje provisional de nivel 4; el inventario CTI verificado
+muestra que buena parte de su vocabulario pertenece a otros niveles o no está en la lista oficial
+del nivel 4, así que no es un nivel HSK 4 completo.
 La estructura pedagógica está inspirada en el curso básico de
 [hablochino.com](https://hablochino.com/aprende-chino-online/) y en la filosofía de retos de
 apps como HelloChinese.
@@ -188,9 +202,10 @@ apps como HelloChinese.
 - Estándar objetivo para contenido nuevo: **CTI HSK 3.0 (syllabus 2025, implantado en 2026)**;
   revisar [la política de alineación](docs/hsk-alignment.md). El contenido actual sigue la ruta
   léxica histórica HSK 2.0 y no equivale a completar niveles actuales ni a preparación integral.
-- **Siguiente paso HSK 4:** el S-39 abre un pilotaje por tramos (trabajo y entrevistas). Antes de
-  ampliarlo, crear un mapa verificable del syllabus CTI HSK 3.0 y detectar huecos en la ruta heredada.
-  No usar `old-4.json` como lista del HSK 4 vigente. La secuencia de trabajo está en
+- **Estado HSK 4:** inventario oficial CTI HSK 3.0 verificado (2026-12-16) en `scripts/hsk3-data/`
+  y cobertura del piloto con `npm run hsk3:coverage`. Siguiente paso: mapear gramática, tareas, temas
+  y caracteres, decidir qué hacer con las 214 entradas fuera de la lista oficial y cubrir huecos
+  reales antes de ampliar contenido. No usar `old-4.json` como lista del HSK 4 vigente. Detalle en
   [docs/hsk-alignment.md](docs/hsk-alignment.md).
 - **Iteración futura de tarjetas reversibles:** elegir su ubicación (Repaso, Archivo o modo de
   estudio), permitir Hanzi/pinyin/ambos por delante y filtros por todo/nivel/sector/lección; al

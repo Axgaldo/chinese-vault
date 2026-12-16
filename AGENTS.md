@@ -57,7 +57,7 @@ y arreglos. Se muestra en inicio, barra lateral, arranque y perfil: SIEMPRE impo
 | Audio           | msedge-tts + Web Speech API | MP3 pre-generados en `public/audio` (gitignored) con fallback TTS navegador |
 | PWA             | vite-plugin-pwa 2 · **injectManifest** (SW propio `src/sw.ts`): precache del shell + audio on-demand + clic de notificaciones |
 | Lint            | ESLint 10 flat config       | `npm run lint`                              |
-| Tests           | Vitest 5 (`npm run test`)   | libs puras + integridad del curso + referencias léxicas heredadas HSK 2.0; gate en CI y deploy |
+| Tests           | Vitest 5 (`npm run test`)   | libs puras + integridad del curso + inventario oficial HSK 3.0 L4 + referencias léxicas heredadas HSK 2.0; gate en CI y deploy |
 | SFX             | WebAudio procedural         | pitidos retro, sin archivos de sonido       |
 
 Node >= 20 (desarrollado con Node 26). npm como gestor.
@@ -74,6 +74,7 @@ npm run audio        # genera zh + es + combinados rv que falten (ffmpeg para rv
 npm run audio:es     # solo los MP3 españoles; los rv-* solo si ya existen los zh
 npm run audio:force  # regenera TODOS los mp3 (zh + es + rv)
 npm run lesson:audit # informe de tamaño/secuencia/cobertura de lecciones (--strict falla)
+npm run hsk3:coverage # compara el piloto HSK 4 con el inventario oficial CTI 2025-11 (--details = listas)
 npm run icons        # rasteriza favicon.svg → PNGs (icon-192/512, maskable, apple-touch)
                        # el carácter del icono (对) es GEOMETRÍA (sin <text>): el CI no tiene
                        # fuentes chinas y un <text> rasteriza como tofu "4E2D". Nunca poner
@@ -142,6 +143,9 @@ scripts/generate-audio.ts  # msedge-tts zh+es → public/audio; ffmpeg crea los 
 scripts/lesson-audit.ts    # informe de lecciones: nuevas, pasos, bloques, builds (--strict)
 scripts/clean-audio.ts     # borra solo MP3 chinos antiguos (s-*, sin tonos); no toca es/rv
 scripts/hsk-coverage.ts    # informe de menciones respecto a las listas legacy HSK 2.0
+scripts/hsk3-coverage.ts   # cobertura del piloto HSK 4 vs inventario oficial CTI HSK 3.0 L4
+scripts/hsk3-inventory.test.ts # integridad del inventario oficial L4 extraído (1000 palabras, 441 caracteres)
+scripts/hsk3-data/         # inventario verificado CTI 2025-11: L4 vocabulario/caracteres/gramática/temas/tareas + PROVENANCE.md
 scripts/gen-official-hsk.ts# regenera official-hsk.ts desde scripts/hsk-data
 public/audio/              # MP3 GENERADOS, gitignored. Regenerables siempre.
 ```
@@ -575,6 +579,16 @@ service cloud.firestore {
 - Antes de crear un nivel o sector con etiqueta HSK 3.0, contrastar vocabulario, gramática,
   caracteres y tareas comunicativas con la fuente CTI vigente. `old-4.json` no representa el HSK 4
   actual.
+- **Inventario oficial verificado (2026-12-16):** `scripts/hsk3-data/` guarda la extracción del PDF
+  CTI 2025-11 (publicado) / 2026-07 (implementado): vocabulario L4 (1000 filas, #1001–#2000; 997
+  formas únicas), 441 caracteres de lectura, temas, tareas y gramática; procedencia/SHA-256 en
+  `scripts/hsk3-data/PROVENANCE.md`. `npm run hsk3:coverage` compara el piloto `hsk: 4`.
+- **Estado real del piloto HSK 4 (35 módulos, 330 entradas):** solo 116 headwords oficiales
+  (11.6 %) son entradas del piloto; 31 están solo en módulos legacy anteriores; 123 son solo
+  contextuales (subcadena en frases/ejemplos/diálogos); 730 faltan (73.0 %). **214 de las 330
+  entradas del piloto están fuera de la lista oficial L4** (sobre todo niveles 5/6). No presentarlo
+  como nivel HSK 4 completo: es material de prueba. Para contenido nuevo, priorizar los huecos y
+  tareas del inventario oficial antes de abrir temas nuevos.
 
 ## Sectores históricos HSK 2.0 (v3.0.0 — terminados como corpus, no como certificación)
 
@@ -648,12 +662,15 @@ Siguientes prioridades pedagógicas:
 
 1. Mantener el syllabus CTI HSK 3.0 (edición 2025, implantada en 2026) como objetivo documentado.
    Ver `docs/hsk-alignment.md`.
-2. Descargar/verificar el inventario oficial de vocabulario, gramática, caracteres y tareas; registrar
-   versión/procedencia y mapear cada entrada existente como enseñada, contextual, ausente o fuera de
-   alcance. La prueba legacy HSK 2.0 no es evidencia de dominio.
+2. ~~Descargar/verificar el inventario oficial~~ (hecho 2026-12-16: `scripts/hsk3-data/` y
+   `scripts/hsk3-inventory.test.ts`). Mapear cada entrada existente como enseñada, contextual,
+   ausente o fuera de alcance: vocabulario L4 hecho (`npm run hsk3:coverage`); gramática, tareas,
+   temas y caracteres aún pendientes de mapeo fino.
 3. Crear primero un puente con los huecos HSK 3.0 de niveles 1–3 necesarios para avanzar, y después
-   diseñar HSK 4 con objetivos por unidad, vocabulario reciclado, textos/diálogos más conectados y
-   producción guiada. No usar `old-4.json` como lista actual ni llamar “completo” al tramo legado.
+   rehacer HSK 4 con objetivos por unidad, vocabulario reciclado, textos/diálogos más conectados y
+   producción guiada. **No seguir añadiendo sectores temáticos al piloto actual** hasta completar el
+   mapeo y decidir qué hacer con las 214 entradas fuera de la lista oficial L4. No usar `old-4.json`
+   como lista actual ni llamar “completo” al tramo legado.
 4. Auditar idioma con revisión competente en mandarín, ejecutar `npm run audio`, `npm run test`,
    `npm run lint` y `npm run build`.
 

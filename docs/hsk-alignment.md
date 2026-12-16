@@ -29,11 +29,50 @@ The current framework describes learning outcomes through tasks, topics, vocabul
 
 ## Next steps: bridge and HSK 4
 
-1. **Create a verified syllabus inventory.** Retrieve the vocabulary, grammar, character and task data from the CTI source above; record the exact edition, publication date and provenance. Do not copy the legacy `old-4.json` list into a current HSK 4 module.
-2. **Map the existing course.** Compare canonical entries and taught grammar against that inventory. Classify each item as taught, present only in context, missing or intentionally out of scope. Replace the current legacy substring smoke test with a separate exact-headword coverage check for the new standard; retain the old test under its HSK 2.0 label.
-3. **Build the bridge before claiming HSK 4.** Prioritize high-frequency gaps from HSK 3.0 Levels 1–3 that are prerequisites for Level 4. Add short bridge units where necessary; do not relabel S-28–S-38 as current HSK 3.0 Level 3.
-4. **Pilot the Level 4 design against the official outcomes.** For each unit, state the vocabulary, grammar and communicative task; introduce no more than five new headwords at once, keep lessons near or below 30 steps, recycle new words in meaningful builds/dialogues, and increase connected reading/listening and guided speaking/writing. Maintain pinyin-first presentation while adding optional character recognition and writing.
-5. **Audit before publishing.** Have a Mandarin reviewer check pinyin, tone/sandhi, grammar, pragmatics and Spanish translations. Run integrity/build/audio checks. Describe the result as “aligned toward HSK 3.0 Level 4” until the mapping and skill outcomes have been verified.
+1. **Verified inventory (done 2026-12-16).** Downloaded the CTI syllabus PDF (published 2025-11,
+   implemented 2026-07; SHA-256 and page range recorded in `scripts/hsk3-data/PROVENANCE.md`).
+   Extracted Level 4: 1000 vocabulary rows (#1001–#2000; 997 unique forms), 441 reading characters,
+   7/31/77 topics, 30 task headings and the grammar table (`scripts/hsk3-data/`). `old-4.json` is
+   still unused.
+2. **Map the existing course (started).** `npm run hsk3:coverage` maps the HSK 4 pilot against the
+   verified inventory by exact headword, with a separate contextual-substring signal. Results below.
+   The new inventory test lives in `scripts/hsk3-inventory.test.ts`; `src/content/coverage.test.ts`
+   stays as the labeled legacy HSK 2.0 reference.
+3. **Build the bridge before claiming HSK 4.** Prioritize high-frequency gaps from HSK 3.0 Levels 1–3
+   that are prerequisites for Level 4. Add short bridge units where necessary; do not relabel
+   S-28–S-38 as current HSK 3.0 Level 3.
+4. **Pilot the Level 4 design against the official outcomes.** For each unit, state the vocabulary,
+   grammar and communicative task; introduce no more than five new headwords at once, keep lessons
+   near or below 30 steps, recycle new words in meaningful builds/dialogues, and increase connected
+   reading/listening and guided speaking/writing. Maintain pinyin-first presentation while adding
+   optional character recognition and writing.
+5. **Audit before publishing.** Have a Mandarin reviewer check pinyin, tone/sandhi, grammar,
+   pragmatics and Spanish translations. Run integrity/build/audio checks. Describe the result as
+   “aligned toward HSK 3.0 Level 4” until the mapping and skill outcomes have been verified.
+
+## Verified inventory check: pilot vs official Level 4 (2026-12-16)
+
+Run `npm run hsk3:coverage` (add `--details` through `npx tsx scripts/hsk3-coverage.ts --details`)
+for the current numbers and lists. Snapshot for the 35-module HSK 4 pilot (330 entries):
+
+| Classification of the 1000 official Level 4 headwords | Rows | Share |
+| --- | ---: | ---: |
+| Taught as HSK 4 pilot entry (exact headword) | 116 | 11.6% |
+| Defined only in legacy earlier modules | 31 | 3.1% |
+| Contextual only in HSK 4 (substring in build/example/dialogue) | 123 | 12.3% |
+| Missing from the HSK 4 pilot | 730 | 73.0% |
+
+- **214 of the 330 HSK 4 pilot entries are not in the official Level 4 vocabulary list.** A one-off
+  cross-check against the full official vocabulary showed 122 are official Level 5 words, 36 are
+  Level 6, 21 are Level 3, 17 are Level 7–9, 5 are Level 2, 1 is marked Level 5/7–9, and 12 are not
+  listed as headwords (e.g. 入职, 点菜, 省钱, 取款, 科学家). Treat the pilot as
+  trial material, not as a current Level 4 vocabulary set.
+- **Characters:** 152 of the 441 official Level 4 reading characters (34.5%) occur in HSK 4 entry
+  headwords. Grammar, tasks and topics have not yet been mapped item by item.
+- The existing `hsk: 4` label remains a provisional pilot tag. New content should target the
+  verified inventory first (official Level 4 gaps + official tasks/topics/grammar), not open new
+  off-list topics. A later consolidation pass can decide whether off-list pilot entries are relabeled
+  as extension/bridge material or retired.
 
 ## Pilot status: S-39 to S-73
 
