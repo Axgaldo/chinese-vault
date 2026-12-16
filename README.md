@@ -24,11 +24,11 @@ ABRIENDO LA PUERTA DEL REFUGIO 101..
 - **Sectores 1–38:** curso existente organizado con la secuencia y listas léxicas del HSK 2.0.
   Es una base y material puente aprovechable; **no equivale a completar los niveles actuales del
   HSK 3.0 ni constituye preparación integral de examen**.
-- **Sectores 39–119:** pilotaje provisional (81 módulos, 790 entradas, diálogos y auditorías).
+- **Sectores 39–134:** pilotaje provisional (96 módulos, 940 entradas, diálogos y auditorías).
   El inventario oficial CTI HSK 3.0 (2025-11) está verificado en `scripts/hsk3-data/`:
-  de las 1000 palabras oficiales del nivel 4, 576 son entradas del piloto y 286 faltan; además,
+  de las 1000 palabras oficiales del nivel 4, 728 son entradas del piloto y 190 faltan; además,
   214 entradas del piloto están fuera de la lista oficial y se quedan etiquetadas como
-  **ampliación** (no se borra contenido). Los tres lotes acelerados S-75..S-119 añaden 450
+  **ampliación** (no se borra contenido). Los cuatro lotes acelerados S-75..S-134 añaden 600
   palabras oficiales con ejercicios y auditorías; apuntes, frases y los diálogos del último lote
   están pendientes de enriquecer.
 - **Criterio para contenido nuevo:** acercarnos al syllabus vigente del CTI HSK 3.0 (edición 2025,
@@ -193,10 +193,11 @@ S-75..89  Lote oficial 1 (150 palabras) ── 15 módulos de vocabulario oficia
                                      auditorías; apuntes, frases y diálogos pendientes
 S-90..104 Lote oficial 2 (150 palabras) ── otros 15 módulos con el mismo formato acelerado
 S-105..119 Lote oficial 3 (150 palabras) ── tercer lote acelerado; diálogos pendientes
+S-120..134 Lote oficial 4 (150 palabras) ── cuarto lote acelerado; diálogos pendientes
 ```
 
 Cada sector termina con una **Auditoría** que consolida todo antes de abrir la siguiente puerta.
-Los 81 módulos de S-39 a S-119 forman un pilotaje provisional; el inventario CTI verificado
+Los 96 módulos de S-39 a S-134 forman un pilotaje provisional; el inventario CTI verificado
 muestra que buena parte del vocabulario antiguo pertenece a otros niveles o no está en la lista
 oficial del nivel 4, así que no es un nivel HSK 4 completo.
 La estructura pedagógica está inspirada en el curso básico de
