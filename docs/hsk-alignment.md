@@ -65,8 +65,8 @@ for the current numbers and lists. Snapshot for the 120-module HSK 4 pilot (1180
 All 1000 official Level 4 vocabulary rows are now defined in the course (969 HSK 4 entries + 31 in
 legacy earlier modules). Progress log: S-74 (`m67`, 10 official words) and batches 1–6
 (`batch{1..6}.ts`, 150+150+150+150+150+90 words; final modules m128–m151 / S-135–S-158).
-Dialogues exist for batches 1–4; batches 5–6 dialogues and bespoke grammar notes/builds for all
-batches remain pending enrichment. Next pending mappings: grammar, tasks, topics and characters.
+Dialogues exist for all batches 1–6; bespoke grammar notes/builds for the accelerated batches and
+the fine mapping of grammar, tasks, topics and characters remain pending.
 
 - **214 of the 1180 HSK 4 pilot entries are not in the official Level 4 vocabulary list.** Decision
   (2026-12-16): **keep them, do not delete content**; they remain as **ampliación** (pilot extension)

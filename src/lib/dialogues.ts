@@ -15,6 +15,8 @@ import { BATCH1_DIALOGUES } from './dialogues-batch1'
 import { BATCH2_DIALOGUES } from './dialogues-batch2'
 import { BATCH3_DIALOGUES } from './dialogues-batch3'
 import { BATCH4_DIALOGUES } from './dialogues-batch4'
+import { BATCH5_DIALOGUES } from './dialogues-batch5'
+import { BATCH6_DIALOGUES } from './dialogues-batch6'
 
 export const DIALOGUES: Dialogue[] = [
   /* ── S-01 Saludos ──────────────────────────────────────────────────── */
@@ -1535,6 +1537,8 @@ export const DIALOGUES: Dialogue[] = [
   ...BATCH2_DIALOGUES,
   ...BATCH3_DIALOGUES,
   ...BATCH4_DIALOGUES,
+  ...BATCH5_DIALOGUES,
+  ...BATCH6_DIALOGUES,
 ]
 
 /** Diálogos desbloqueados: los del sector completado (todas sus lecciones) */
