@@ -586,9 +586,11 @@ service cloud.firestore {
 - **Estado real del piloto HSK 4 (35 módulos, 330 entradas):** solo 116 headwords oficiales
   (11.6 %) son entradas del piloto; 31 están solo en módulos legacy anteriores; 123 son solo
   contextuales (subcadena en frases/ejemplos/diálogos); 730 faltan (73.0 %). **214 de las 330
-  entradas del piloto están fuera de la lista oficial L4** (sobre todo niveles 5/6). No presentarlo
-  como nivel HSK 4 completo: es material de prueba. Para contenido nuevo, priorizar los huecos y
-  tareas del inventario oficial antes de abrir temas nuevos.
+  entradas del piloto están fuera de la lista oficial L4** (sobre todo niveles 5/6). Decisión
+  (2026-12-16): **no se borra contenido**; se quedan como **ampliación** del piloto, etiquetadas en
+  `npm run hsk3:coverage`, y no cuentan como cobertura oficial del nivel 4. Para contenido nuevo,
+  usar el inventario oficial para cubrir los huecos reales y mapear gramática, tareas, temas y
+  caracteres; no abrir más temas al azar.
 
 ## Sectores históricos HSK 2.0 (v3.0.0 — terminados como corpus, no como certificación)
 
@@ -668,9 +670,9 @@ Siguientes prioridades pedagógicas:
    temas y caracteres aún pendientes de mapeo fino.
 3. Crear primero un puente con los huecos HSK 3.0 de niveles 1–3 necesarios para avanzar, y después
    rehacer HSK 4 con objetivos por unidad, vocabulario reciclado, textos/diálogos más conectados y
-   producción guiada. **No seguir añadiendo sectores temáticos al piloto actual** hasta completar el
-   mapeo y decidir qué hacer con las 214 entradas fuera de la lista oficial L4. No usar `old-4.json`
-   como lista actual ni llamar “completo” al tramo legado.
+   producción guiada. **No borrar las 214 entradas fuera de la lista oficial L4: quedan como
+   ampliación del piloto.** Para ampliar cobertura oficial, usar los 730 huecos y las tareas del
+   inventario verificado. No usar `old-4.json` como lista actual ni llamar “completo” al tramo legado.
 4. Auditar idioma con revisión competente en mandarín, ejecutar `npm run audio`, `npm run test`,
    `npm run lint` y `npm run build`.
 

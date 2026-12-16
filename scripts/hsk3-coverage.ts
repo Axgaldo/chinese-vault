@@ -100,13 +100,13 @@ console.log(
   `  Contextual only in HSK 4 (substring, not a headword): ${contextual.length} (${pct(contextual.length, words.length)})`,
 )
 console.log(`  Missing from HSK 4 pilot: ${missing.length} (${pct(missing.length, words.length)})`)
-console.log(`  HSK 4 pilot entries outside official Level 4 list: ${extras.length}`)
+console.log(`  Also in HSK 4 pilot but outside official L4 list (ampliación): ${extras.length}`)
 console.log(
   `  Official Level 4 characters in HSK 4 entry headwords: ${coveredChars.length}/${chars.length} (${pct(coveredChars.length, chars.length)})`,
 )
 
 if (extras.length > 0) {
-  console.log('\nHSK 4 pilot entries not in the official Level 4 list:')
+  console.log('\nAmpliación: HSK 4 pilot entries not in the official Level 4 list (kept, not official L4 coverage):')
   for (const { entry, module } of extras) {
     console.log(`  ${module.code} ${entry.id}\t${entry.hanzi}\t${entry.pinyin}\t${entry.es}`)
   }

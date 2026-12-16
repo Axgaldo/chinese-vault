@@ -62,17 +62,20 @@ for the current numbers and lists. Snapshot for the 35-module HSK 4 pilot (330 e
 | Contextual only in HSK 4 (substring in build/example/dialogue) | 123 | 12.3% |
 | Missing from the HSK 4 pilot | 730 | 73.0% |
 
-- **214 of the 330 HSK 4 pilot entries are not in the official Level 4 vocabulary list.** A one-off
-  cross-check against the full official vocabulary showed 122 are official Level 5 words, 36 are
-  Level 6, 21 are Level 3, 17 are Level 7–9, 5 are Level 2, 1 is marked Level 5/7–9, and 12 are not
-  listed as headwords (e.g. 入职, 点菜, 省钱, 取款, 科学家). Treat the pilot as
-  trial material, not as a current Level 4 vocabulary set.
+- **214 of the 330 HSK 4 pilot entries are not in the official Level 4 vocabulary list.** Decision
+  (2026-12-16): **keep them, do not delete content**; they remain as **ampliación** (pilot extension)
+  in the coverage audit and do not count as official Level 4 coverage. A one-off cross-check against
+  the full official vocabulary showed 122 are official Level 5 words, 36 are Level 6, 21 are Level 3,
+  17 are Level 7–9, 5 are Level 2, 1 is marked Level 5/7–9, and 12 are not listed as headwords (e.g.
+  入职, 点菜, 省钱, 取款, 科学家). Treat the pilot as trial material, not as a current Level 4
+  vocabulary set.
 - **Characters:** 152 of the 441 official Level 4 reading characters (34.5%) occur in HSK 4 entry
   headwords. Grammar, tasks and topics have not yet been mapped item by item.
 - The existing `hsk: 4` label remains a provisional pilot tag. New content should target the
   verified inventory first (official Level 4 gaps + official tasks/topics/grammar), not open new
-  off-list topics. A later consolidation pass can decide whether off-list pilot entries are relabeled
-  as extension/bridge material or retired.
+  off-list topics. Off-list pilot entries are **kept as ampliación (extension)** and are labeled that
+  way in `npm run hsk3:coverage`; no content is removed, but they are not counted as official Level 4
+  coverage.
 
 ## Pilot status: S-39 to S-73
 

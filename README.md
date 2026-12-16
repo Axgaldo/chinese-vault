@@ -27,8 +27,8 @@ ABRIENDO LA PUERTA DEL REFUGIO 101..
 - **Sectores 39–73:** piloto provisional de nivel 4 (35 módulos, 330 entradas, diálogos y auditorías).
   El inventario oficial CTI HSK 3.0 (2025-11) ya está verificado en `scripts/hsk3-data/`:
   de las 1000 palabras oficiales del nivel 4, solo 116 son entradas del piloto y 730 faltan; además,
-  214 de las 330 entradas del piloto están fuera de la lista oficial. Es material de prueba, no un
-  nivel 4 completo.
+  214 de las 330 entradas del piloto están fuera de la lista oficial y se quedan etiquetadas como
+  **ampliación** (no se borra contenido). Es material de prueba, no un nivel 4 completo.
 - **Criterio para contenido nuevo:** acercarnos al syllabus vigente del CTI HSK 3.0 (edición 2025,
   implantada en 2026), ampliando progresivamente tareas, input conectado, caracteres y producción.
   Ver [política de alineación HSK](docs/hsk-alignment.md) y `npm run hsk3:coverage`.
@@ -204,8 +204,9 @@ apps como HelloChinese.
   léxica histórica HSK 2.0 y no equivale a completar niveles actuales ni a preparación integral.
 - **Estado HSK 4:** inventario oficial CTI HSK 3.0 verificado (2026-12-16) en `scripts/hsk3-data/`
   y cobertura del piloto con `npm run hsk3:coverage`. Siguiente paso: mapear gramática, tareas, temas
-  y caracteres, decidir qué hacer con las 214 entradas fuera de la lista oficial y cubrir huecos
-  reales antes de ampliar contenido. No usar `old-4.json` como lista del HSK 4 vigente. Detalle en
+  y caracteres, cubrir huecos reales del inventario y ampliar cobertura oficial. Las 214 entradas
+  del piloto fuera de la lista oficial no se borran: quedan como **ampliación**. No usar
+  `old-4.json` como lista del HSK 4 vigente. Detalle en
   [docs/hsk-alignment.md](docs/hsk-alignment.md).
 - **Iteración futura de tarjetas reversibles:** elegir su ubicación (Repaso, Archivo o modo de
   estudio), permitir Hanzi/pinyin/ambos por delante y filtros por todo/nivel/sector/lección; al
