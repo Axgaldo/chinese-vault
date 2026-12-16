@@ -37,7 +37,8 @@ const rows = batch.items.map(([word, es, emoji], i) => {
   if (!off) problems.push(`${i + 1}: "${word}" not in official Level 4 inventory`)
   if (existing.has(word)) problems.push(`${i + 1}: "${word}" already defined in the course`)
   if (!off) return null
-  const pinyin = off.pinyin.replace(/’/g, "'")
+  const rawPinyin = off.pinyin.replace(/’/g, "'")
+  const pinyin = rawPinyin.includes('/') ? rawPinyin.split('/')[0] : rawPinyin
   if (syllabify(pinyin).length !== [...word].length) problems.push(`${i + 1}: "${word}" pinyin syllables mismatch: ${pinyin}`)
   return { id: `w-l4-${off.no}`, word, pinyin, es, emoji }
 })

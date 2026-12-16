@@ -87,6 +87,8 @@ import { batch1 } from './hsk4/batch1'
 import { batch2 } from './hsk4/batch2'
 import { batch3 } from './hsk4/batch3'
 import { batch4 } from './hsk4/batch4'
+import { batch5 } from './hsk4/batch5'
+import { batch6 } from './hsk4/batch6'
 
 export const modules: VaultModule[] = [
   hsk0,
@@ -137,6 +139,8 @@ export const modules: VaultModule[] = [
   ...batch2,
   ...batch3,
   ...batch4,
+  ...batch5,
+  ...batch6,
 ]
 
 export const moduleById = new Map(modules.map((m) => [m.id, m]))

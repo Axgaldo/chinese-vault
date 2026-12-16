@@ -583,14 +583,14 @@ service cloud.firestore {
   CTI 2025-11 (publicado) / 2026-07 (implementado): vocabulario L4 (1000 filas, #1001–#2000; 997
   formas únicas), 441 caracteres de lectura, temas, tareas y gramática; procedencia/SHA-256 en
   `scripts/hsk3-data/PROVENANCE.md`. `npm run hsk3:coverage` compara el piloto `hsk: 4`.
-- **Estado real del piloto HSK 4 (96 módulos, 940 entradas):** 728 headwords oficiales son
-  entradas del piloto (72.8 %); 31 están solo en módulos legacy anteriores; 51 son solo
-  contextuales; 190 faltan (19.0 %); 366/441 caracteres oficiales aparecen en sus hanzi.
-  **214 entradas del piloto están fuera de la lista oficial L4** (se quedan como **ampliación**,
-  no se borra contenido). S-74/m67 (10 palabras) y los lotes acelerados S-75..S-134 (batch1/2/3/4,
-  600 huecos) cubren parte del inventario; los lotes 1–3 tienen diálogos, falta el 4 y faltan
-  apuntes/builds propios. Estado y progreso detallados en `docs/hsk-alignment.md`; para seguir,
-  sacar huecos con `npm run hsk3:coverage -- --details`.
+- **Estado real del piloto HSK 4 (120 módulos, 1180 entradas):** 969 headwords oficiales son
+  entradas del piloto (96.9 %); 31 están en módulos legacy anteriores; **0 contextuales y 0
+  faltan: las 1000 filas oficiales del nivel 4 están definidas en el curso**; 434/441 caracteres
+  oficiales aparecen en hanzi del piloto (98.4 %). **214 entradas del piloto están fuera de la
+  lista oficial L4** (se quedan como **ampliación**, no se borra contenido). S-74/m67 (10
+  palabras) y los lotes acelerados batch1..6 (m68–m151, S-75–S-158, 840 palabras) cubren el
+  vocabulario; los lotes 1–3 tienen diálogos, faltan diálogos de 4–6 y apuntes/builds propios.
+  Estado y progreso en `docs/hsk-alignment.md`; cobertura con `npm run hsk3:coverage`.
 
 ## Sectores históricos HSK 2.0 (v3.0.0 — terminados como corpus, no como certificación)
 
@@ -617,6 +617,10 @@ La numeración DEFINITIVA de sectores (60 en total, se pegó al hueco de los ref
   (`scripts/hsk4-batches/batch3.json`); diálogos propios ya añadidos en `dialogues-batch3.ts`
 - **S-120..S-134** m113-m127 (`batch4.ts`): cuarto lote acelerado de 150 palabras oficiales L4
   (`scripts/hsk4-batches/batch4.json`); diálogos pendientes
+- **S-135..S-149** m128-m142 (`batch5.ts`): quinto lote acelerado de 150 palabras oficiales L4
+  (`scripts/hsk4-batches/batch5.json`); diálogos pendientes
+- **S-150..S-158** m143-m151 (`batch6.ts`): lote final de 90 palabras oficiales L4
+  (`scripts/hsk4-batches/batch6.json`); completa las 1000 filas oficiales del nivel 4; diálogos pendientes
 
 Reglas nuevas que surgieron en esta iteración (ya aplicadas, no romperlas):
 

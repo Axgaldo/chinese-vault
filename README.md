@@ -24,13 +24,13 @@ ABRIENDO LA PUERTA DEL REFUGIO 101..
 - **Sectores 1–38:** curso existente organizado con la secuencia y listas léxicas del HSK 2.0.
   Es una base y material puente aprovechable; **no equivale a completar los niveles actuales del
   HSK 3.0 ni constituye preparación integral de examen**.
-- **Sectores 39–134:** pilotaje provisional (96 módulos, 940 entradas, diálogos y auditorías).
+- **Sectores 39–158:** pilotaje provisional (120 módulos, 1180 entradas, diálogos y auditorías).
   El inventario oficial CTI HSK 3.0 (2025-11) está verificado en `scripts/hsk3-data/`:
-  de las 1000 palabras oficiales del nivel 4, 728 son entradas del piloto y 190 faltan; además,
-  214 entradas del piloto están fuera de la lista oficial y se quedan etiquetadas como
-  **ampliación** (no se borra contenido). Los cuatro lotes acelerados S-75..S-134 añaden 600
-  palabras oficiales con ejercicios y auditorías; apuntes, frases y los diálogos del último lote
-  están pendientes de enriquecer.
+  **las 1000 palabras oficiales del nivel 4 están ya definidas en el curso** (969 como entradas
+  del piloto y 31 en módulos legacy anteriores); además, 214 entradas del piloto están fuera de la
+  lista oficial y se quedan etiquetadas como **ampliación** (no se borra contenido). Los seis
+  lotes acelerados S-75..S-158 añaden 840 palabras oficiales con ejercicios y auditorías; apuntes,
+  frases, diálogos de los lotes 4–6 y la producción de caracteres están pendientes de enriquecer.
 - **Criterio para contenido nuevo:** acercarnos al syllabus vigente del CTI HSK 3.0 (edición 2025,
   implantada en 2026), ampliando progresivamente tareas, input conectado, caracteres y producción.
   Ver [política de alineación HSK](docs/hsk-alignment.md) y `npm run hsk3:coverage`.
@@ -194,12 +194,14 @@ S-75..89  Lote oficial 1 (150 palabras) ── 15 módulos de vocabulario oficia
 S-90..104 Lote oficial 2 (150 palabras) ── otros 15 módulos con el mismo formato acelerado
 S-105..119 Lote oficial 3 (150 palabras) ── tercer lote acelerado; diálogos pendientes
 S-120..134 Lote oficial 4 (150 palabras) ── cuarto lote acelerado; diálogos pendientes
+S-135..149 Lote oficial 5 (150 palabras) ── quinto lote acelerado; diálogos pendientes
+S-150..158 Lote oficial 6 (90 palabras)  ── cierra las 1000 palabras oficiales del nivel 4
 ```
 
 Cada sector termina con una **Auditoría** que consolida todo antes de abrir la siguiente puerta.
-Los 96 módulos de S-39 a S-134 forman un pilotaje provisional; el inventario CTI verificado
-muestra que buena parte del vocabulario antiguo pertenece a otros niveles o no está en la lista
-oficial del nivel 4, así que no es un nivel HSK 4 completo.
+Los 120 módulos de S-39 a S-158 forman un pilotaje provisional; el inventario CTI verificado
+cubre ya las 1000 palabras oficiales del nivel 4, pero la gramática, tareas, temas y caracteres
+siguen pendientes de mapeo fino y no es un examen ni certificación oficial.
 La estructura pedagógica está inspirada en el curso básico de
 [hablochino.com](https://hablochino.com/aprende-chino-online/) y en la filosofía de retos de
 apps como HelloChinese.
